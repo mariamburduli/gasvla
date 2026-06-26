@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/mariami/Documents/my project/.claude/static-server.mjs"],
+      "port": 8123
+    },
+    {
+      "name": "wireframes",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8731", "--directory", "/Users/mariami/Documents/my project/08_Final_Working_on_Wireframes_&_Ui"],
+      "port": 8731
+    }
+  ]
+}

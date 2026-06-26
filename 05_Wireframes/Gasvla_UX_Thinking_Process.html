@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გასვლა — UX აზროვნებისა და problem-solving-ის ჩანაწერი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17191e; --ink2:#3c424c; --muted:#727a86;
+  --paper:#f7f5f0; --card:#ffffff; --line:#e6e1d6; --line2:#efeae0;
+  --accent:#0f6b50; --accent-ink:#0a4d39; --accent-soft:#e6f1ec;
+  --warm:#b15324; --warm-soft:#f8ece2;
+  --gold:#b8892b;
+  --serif:"Noto Serif Georgian",Georgia,"Times New Roman",serif;
+  --sans:"Noto Sans Georgian",system-ui,-apple-system,sans-serif;
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 10px 30px rgba(20,20,20,.06);
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1px;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 92% -10%, rgba(15,107,80,.10), transparent 60%),
+    radial-gradient(90% 70% at -5% 0%, rgba(184,137,43,.08), transparent 55%),
+    var(--paper);}
+.hero .wrap{padding-top:74px;padding-bottom:60px;}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;  color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;}
+h1.title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.2vw,56px);
+  line-height:1.08;letter-spacing:-.01em;max-width:17ch;}
+h1.title em{font-style:normal;color:var(--accent);}
+.lede{margin-top:22px;font-size:clamp(15px,2vw,18px);color:var(--ink2);max-width:60ch;}
+.thesis{margin-top:26px;display:inline-flex;align-items:flex-start;gap:13px;padding:15px 19px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-width:62ch;}
+.thesis b{color:var(--accent-ink);}
+.thesis .mk{font-family:var(--serif);font-size:26px;line-height:.9;color:var(--accent);flex:0 0 auto;margin-top:2px;}
+.metarow{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12.5px;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:18px;}
+.metarow b{color:var(--ink);font-weight:600;}
+
+/* ---------- section frame ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--line);}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;}
+.sec-num{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--accent);
+  border:1.5px solid var(--accent);border-radius:50%;width:38px;height:38px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.2vw,32px);line-height:1.12;letter-spacing:-.01em;}
+.sec-head .sub{font-size:13.5px;color:var(--muted);margin-top:5px;max-width:64ch;}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin-left:9px;padding-left:34px;}
+.timeline:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--accent),var(--gold));border-radius:2px;}
+.tnode{position:relative;padding:0 0 30px;}
+.tnode:last-child{padding-bottom:0;}
+.tnode:before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--accent);transform:translateX(-6px);}
+.tnode.alt:before{border-color:var(--gold);}
+.tnode .ph{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--accent);text-transform:none;}
+.tnode .tt{font-family:var(--serif);font-size:18px;font-weight:600;margin:3px 0 4px;}
+.tnode .td{font-size:13.5px;color:var(--ink2);max-width:70ch;}
+.tnode .td b{color:var(--ink);font-weight:600;}
+
+/* ---------- principle grid ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:var(--shadow);}
+.pcard .pn{font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:600;}
+.pcard h3{font-size:15px;font-weight:700;margin:8px 0 7px;line-height:1.3;}
+.pcard p{font-size:13px;color:var(--ink2);}
+
+/* ---------- spine block ---------- */
+.spine{background:var(--ink);color:#f4f2ec;border-radius:20px;padding:34px 32px;box-shadow:var(--shadow);}
+.spine .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:none;color:#9ad9c4;}
+.spine h3{font-family:var(--serif);font-size:23px;font-weight:600;margin:8px 0 18px;color:#fff;}
+.spine p{color:#cfccc4;font-size:14px;max-width:74ch;margin-bottom:22px;}
+.stab{width:100%;border-collapse:collapse;font-size:13px;}
+.stab th,.stab td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top;}
+.stab thead th{color:#9ad9c4;font-weight:700;font-size:12px;letter-spacing:.04em;}
+.stab td:first-child{color:#a9b0ad;width:24%;}
+.stab .g{color:#fff;font-weight:600;}
+.stab tr:last-child td{border-bottom:none;}
+
+/* ---------- decision cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 21px 20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.dcard .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.dcard .cn{font-family:var(--serif);font-weight:700;font-size:15px;color:#fff;background:var(--accent);
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
+.dcard h3{font-size:15.5px;font-weight:700;line-height:1.25;}
+.drow{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line2);}
+.drow:first-of-type{border-top:none;}
+.drow .k{flex:0 0 64px;font-size:10.5px;font-weight:700;letter-spacing:.02em;  padding-top:2px;}
+.drow .v{font-size:12.7px;color:var(--ink2);}
+.k.prob{color:var(--warm);} .k.scen{color:var(--gold);} .k.sol{color:var(--accent);}
+.ba{margin-top:13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;}
+.ba .pill{padding:4px 10px;border-radius:20px;font-weight:600;line-height:1.2;}
+.ba .b{background:var(--warm-soft);color:#8f4019;}
+.ba .arrow{color:var(--muted);font-weight:700;}
+.ba .a{background:var(--accent-soft);color:var(--accent-ink);}
+.chips{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:#f1efe8;color:#5b6168;border:1px solid var(--line);}
+.chip.tk{background:#eaf2fb;color:#27567f;border-color:#d6e6f6;}
+.chip.sd{background:#f3eefb;color:#5b3f86;border-color:#e6dcf6;}
+.chip.nn{background:#fbf0e9;color:#8a4a23;border-color:#f3ddcd;}
+.chip.lock{background:#fdf4e3;color:#8a6a18;border-color:#f1e3bf;}
+.chip.flag{background:#fdeceb;color:#9c2f29;border-color:#f6d6d3;}
+
+/* ---------- debate ---------- */
+.debate{display:flex;flex-direction:column;gap:14px;}
+.dbt{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:46px 1fr;overflow:hidden;}
+.dbt .idx{background:var(--ink);color:#fff;font-family:var(--serif);font-weight:700;font-size:18px;
+  display:flex;align-items:center;justify-content:center;}
+.dbt .body{padding:18px 20px;}
+.dbt h3{font-size:15px;font-weight:700;margin-bottom:9px;}
+.dbt .qa{display:grid;grid-template-columns:1fr;gap:7px;}
+.dbt .line{font-size:13px;display:flex;gap:9px;}
+.dbt .tag{flex:0 0 96px;font-size:10.5px;font-weight:700;text-transform:none;letter-spacing:.03em;padding-top:2px;}
+.dbt .tag.me{color:var(--warm);}
+.dbt .tag.you{color:var(--accent);}
+.dbt .tag.out{color:var(--muted);}
+.dbt .line .t{color:var(--ink2);}
+.dbt .line.outl .t{color:var(--ink);font-weight:600;}
+
+/* ---------- audit ---------- */
+.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.abox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px;box-shadow:var(--shadow);}
+.abox h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.abox h3 .sq{width:11px;height:11px;border-radius:3px;background:var(--accent);display:inline-block;}
+.find{font-size:12.6px;padding:7px 0;border-top:1px solid var(--line2);display:flex;gap:9px;}
+.find:first-of-type{border-top:none;}
+.sev{flex:0 0 22px;height:22px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;
+  display:flex;align-items:center;justify-content:center;}
+.sev.s3{background:#b1452a;} .sev.s2{background:#c8862f;} .sev.s1{background:#9aa1ab;}
+.find .ft{color:var(--ink2);}
+.find .ft b{color:var(--ink);}
+.strengths{margin-top:14px;background:var(--accent-soft);border:1px solid #cfe6dc;border-radius:14px;padding:16px 18px;}
+.strengths .lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:none;color:var(--accent-ink);margin-bottom:7px;}
+.strengths li{font-size:12.6px;color:#28503f;margin:4px 0 4px 17px;}
+.qbox{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px;background:#fcfbf7;}
+.qbox .lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:none;color:var(--gold);margin-bottom:7px;}
+.qbox ol{margin-left:18px;} .qbox li{font-size:12.8px;color:var(--ink2);margin:5px 0;}
+
+/* ---------- open / next ---------- */
+.opens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.ocard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);box-shadow:var(--shadow);}
+.ocard .ot{font-size:14px;font-weight:700;margin-bottom:5px;}
+.ocard p{font-size:12.5px;color:var(--ink2);}
+
+/* ---------- footer ---------- */
+footer{padding:54px 0 70px;background:var(--ink);color:#e9e7e0;}
+footer .wrap{display:flex;flex-direction:column;gap:24px;}
+footer .ft-thesis{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);line-height:1.3;color:#fff;max-width:30ch;}
+footer .ft-thesis em{color:#7fd3b8;font-style:normal;}
+.flinks{display:flex;flex-wrap:wrap;gap:10px;}
+.flink{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;font-weight:600;}
+.flink:hover{background:rgba(255,255,255,.12);}
+.flink .ar{color:#7fd3b8;}
+footer .fine{font-size:12px;color:#9a978f;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:1;}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.js .reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none;}}
+
+@media (max-width:720px){
+  .audit-grid{grid-template-columns:1fr;}
+  .cards{grid-template-columns:1fr;}
+  .dbt{grid-template-columns:40px 1fr;}
+  section{padding:48px 0;}
+}
+@media print{
+  body{background:#fff;}
+  .js .reveal{opacity:1!important;transform:none!important;}
+  section,.dcard,.dbt,.abox,.spine,.pcard{break-inside:avoid;}
+  .hero,footer{background:#fff!important;color:#000!important;}
+  footer .ft-thesis,footer .ft-thesis em{color:#000!important;}
+  .spine{color:#111;background:#f2f0ea;border:1px solid #ccc;}
+  .spine h3,.spine .lbl{color:#0a4d39;}
+  .spine p{color:#333;} .stab td:first-child{color:#555;} .stab .g{color:#000;}
+  .stab th,.stab td{border-color:#ccc;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className='js';</script>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="dot"></span>გასვლა · UX / Product Design · Process Log</div>
+    <h1 class="title reveal">როგორ მომწიფდა wireframe — <em>აზროვნებისა და problem-solving-ის</em> ჩანაწერი</h1>
+    <p class="lede reveal">ერთ სესიაში wireframe გაიარა სრული ციკლი: ორმაგი კრიტიკა → 15 პროდუქტ-ქეისის ღრმა გადააზრება → ცოცხალი დებატი → ნილსენის სისტემური აუდიტი. ეს დოკუმენტი აგროვებს ყველა მომენტს, სადაც პრობლემა დავინახე, სცენარებზე გავტესტე და გადავწყვიტე.</p>
+    <div class="thesis reveal"><span class="mk">„</span><div>მთავარი უნარი არ არის „ლამაზი ეკრანი". მთავარია <b>პრობლემის დანახვა, ყველა სცენარზე გატესტვა და გადაჭრა</b> — ანუ პროდუქტის ყველა დეტალზე, პერსონაზე და შესაძლო ქეისზე ფიქრი.</div></div>
+    <div class="metarow reveal">
+      <span><b>ეტაპი:</b> wireframe → v2</span>
+      <span><b>პერსონები:</b> თეკლა · სანდრო · ნინო</span>
+      <span><b>გადაწყვეტილებები:</b> 15 ქეისი + 5 დებატი</span>
+      <span><b>აუდიტი:</b> ნილსენის 10 ჰევრისტიკა</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.top5{background:linear-gradient(180deg,#fbfaf7,#f3f6f3);}
+.t5list{display:flex;flex-direction:column;gap:22px;}
+.t5{display:flex;gap:22px;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:26px 28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.t5:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--accent),var(--gold));}
+.t5rank{flex:0 0 58px;font-family:var(--serif);font-size:46px;font-weight:700;color:var(--accent);line-height:1;}
+.t5body{flex:1 1 auto;min-width:0;}
+.t5cat{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--gold);margin-bottom:5px;}
+.t5body h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;margin-bottom:14px;letter-spacing:-.005em;}
+.t5ba{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;margin-bottom:14px;}
+.t5ba .b{background:var(--warm-soft);color:#8f4019;padding:5px 12px;border-radius:20px;font-weight:600;}
+.t5ba .a{background:var(--accent-soft);color:var(--accent-ink);padding:5px 12px;border-radius:20px;font-weight:600;}
+.t5ba .ar{color:var(--muted);font-weight:700;}
+.t5p{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line2);}
+.t5p .lab{flex:0 0 88px;font-size:11px;font-weight:700;letter-spacing:.02em;padding-top:3px;}
+.t5p .lab.before{color:var(--muted);}
+.t5p .lab.prob{color:var(--warm);}
+.t5p .lab.sol{color:var(--accent);}
+.t5p p{flex:1 1 auto;min-width:0;font-size:13.5px;color:var(--ink2);line-height:1.62;}
+.t5p p b{color:var(--ink);font-weight:600;}
+.t5why{margin-top:14px;background:var(--accent-soft);border:1px solid #cfe6dc;border-radius:12px;padding:12px 15px;font-size:13px;color:#28503f;}
+.t5why b{color:var(--accent-ink);}
+@media(max-width:720px){.t5{flex-direction:column;gap:10px;padding:22px 20px;}.t5rank{flex:none;font-size:38px;}.t5p{flex-direction:column;gap:3px;}.t5p .lab{flex:none;padding-top:0;}}
+@media print{.top5{background:#fff;}}
+</style>
+
+<!-- ===================== ★ TOP 5 ===================== -->
+<section class="top5" id="top5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num" style="border-color:var(--gold);color:var(--gold);font-size:18px;">★</span>
+      <div><h2>მთავარი 5 გაუმჯობესება</h2>
+      <div class="sub">ყველა განხილული ქეისიდან — ხუთი, რომელმაც პროდუქტი ნამდვილად უკეთესი გახადა. თითო: როგორ იყო ადრე · რა პრობლემას შევეჩეხე · როგორ მოვაგვარე.</div></div>
+    </div>
+    <div class="t5list">
+
+      <article class="t5 reveal">
+        <div class="t5rank">01</div>
+        <div class="t5body">
+          <div class="t5cat">ხერხემალი · თეკლა + სანდრო</div>
+          <h3>ჯგუფური vs ღია ღონისძიება — ერთი იდეა, რომელმაც პროდუქტი დაალაგა</h3>
+          <div class="t5ba"><span class="b">ერთგვაროვანი აქტივობა</span><span class="ar">→</span><span class="a">ორი მკაფიო ტიპი</span></div>
+          <div class="t5p"><span class="lab before">ადრე</span><p>ფიდზე ყველა აქტივობა ერთნაირად ჩანდა — ერთი ბარათის ფორმა, ერთი „შემოერთების" ლოგიკა. აპი არ არჩევდა „ჯგუფს, სადაც ხალხი ერთად მიდის და ერთმანეთს ეცნობა" და „ღია ღონისძიებას, სადაც უბრალოდ მიდიხარ".</p></div>
+          <div class="t5p"><span class="lab prob">პრობლემა</span><p>ბრიფშივე ორი სხვადასხვა მომხმარებელი იდგა: <b>თეკლა</b> (კომპანია უნდა — სოციალური ბარიერი) და <b>სანდრო</b> (მარტო ურჩევნია, მხოლოდ ინფორმაცია უნდა). ერთი ლოგიკა ორივეს ვერ ემსახურებოდა — სანდროს „ვინ მიდის / მოთხოვნა / ჯგუფური ჩატი" ზედმეტ ხმაურად ექცეოდა, თეკლას კი ღია ღონისძიების ლოგიკა ნდობის შრეს აკლებდა. დამატებით, FB-სტილის „going" თვით-მონიშვნა საფრთხეს ქმნიდა: ხალხი ტყუილად მონიშნავდა და რიცხვი არასანდო გახდებოდა.</p></div>
+          <div class="t5p"><span class="lab sol">გადაჭრა</span><p>დავაფიქსირე ერთი ლექსიკონი მთელ პროდუქტზე — <b>ჯგუფური აქტივობა</b> (მოთხოვნა → დადასტურება, „ვინ მიდის", ჩატი, ორმხრივი შეფასება) და <b>ღია ღონისძიება</b> (მოთხოვნა არ არის, უბრალოდ მიდიხარ, სურვ. „დაინტერესება"). ფიდზე ბარათს ტიპის ტეგი მიეცა, ფილტრს — „ტიპის" გადამრთველი. „going" საერთოდ არ შემოვიდა; ჯგუფურზე „N მიდის" = რეალური დადასტურებული წევრობა. ტერმინი — „ღია ღონისძიება", არა „მარტო წასასვლელი" (Solo არჩევანია, არა პრობლემა).</p></div>
+          <div class="t5why"><b>რატომ უკეთესი:</b> ერთმა გადაწყვეტილებამ ოთხი ქეისი დააკავშირა (ფიდი, ფილტრი, შეფასება, სტატუსი) და ორივე პერსონას თავისი ბუნებრივი გამოცდილება მისცა.</div>
+        </div>
+      </article>
+
+      <article class="t5 reveal">
+        <div class="t5rank">02</div>
+        <div class="t5body">
+          <div class="t5cat">არქიტექტურა · სანდრო + Trust &amp; Safety</div>
+          <h3>რეგისტრაცია-თავისუფალი აღმოჩენა + ვერიფიკაცია მხოლოდ საჭიროებისას</h3>
+          <div class="t5ba"><span class="b">გაურკვეველი წვდომა</span><span class="ar">→</span><span class="a">3 მკაფიო მდგომარეობა</span></div>
+          <div class="t5p"><span class="lab before">ადრე</span><p>აპი ფაქტობრივად ერთ „შესული მომხმარებლის" რეჟიმში მუშაობდა. გაურკვეველი იყო, რას ხედავს ანონიმი და როდის ეთხოვება ვერიფიკაცია; tab-bar-ში „შესვლა" მუდმივად იდგა.</p></div>
+          <div class="t5p"><span class="lab prob">პრობლემა</span><p>სანდროსთვის იძულებითი რეგისტრაცია ან ვერიფიკაცია = <b>აპის წაშლის მიზეზი</b> — მას მხოლოდ აღმოჩენა უნდა. მაგრამ ჯგუფურ აქტივობას ნდობა სჭირდება (ვინ შემოდის). ეს ორი მოთხოვნა პირდაპირ ეჯახებოდა ერთმანეთს.</p></div>
+          <div class="t5p"><span class="lab sol">გადაჭრა</span><p>აპი დავყავი <b>3 მდგომარეობად</b>: (A) ანონიმური — სრული აღმოჩენა + ღია ღონისძიება რეგისტრაციის გარეშე; (B) ავტორიზებული, არავერიფიცირებული — ხედავს ყველაფერს, მაგრამ ჯგუფში გაწევრიანება/შექმნა → ვერიფიკაცია; (C) ვერიფიცირებული — სრული წვდომა. რეგისტრაცია ჩნდება მხოლოდ სოციალურ მოქმედებაზე; წარმატების შემდეგ — ერთჯერადი pop-up ვერიფიკაციის რბილი მინიშნებით („მოგვიანებით" თვალსაჩინო).</p></div>
+          <div class="t5why"><b>რატომ უკეთესი:</b> სანდრო ხახუნის გარეშე ეშვება, თეკლა კი ნდობით სავსე ჯგუფურ შრეს იღებს — ერთი არქიტექტურა ორივეს ემსახურება, არცერთს არ აზარალებს.</div>
+        </div>
+      </article>
+
+      <article class="t5 reveal">
+        <div class="t5rank">03</div>
+        <div class="t5body">
+          <div class="t5cat">Trust &amp; Safety · თეკლა</div>
+          <h3>„ვინ მიდის" + ორგანიზატორის გამიჯვნა + ნდობა მოთხოვნამდე</h3>
+          <div class="t5ba"><span class="b">ერთი სახელი „ანა"</span><span class="ar">→</span><span class="a">ავატარები + ორგანიზატორი + ნდობა</span></div>
+          <div class="t5p"><span class="lab before">ადრე</span><p>აქტივობის დეტალებზე „ვინ მიდის" მხოლოდ ერთ სახელს აჩვენებდა; ორგანიზატორი არ იყო გამოყოფილი მონაწილეებისგან; სრულ პროფილამდე 4 ეკრანი იყო.</p></div>
+          <div class="t5p"><span class="lab prob">პრობლემა</span><p>თეკლას მთავარი გადაწყვეტის ბერკეტია „ვინ არიან ეს ხალხი და ვინ მასპინძლობს". ერთი სახელი არაფერს ეუბნებოდა; <b>ორგანიზატორის სანდოობა</b> საერთოდ არ ჩანდა; 4-ეკრანიანი გზა ზედმეტ ხახუნს ქმნიდა.</p></div>
+          <div class="t5p"><span class="lab sol">გადაჭრა</span><p>„ვინ მიდის" გახდა <b>ავატარების სტეკი + რაოდენობა</b>; დაემატა ცალკე <b>„ორგანიზატორი" ბლოკი</b> ნდობის სიგნალებით (✓ დადასტურებული · ★ რეიტინგი · შეხვედრების რაოდენობა), „ვინ მიდის"-ის ზემოთ; რიგითი წევრის სრული ხედი გადავიდა მოდალში, ცალკე ფეიჯი დარჩა მხოლოდ სრული ისტორიისთვის. ყველაფერი ჩანს <b>მოთხოვნამდე</b>.</p></div>
+          <div class="t5why"><b>რატომ უკეთესი:</b> Trust &amp; Safety აღარ არის მხოლოდ „ფუნქცია სიაში" — ის გადაწყვეტის მომენტში, თვალწინ დგას.</div>
+        </div>
+      </article>
+
+      <article class="t5 reveal">
+        <div class="t5rank">04</div>
+        <div class="t5body">
+          <div class="t5cat">შინაარსი · სანდრო + ნინო</div>
+          <h3>სავალდებულო აღწერა — ცარიელი აქტივობიდან სანდო აქტივობამდე</h3>
+          <div class="t5ba"><span class="b">ცარიელი ზოლები</span><span class="ar">→</span><span class="a">რეალური აღწერა</span></div>
+          <div class="t5p"><span class="lab before">ადრე</span><p>აქტივობას აღწერა არ ჰქონდა — დეტალების ეკრანზე ცარიელი ნაცრისფერი ზოლები იდგა, შექმნის ფორმაში აღწერის ველი საერთოდ არ იყო.</p></div>
+          <div class="t5p"><span class="lab prob">პრობლემა</span><p>ცარიელი ან გაუგებარი აქტივობა ვერც გადაწყვეტას აძლევდა მომხმარებელს (სად, რა, რისთვის) და ვერც ნდობას. სანდროს ფაქტი სჭირდება, თეკლას — უსაფრთხოების განცდა. ცარიელი აღწერა პირდაპირ <b>ასუსტებდა Trust &amp; Safety-ს</b>.</p></div>
+          <div class="t5p"><span class="lab sol">გადაჭრა</span><p>შექმნის ფორმაში დაემატა <b>სავალდებულო „აღწერა" ველი</b> (placeholder ფაქტობრივი წერისკენ); დეტალებზე ცარიელი ზოლები შეიცვალა <b>ნამდვილი ტექსტით</b> + „მეტის ჩვენება". ეს აისახა CLAUDE.md-შიც — v1 შექმნის ბირთვს დაემატა „აღწერა".</p></div>
+          <div class="t5why"><b>რატომ უკეთესი:</b> ყველა აქტივობა გახდა გასაგები და სანდო ჯერ კიდევ შეერთებამდე — მცირე ხახუნი ორგანიზატორზე, დიდი მოგება ნდობაში.</div>
+        </div>
+      </article>
+
+      <article class="t5 reveal">
+        <div class="t5rank">05</div>
+        <div class="t5body">
+          <div class="t5cat">flow · თეკლა</div>
+          <h3>ჩიხების მოხსნა — უარი, ლოდინი და გაუქმება ალტერნატივებით</h3>
+          <div class="t5ba"><span class="b">ჩიხი წარუმატებლობისას</span><span class="ar">→</span><span class="a">ყოველთვის შემდეგი ნაბიჯი</span></div>
+          <div class="t5p"><span class="lab before">ადრე</span><p>უარის ეკრანი სუსტ ტექსტ-ბმულს სთავაზობდა დასაბრუნებლად; გაგზავნილი მოთხოვნის სტატუსი ვერ ჩანდა; ღონისძიების/ჯგუფის გაუქმება დაუმუშავებელი იყო.</p></div>
+          <div class="t5p"><span class="lab prob">პრობლემა</span><p>წარუმატებლობის წერტილებში (უარი, ლოდინი, გაუქმება) მომხმარებელი ჩიხში ხვდებოდა და აპს ტოვებდა — სწორედ ეს იყო <b>თეკლას journey-ის ერთადერთი დაძაბული მომენტი</b>.</p></div>
+          <div class="t5p"><span class="lab sol">გადაჭრა</span><p>უარის ეკრანმა მიიღო <b>ნეიტრალური ტექსტი + 2–3 ალტერნატივა მაშინვე</b> (ბარათები მთავარ დაჭერად, „აღმოჩენაში დაბრუნება" outline ღილაკად); „ჩემს აქტივობებში" დაემატა <b>სტატუს-ბეჯი</b> (მოლოდინში / დადასტურდა / უარი); გაუქმებამ მიიღო ცალკე ეკრანი + ნოტიფიკაცია ალტერნატივებით. პრინციპი: ჩიხს ყოველთვის მოჰყვება შემდეგი ნაბიჯი.</p></div>
+          <div class="t5why"><b>რატომ უკეთესი:</b> ყველაზე მტკივნეული მომენტები (უარი/გაუქმება) გადაიქცა „აი, სხვა ვარიანტებად" — შენარჩუნება მიტოვების ნაცვლად.</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 1 · TIMELINE ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">1</span>
+      <div><h2>მოგზაურობა — v1-დან v2-მდე</h2>
+      <div class="sub">ექვსი ეტაპი. თითო ეტაპზე — რა დავინახე და რა შეიცვალა.</div></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tnode"><div class="ph">ეტაპი 01</div><div class="tt">v1 — საწყისი wireframe (25 ეკრანი)</div><div class="td">სრული mobile flow შავ-თეთრში: აღმოჩენა, ჯგუფი, ვერიფიკაცია, შექმნა, ანგარიში. კარგი ბაზა — მაგრამ გასატესტი.</div></div>
+      <div class="tnode"><div class="ph">ეტაპი 02</div><div class="tt">ორმაგი მიმოხილვა — Design Critique + UX Copy</div><div class="td">ორი დამოუკიდებელი აგენტი, ერთი ორკესტრატორი. დაიჭირა: <b>„თქვენ/შენ" არევა</b> (11 სტრიქონი), ცარიელი ღილაკები, ჩიხები, ერთი ცნება — სამი სახელით.</div></div>
+      <div class="tnode alt"><div class="ph">ეტაპი 03</div><div class="tt">15 ქეისი — პროდუქტის ღრმა გადააზრება</div><div class="td">თითო ქეისი გავტესტე <b>3 პერსონაზე</b> (თეკლა/სანდრო/ნინო) + solo/ჯგუფური + ზღვრულ სცენარებზე. აქედან გამოიკვეთა ცენტრალური ინსაითი — ჯგუფური vs ღია.</div></div>
+      <div class="tnode alt"><div class="ph">ეტაპი 04</div><div class="tt">v2 — გადაწყობილი არქიტექტურა</div><div class="td">3 მდგომარეობა (ანონიმური · ავტ.+არავერიფ. · ვერიფიცირებული), privacy-მოდელი (პროფილი მოდალში), gating, „ვინ მიდის" ორგანიზატორით.</div></div>
+      <div class="tnode"><div class="ph">ეტაპი 05</div><div class="tt">5 სადებატო წერტილი — ცოცხალი კამათი</div><div class="td">აუდიტამდე გავაჩერე 5 ღია საკითხი და ვიკამათეთ — ჰიბრიდული ფიდი, რუკა, ადგილები, „დაინტერესება", სავსე აქტივობა.</div></div>
+      <div class="tnode"><div class="ph">ეტაპი 06</div><div class="tt">ნილსენის აუდიტი — 2 მთავარ ეკრანზე</div><div class="td">აღმოჩენა + აქტივობის დეტალები, თითო აღმოჩენაზე: პრობლემა+მტკიცებულება · ჰევრისტიკა · სიმძიმე 0–4 · რეკომენდაცია.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2 · PRINCIPLES ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">2</span>
+      <div><h2>როგორ ვაზროვნებ — სამუშაო პრინციპები</h2>
+      <div class="sub">მეთოდი, რომელიც ყველა გადაწყვეტილების უკან იდგა.</div></div>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal"><div class="pn">01</div><h3>ყველა ცვლილებას ვამოწმებ 3 პერსონაზე</h3><p>თეკლა (მაძიებელი), სანდრო (Solo), ნინო (ორგანიზატორი) + solo/ჯგუფური + ზღვრული სცენარები. თუ ერთ პერსონას აფუჭებს — არ ვამატებ.</p></div>
+      <div class="pcard reveal"><div class="pn">02</div><h3>სცენარი &gt; ვარაუდი</h3><p>არ ვიგონებ, რაც ეკრანზე არ ჩანს. ჯერ ვეძებ, სად იშლება იდეა, მერე ვაგებ გადაწყვეტას.</p></div>
+      <div class="pcard reveal"><div class="pn">03</div><h3>ჩაკეტილ გადაწყვეტილებას არ ვცვლი უკითხავად</h3><p>95/5 წესი: ბრიფი/პერსონები/ჩაკეტილი ლოგიკა იცვლება მხოლოდ შეთანხმებით. კონფლიქტი → flag, არა ცალმხრივი ცვლილება.</p></div>
+      <div class="pcard reveal"><div class="pn">04</div><h3>მიდრეკილებას ვცემ პატივს, მაგრამ ვამოწმებ</h3><p>როცა მონაცემები მომხმარებლის ინტუიციას ეწინააღმდეგება (მაგ. პროფილის ფეიჯი), ხმამაღლა ვამბობ მიზეზს და ვტოვებ საბოლოო გადაწყვეტას მას.</p></div>
+      <div class="pcard reveal"><div class="pn">05</div><h3>Trust &amp; Safety = ფუნქცია</h3><p>ნდობა არა მხოლოდ რისკის შემცირება — პროდუქტის მთავარი ღირებულება. ბეჯი, ისტორია, ორგანიზატორის ხილვადობა მოთხოვნამდე.</p></div>
+      <div class="pcard reveal"><div class="pn">06</div><h3>ჩიხი არასდროს</h3><p>უარი, გაუქმება, ცარიელი შედეგი — ყველა ჩიხს მაშინვე მოჰყვება ალტერნატივა. წარუმატებლობის სცენარიც გამოცდილების ნაწილია.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 · SPINE INSIGHT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">3</span>
+      <div><h2>ცენტრალური ინსაითი — ჯგუფური vs ღია</h2>
+      <div class="sub">15-დან 4 ქეისი (1 · 5 · 11 · 15) ერთ ფუნდამენტურ დიქოტომიას დაეყრდნო. ერთი ცნება, რომელმაც მთელი პროდუქტი დაალაგა.</div></div>
+    </div>
+    <div class="spine reveal">
+      <div class="lbl">ხერხემალი</div>
+      <h3>ორი ბარიერი → ორი ტიპის აქტივობა</h3>
+      <p>აპს ორი მომხმარებელი ჰყავს: ვისაც კომპანია უნდა (სოციალური ბარიერი) და ვისაც უბრალოდ ინფორმაცია (ინფორმაციული ბარიერი). ამიტომ აქტივობაც ორგვარია — და ეს განსხვავება ყველგან თანმიმდევრულად უნდა გამოჩნდეს.</p>
+      <table class="stab">
+        <thead><tr><th></th><th>ჯგუფური აქტივობა</th><th>ღია ღონისძიება (solo-friendly)</th></tr></thead>
+        <tbody>
+          <tr><td>შემოერთება</td><td class="g">მოთხოვნა → ორგანიზატორის დადასტურება</td><td class="g">მოთხოვნა არ არის — უბრალოდ მიდიხარ</td></tr>
+          <tr><td>„ვინ მიდის"</td><td class="g">დადასტურებული წევრები + ორგანიზატორი</td><td class="g">ჯგუფის სია არ არსებობს</td></tr>
+          <tr><td>ჯგუფური ჩატი</td><td class="g">3 დღე</td><td class="g">—</td></tr>
+          <tr><td>სტატუსი ფიდზე</td><td class="g">„N მიდის" (= დადასტურებული)</td><td class="g">სურვ. „N დაინტერესდა"</td></tr>
+          <tr><td>შეფასება</td><td class="g">ორგ. + აქტ. + წევრები (მე-2 დღეს)</td><td class="g">არ ხდება</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:18px;margin-bottom:0;"><b style="color:#fff;">სამი გადაწყვეტილება ხერხემალზე:</b> „going" (FB-სტილის თვით-მონიშვნა) <b style="color:#fff;">არ შემოდის</b> — ხალხი ტყუილად მონიშნავს; ორგანიზატორი ავტომატურად ითვლება წევრადაც; ტერმინი — „ღია ღონისძიება", არა „მარტო წასასვლელი" (Solo არჩევანია, არა პრობლემა).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4 · DECISION CARDS ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">4</span>
+      <div><h2>15 გადაწყვეტილება — ბარათებად</h2>
+      <div class="sub">თითო ბარათი: რა პრობლემა დავიჭირე · სად იშლებოდა (პერსონა/სცენარი) · როგორ გადავწყვიტე · ადრე → ახლა.</div></div>
+    </div>
+    <div class="cards">
+
+      <div class="dcard reveal"><div class="top"><span class="cn">1</span><h3>„ვინ მიდის", ორგანიზატორი, going</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">„ვინ მიდის" ერთ სახელს აჩვენებდა; ორგანიზატორი არ იყო გამიჯნული; 4-ეკრანიანი გზა პროფილამდე.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">თეკლა — გადაწყვეტის ბერკეტი, მაგრამ 4 ეკრანი ბევრია; სანდრო — going-ის იძულება ხმაურია; ნინო — სანდოდ უნდა გამოჩნდეს.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">ცალკე „ორგანიზატორი" ბლოკი; „ვინ მიდის" = ავატარების სტეკი + N; going არ შემოდის; რიგითი წევრი → მოდალი.</span></div>
+        <div class="ba"><span class="pill b">ერთი სახელი „ანა"</span><span class="arrow">→</span><span class="pill a">ავატარები +N · ორგანიზატორი ცალკე</span></div>
+        <div class="chips"><span class="chip tk">თეკლა</span><span class="chip nn">ნინო</span><span class="chip flag">flag: პროფილი</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">2</span><h3>პროფილის გამდიდრება</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">პროფილი ღარიბი — feedback, ისტორია, ორგანიზატორობა არსად ჩანდა.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ნდობა საჭიროა მოთხოვნამდე; mobile-ზე სიმაღლე → progressive disclosure (მოდალი=summary, ფეიჯი=ისტორია).</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">ორმაგი შეფასება „როგორც წევრი / როგორც ორგანიზატორი"; 2 ციტატა + „ყველა შეფასება →"; ისტორია „ვუერთდი/ვაწყობდი".</span></div>
+        <div class="ba"><span class="pill b">ცარიელი პროფილი</span><span class="arrow">→</span><span class="pill a">ორმაგი ისტორია + ციტატები</span></div>
+        <div class="chips"><span class="chip tk">თეკლა</span><span class="chip nn">ნინო</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">3</span><h3>გაზიარება — რისი?</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">გასაგები არ იყო — აქტივობა იზიარება თუ პროფილიც.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">პროფილის გაზიარების usecase სუსტია + privacy-რისკი; აქტივობის გაზიარება — ნამდვილად ღირებული.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">აქტივობის გაზიარება ✓; პროფილის გაზიარება ✕ — ნდობა აპის შიგნით შენდება, არა გარეთ.</span></div>
+        <div class="ba"><span class="pill b">ბუნდოვანი</span><span class="arrow">→</span><span class="pill a">მხოლოდ აქტივობა</span></div>
+        <div class="chips"><span class="chip sd">სანდრო</span><span class="chip">Trust &amp; Safety</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">4</span><h3>სავალდებულო აღწერა</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">აქტივობას აღწერა არ ჰქონდა — დეტალებზე ცარიელი ზოლები იდგა.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">სანდრო/თეკლა — გადაწყვეტისთვის ფაქტი სჭირდებათ; ცარიელი/გაუგებარი აქტივობა Trust &amp; Safety-ს ასუსტებს.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">შექმნაში სავალდებულო „აღწერა" ველი; დეტალებზე ნამდვილი ტექსტი + „მეტის ჩვენება".</span></div>
+        <div class="ba"><span class="pill b">ცარიელი ზოლი</span><span class="arrow">→</span><span class="pill a">რეალური აღწერა</span></div>
+        <div class="chips"><span class="chip nn">ნინო</span><span class="chip lock">CLAUDE.md §5.9</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">5</span><h3>ფილტრი — ტიპის გამიჯვნა</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">ფიდი არ მიჯნავდა ჯგუფურს ღია ღონისძიებისგან.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ორი ბარიერი ≈ ორი ტიპის მომხმარებელი — ფილტრს ეს უნდა შეეძლოს.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">ფილტრში ახალი „ტიპი" სექცია (ყველა / ჯგუფური / ღია ღონისძიება); კატეგორიის ტაბები ცალკე რჩება.</span></div>
+        <div class="ba"><span class="pill b">ერთიანი სია</span><span class="arrow">→</span><span class="pill a">ტიპით გაფილტვრადი</span></div>
+        <div class="chips"><span class="chip sd">სანდრო</span><span class="chip">ხერხემალი</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">6</span><h3>რეგისტრაცია — სქესი + პაროლი</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">women-only არსებობს, მაგრამ რეგისტრაცია სქესს არ კითხულობდა; პაროლის გამეორება არ იყო.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">„მხოლოდ ქალებისთვის" ფილტრს ცხადი მონაცემი სჭირდება, თორემ ვერ მუშაობს.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">signup-ში სქესი (ქალი/კაცი) + პაროლის გამეორება; OAuth-ით სქესი მოგვიანებით (just-in-time).</span></div>
+        <div class="ba"><span class="pill b">სქესის გარეშე</span><span class="arrow">→</span><span class="pill a">სქესი + დადასტურება</span></div>
+        <div class="chips"><span class="chip">women-only</span><span class="chip flag">flag: მე-3 ოფცია</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">7</span><h3>რეგისტრაცია ფეიჯად? + წარმატება</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">ცალკე რეგ-ფეიჯი სჭირდება? რეგისტრაციის შემდეგ რა ხდება?</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ცალკე ფეიჯი არღვევს „კონტექსტურ რეგისტრაციას" (სანდრო წაშლის); ვერიფიკაცია მხოლოდ ჯგუფურს სჭირდება.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">რეგისტრაცია მოდალად რჩება; +ერთჯერადი წარმატების pop-up → ვერიფიკაცია (არჩევითი, „მოგვიანებით" თვალსაჩინო).</span></div>
+        <div class="ba"><span class="pill b">ჩიხი რეგ-შემდეგ</span><span class="arrow">→</span><span class="pill a">pop-up + რბილი ვერიფიკაცია</span></div>
+        <div class="chips"><span class="chip sd">სანდრო</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">8</span><h3>მძღოლი / ID გაწმენდა</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">„მძღოლის ფოტო-ვერიფიკაცია" ვარაუდობდა დოკ. შემოწმებას — ნდობა კი ჯგუფურია.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ID ≠ მართვის უფლების მეტრიკი; სტანდარტი ჯგუფურ ნდობაზე დგას, არა დოკუმენტზე.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">„მძღოლის ფოტო" toggle იშლება; ID-ის რბილი ფრაზა რჩება; მართვის მოწმობა არსად.</span></div>
+        <div class="ba"><span class="pill b">მძღოლის toggle</span><span class="arrow">→</span><span class="pill a">ამოღებული</span></div>
+        <div class="chips"><span class="chip">Trust &amp; Safety</span><span class="chip lock">CLAUDE.md §5.9 განახლდა</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">9</span><h3>„აღმოჩენაში დაბრუნება" ღილაკად</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">უარის ეკრანზე დაბრუნება სუსტი ტექსტ-ბმული იყო.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ჩიხის რისკი; ალტერნატივები უნდა დარჩეს მთავარ ქმედებად.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">→ outline ღილაკი; ალტერნატივის ბარათები რჩება მთავარი დაჭერადი.</span></div>
+        <div class="ba"><span class="pill b">ტექსტ-ბმული</span><span class="arrow">→</span><span class="pill a">outline ღილაკი</span></div>
+        <div class="chips"><span class="chip tk">თეკლა</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">10</span><h3>„ჩემი ღონისძიება" — საჭიროა?</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">ეს ფეიჯი საერთოდ ლოგიკურია? დუბლირებდა day-of ფუნქციებს.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">day-of hub (Share my plan, რუკა, ჩატი, SOS) სხვაგან უკეთ იშლება — დადასტურებულ აქტივობაზე.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">ჯერ გავამდიდრე, მერე შენი დასტურით წავშალე → ახალი „აქტივობა — დადასტურებული წევრი" (day-of).</span></div>
+        <div class="ba"><span class="pill b">„ჩემი ღონისძიება"</span><span class="arrow">→</span><span class="pill a">წაიშალა · day-of გადავიდა</span></div>
+        <div class="chips"><span class="chip tk">თეკლა</span><span class="chip flag">flag: წაშლა (დადასტ.)</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">11</span><h3>შეფასების მოდალი</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">როდის ჩნდება? ვის ვაფასებ? solo-ზეც?</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ჯგუფურის შემდეგ — ორგ./აქტ./წევრები; solo-ზე შეფასება არ უნდა; ხალხი ზარმაცობს → trigger-ით ვხსნი.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">3 სექცია (ორგ. ★ · აქტ. ★ · წევრები ✓ „კარგი თანამგზავრი"); trigger = მე-2 დღეს ნოტიფიკაცია; ღია/solo — არ ჩნდება.</span></div>
+        <div class="ba"><span class="pill b">ერთი „ყველა გამოცხადდა?"</span><span class="arrow">→</span><span class="pill a">3 სექცია · per-წევრი</span></div>
+        <div class="chips"><span class="chip sd">სანდრო</span><span class="chip nn">ნინო</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">12</span><h3>„ვქმნი" → „ვაორგანიზებ"</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">tab-ის სახელი „ვქმნი" არ მუშაობდა; create-ს აღწერა აკლდა.</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">გრამატიკული პარალელი „ვუერთდები"-სთან + მასპინძლობის ტონი.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">→ „ვაორგანიზებ"; create-ში +აღწერა; −მძღოლის toggle (ერთი ფიზიკური ცვლილება ქეის 8-თან).</span></div>
+        <div class="ba"><span class="pill b">„ვქმნი"</span><span class="arrow">→</span><span class="pill a">„ვაორგანიზებ"</span></div>
+        <div class="chips"><span class="chip nn">ნინო</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">13</span><h3>მრავალ-აქტივობიანი მართვა</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">რამდენიმე აქტივობისას მოთხოვნა როგორ უჩანს ორგანიზატორს?</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">ერთი გლობალური სია აბნევს — რომელ აქტივობას ეკუთვნის მოთხოვნა?</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">per-activity: ბარათზე „N მოთხოვნა ›" ხსნის ამ აქტივობის მართვას; topbar = აქტივობის სახელი.</span></div>
+        <div class="ba"><span class="pill b">გენერიკული „მოთხოვნები (3)"</span><span class="arrow">→</span><span class="pill a">per-activity კონტექსტი</span></div>
+        <div class="chips"><span class="chip nn">ნინო</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">14</span><h3>women-only ხილვადობა</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">settings-ის „მხოლოდ ქალებისთვის" ყველას ხომ არ უნდა ჩანდეს?</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">settings = „მე ვინ ვარ" (პირადი); filter = „რა მაჩვენო" (კონტენტი). ორი სხვადასხვა ლოგიკა.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">settings gender-gated (ჩანს მხოლოდ ქალს); filter-ის toggle ყველას ჩანს — ვინაობას არ აცხადებს.</span></div>
+        <div class="ba"><span class="pill b">ყველასთვის ერთნაირად</span><span class="arrow">→</span><span class="pill a">settings მხოლოდ ქალს</span></div>
+        <div class="chips"><span class="chip">women-only</span><span class="chip">privacy</span></div>
+      </div>
+
+      <div class="dcard reveal"><div class="top"><span class="cn">15</span><h3>სტატუს-ბეჯი + ნოტიფიკაციები</h3></div>
+        <div class="drow"><span class="k prob">პრობლემა</span><span class="v">2 მოთხოვნაზე — სტატუსი შეიცვალა თუ არა? გაუქმება → ჩიხი?</span></div>
+        <div class="drow"><span class="k scen">სცენარი</span><span class="v">სანდრო — ტრანზაქციული შეტყობინება OK, მარკეტინგული push არა; გაუქმება ყველასთვის სასარგებლოა.</span></div>
+        <div class="drow"><span class="k sol">გადაწყვეტა</span><span class="v">სტატუს-ბეჯი (მოლოდინში/დადასტურდა/უარი); ნოტიფიკაციებში ახალი ტიპები; გაუქმება → ალტერნატივები.</span></div>
+        <div class="ba"><span class="pill b">სტატუსის გარეშე</span><span class="arrow">→</span><span class="pill a">ბეჯი + გაუქმების ალტერნატივა</span></div>
+        <div class="chips"><span class="chip sd">სანდრო</span><span class="chip">a11y: ტექსტ-ბეჯი</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5 · DEBATE ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">5</span>
+      <div><h2>5 სადებატო წერტილი — ცოცხალი კამათი</h2>
+      <div class="sub">აუდიტამდე გავაჩერე 5 ღია საკითხი. აქ ჩანს, როგორ ვცვლი პოზიციას მტკიცებულების მიხედვით — და როგორ რჩება საბოლოო გადაწყვეტა შენთან.</div></div>
+    </div>
+    <div class="debate">
+      <div class="dbt reveal"><div class="idx">1</div><div class="body"><h3>ჰიბრიდული ფიდი დაიკარგა?</h3>
+        <div class="qa">
+          <div class="line"><span class="tag me">ჩემი ეჭვი</span><span class="t">CLAUDE.md-ში „შენთან ახლოს + მთელ საქართველოში" ჩაკეტილია, v2-ში კი ბრტყელი სიაა — ეს ხომ დარღვევაა?</span></div>
+          <div class="line"><span class="tag you">შენი პასუხი</span><span class="t">ჰიბრიდული ფიდი შეგნებულად შევცვალე — ახლანდელი მიდგომა ამ ტიპის აპს უკეთ შეეფერება.</span></div>
+          <div class="line outl"><span class="tag out">შედეგი</span><span class="t">აუდიტიდან მოიხსნა (აღარ ითვლება დარღვევად); CLAUDE.md განსაახლებელია.</span></div>
+        </div></div></div>
+
+      <div class="dbt reveal"><div class="idx">2</div><div class="body"><h3>რუკა აკლია აქტივობის დეტალს</h3>
+        <div class="qa">
+          <div class="line"><span class="tag me">ჩემი ეჭვი</span><span class="t">ანონიმურ/ღია ვერსიაზე რუკაა, ვერიფიცირებულ ჯგუფურზე — არა. გამორჩა თუ უსაფრთხოების გამო მალავ?</span></div>
+          <div class="line"><span class="tag you">შენი პასუხი</span><span class="t">რუკა = მხოლოდ დანიშნულების წერტილი (მაგ. ყაზბეგი); შეკრების ადგილი აღწერაში წერია. უბრალოდ გამომრჩა.</span></div>
+          <div class="line outl"><span class="tag out">შედეგი</span><span class="t">აუდიტში დარჩა (G1, სიმძ. 3); რეკომენდაცია — რუკა „დანიშნულების წერტილით".</span></div>
+        </div></div></div>
+
+      <div class="dbt reveal"><div class="idx">3</div><div class="body"><h3>ადგილების რაოდენობა</h3>
+        <div class="qa">
+          <div class="line"><span class="tag me">ჩემი ეჭვი</span><span class="t">„ვინ მიდის (12)" ჩანს, მაგრამ რამდენი ადგილია/დარჩა — არა. მოთხოვნის ღირებულება ბუნდოვანია.</span></div>
+          <div class="line"><span class="tag you">შენი პასუხი</span><span class="t">ეს მიდგომა იყოს: „12 მიდის · 2 ადგილი დარჩა".</span></div>
+          <div class="line outl"><span class="tag out">შედეგი</span><span class="t">აუდიტში რეკომენდაციად შევიდა (G2).</span></div>
+        </div></div></div>
+
+      <div class="dbt reveal"><div class="idx">4</div><div class="body"><h3>„დაინტერესება"-ს მოდელი</h3>
+        <div class="qa">
+          <div class="line"><span class="tag me">ჩემი რჩევა</span><span class="t">დააფუძნე პირად სარგებელზე — შენახვა + შეხსენება; რიცხვი რბილ სიგნალად. (რადგან ხალხი სტატუსს ვერ ანახლებს.)</span></div>
+          <div class="line"><span class="tag you">შენი გადაწყვეტა</span><span class="t">მინიმალური — მხოლოდ რიცხვი, შენახვის/შეხსენების გარეშე.</span></div>
+          <div class="line outl"><span class="tag out">შედეგი</span><span class="t">ღია = მხოლოდ რიცხვი, ჯგუფური = სახეები — განსხვავება განზრახია, არა შეცდომა.</span></div>
+        </div></div></div>
+
+      <div class="dbt reveal"><div class="idx">5</div><div class="body"><h3>სავსე აქტივობა</h3>
+        <div class="qa">
+          <div class="line"><span class="tag me">ჩემი ეჭვი</span><span class="t">სავსე/დახურული მდგომარეობა არსად ჩანს — საჭიროა „ადგილები ამოიწურა" state?</span></div>
+          <div class="line"><span class="tag you">შენი პასუხი</span><span class="t">სავსე აქტივობა explore-დან ქრება და ბრუნდება, თუ ადგილი გათავისუფლდა — ცალკე state არ გვჭირდება.</span></div>
+          <div class="line outl"><span class="tag out">შედეგი</span><span class="t">აუდიტიდან მოიხსნა; მხოლოდ გაზიარებული ბმულის edge-case დარჩა შესამჩნევად.</span></div>
+        </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6 · AUDIT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">6</span>
+      <div><h2>ნილსენის აუდიტი — სისტემური შეფასება</h2>
+      <div class="sub">2 მთავარ ეკრანზე (აღმოჩენა + აქტივობის დეტალები). სიმძიმე 0–4. ფოკუსი — სტრუქტურა/flow/ლოგიკა.</div></div>
+    </div>
+    <div class="audit-grid">
+      <div class="abox reveal">
+        <h3><span class="sq"></span>აღმოჩენა (ფიდი)</h3>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>აქტიური ფილტრი არ ჩანს</b> — გაფილტვრის შემდეგ chips/summary არ არის (#1 ხილვადობა).</span></div>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>დალაგების ლოგიკა ბუნდოვანი</b> — მანძილი/თარიღი/რელევანტურობა გაურკვეველია (#1·#2).</span></div>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>ცარიელი შედეგის მდგომარეობა არ არსებობს</b> (#9 შეცდომიდან გამოსვლა).</span></div>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>ლოკაცია-უარის state აკლია</b> — მანძილი ჩანს, ნებართვა — არა (#1·#5).</span></div>
+        <div class="find"><span class="sev s1">1</span><span class="ft"><b>„დაინტერესება" toggle-ს on/off feedback აკლია</b> (#1).</span></div>
+        <div class="find"><span class="sev s1">1</span><span class="ft"><b>„აღმოაჩინე" vs „აღმოჩენა"</b> — ერთი ადგილი, ორი სახელი (#4).</span></div>
+      </div>
+      <div class="abox reveal">
+        <h3><span class="sq"></span>აქტივობის დეტალები</h3>
+        <div class="find"><span class="sev s3">3</span><span class="ft"><b>რუკა/მდებარეობა აკლია</b> ვერიფიცირებულ ვერსიას, რომელზეც მოქმედებ (#2·#1).</span></div>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>ადგილების რაოდენობა არ ჩანს</b> — „12 მიდის · 2 ადგილი დარჩა" საჭიროა (#1).</span></div>
+        <div class="find"><span class="sev s2">2</span><span class="ft"><b>ჯგუფის ნდობის აგრეგატი აკლია</b> — „12-დან 10 ვერიფიცირებული" (#6).</span></div>
+        <div class="find"><span class="sev s1">1</span><span class="ft"><b>აღწერის შეკვეცა არათანმიმდევრული</b> (#4).</span></div>
+        <div class="find"><span class="sev s1">1</span><span class="ft"><b>მოთხოვნის მოლოდინი ბუნდოვანი</b> — წერილი/დრო (#1·#10).</span></div>
+      </div>
+    </div>
+    <div class="strengths reveal">
+      <div class="lbl">რა მუშაობს კარგად</div>
+      <ul>
+        <li>ორგანიზატორი მკაფიოდ გამიჯნულია მონაწილეებისგან, ნდობის სიგნალებით — პირდაპირ ემსახურება Trust &amp; Safety-ს.</li>
+        <li>აღწერა კონკრეტულია; „ვინ მიდის" ჩანს მოთხოვნამდე (ჩაკეტილი გადაწყვეტილება დაცულია).</li>
+        <li>პატიოსანი CTA + helper აყენებს სწორ მოლოდინს; ფიდი იხსნება შესვლის გარეშე (სანდრო).</li>
+      </ul>
+    </div>
+    <div class="qbox reveal">
+      <div class="lbl">3 ღია კითხვა, რომელიც შეფასებას გააუმჯობესებს</div>
+      <ol>
+        <li>ფიდი რით ლაგდება ნაგულისხმევად — მანძილით, თარიღით თუ რელევანტურობით?</li>
+        <li>ფასიანი ღონისძიება როგორ იხდის — აპში თუ ადგილზე?</li>
+        <li>გვინდა ჯგუფის ნდობის აგრეგატი დეტალებზე — კონფიდენციალურობა vs ნდობის სიგნალი?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7 · OPEN / NEXT ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">7</span>
+      <div><h2>ღია წერტილები და შემდეგი ნაბიჯები</h2>
+      <div class="sub">რა რჩება გადასაწყვეტი — იმის ჩვენება, რომ ვიცი, სად არ არის ჯერ პასუხი.</div></div>
+    </div>
+    <div class="opens">
+      <div class="ocard reveal"><div class="ot">CLAUDE.md-ის სინქრონი</div><p>ჰიბრიდული ფიდის ცვლილება ჯერ კიდევ ჩაკეტილ გადაწყვეტილებად წერია — source of truth უნდა განახლდეს.</p></div>
+      <div class="ocard reveal"><div class="ot">მესამე სქესის ოფცია</div><p>v1-ში non-goal (women-only ცხად მონაცემს ეყრდნობა) — მომავალში გადასახედი.</p></div>
+      <div class="ocard reveal"><div class="ot">გადახდის ნაკადი</div><p>ფასიანი ღონისძიების გადახდა — აპში თუ ადგილზე — ჯერ არ არის wireframe-ში.</p></div>
+      <div class="ocard reveal"><div class="ot">ჯგუფის ნდობის აგრეგატი</div><p>„N-დან M ვერიფიცირებული" დეტალებზე — კონფიდენციალურობის vs ნდობის ბალანსი.</p></div>
+      <div class="ocard reveal"><div class="ot">გაზიარებული ბმული → სავსე</div><p>თუ ბმულით სავსე აქტივობაზე მოხვდები, რბილი „ადგილები ამოიწურა" დაგვეხმარება.</p></div>
+      <div class="ocard reveal"><div class="ot">hi-fi-ის მზადება</div><p>tap-არეები ≥44px, წაკითხვადი ზომები, ფერი სტატუსისთვის — wireframe-ში ჩანიშნული.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-thesis reveal">პრობლემის დანახვა, სცენარზე გატესტვა და გადაჭრა — <em>ეს არის UX thinking-ის ბირთვი.</em></div>
+    <div class="flinks reveal">
+      <a class="flink" href="Wireframes_All_Screens_v2.html">wireframe v2 <span class="ar">↗</span></a>
+      <a class="flink" href="15Cases_Analysis.md">15 ქეისის ანალიზი <span class="ar">↗</span></a>
+      <a class="flink" href="Wireframes_All_Screens_Review.md">ორმაგი მიმოხილვა <span class="ar">↗</span></a>
+      <a class="flink" href="Audit_Nielsen_2Screens_v2.pdf">ნილსენის აუდიტი (PDF) <span class="ar">↗</span></a>
+      <a class="flink" href="https://www.figma.com/design/YD52gh0Ej1Vv3HZGwcbMZH/Gasvla---Wireframes?node-id=85-410&t=WJagvO0nWBQ6aPnD-1" target="_blank" rel="noopener">Figma <span class="ar">↗</span></a>
+    </div>
+    <div class="fine">გასვლა · UX/Product Design process log · 2026-06 · შემუშავდა ერთი სამუშაო სესიის განმავლობაში (კრიტიკა → 15 ქეისი → დებატი → აუდიტი).</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

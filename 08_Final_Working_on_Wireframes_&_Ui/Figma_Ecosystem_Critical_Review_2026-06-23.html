@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gasvla — Figma Ecosystem · Critical Design Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --t50:#ecf9fc; --t100:#d4f0f5; --t600:#006e81; --t700:#00596a; --t800:#003f4e; --t900:#002934;
+    --page:#f5f8fa; --card:#ffffff; --raised:#f1f5f6; --sunken:#e9eef0;
+    --ink:#161d21; --ink2:#3f464a; --muted:#666d70;
+    --line:#dde1e3; --line2:#c9ced0;
+    --ok:#35794b; --ok-soft:#e2fae7; --ok-ink:#17552e;
+    --warn:#c18434; --warn-soft:#ffeec8; --warn-ink:#7a4b21;
+    --neg:#c62828; --neg-soft:#fdeded; --neg-ink:#971c1c;
+    --info:#196ea9; --info-soft:#e6f0f8;
+    --women:#8e4d89; --rating:#e3ad4b;
+    --shadow1:0 1px 2px rgba(15,23,30,.06); --shadow2:0 8px 26px rgba(15,23,30,.10);
+    --radius:16px; --maxw:1060px;
+    --sans:"Noto Sans","Noto Sans Georgian",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--page);line-height:1.6;font-size:16px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:var(--t700)}
+  code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--sunken);padding:1px 6px;border-radius:6px;color:var(--t800)}
+
+  /* Header */
+  header.hero{background:linear-gradient(135deg,var(--t800),var(--t600));color:#fff;padding:54px 0 46px}
+  header.hero .wrap{display:grid;gap:18px}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
+  header.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;margin:0;font-weight:700;letter-spacing:-.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.92}
+  .meta b{font-weight:600}
+  .scorewrap{display:flex;align-items:center;gap:20px;margin-top:8px;flex-wrap:wrap}
+  .bigscore{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:14px 22px;border-radius:14px}
+  .bigscore .n{font-size:40px;font-weight:700;line-height:1}
+  .bigscore .d{font-size:15px;opacity:.85}
+  .verdict{flex:1;min-width:260px;font-size:15.5px;opacity:.95}
+
+  /* TOC */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:10px 22px}
+  nav.toc a{font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{background:var(--t50);color:var(--t700)}
+
+  main{padding:40px 0 70px}
+  section{margin:0 0 46px;scroll-margin-top:64px}
+  h2{font-size:25px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--t600)}
+  h2 .num{color:var(--t600)}
+  h3{font-size:18.5px;font-weight:700;margin:30px 0 10px;color:var(--t800)}
+  h4{font-size:15.5px;font-weight:700;margin:20px 0 6px}
+  p{margin:10px 0}
+
+  /* Cards */
+  .grid{display:grid;gap:16px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow1)}
+  .scorecard{display:flex;flex-direction:column;gap:6px}
+  .scorecard .lab{font-size:13px;font-weight:600;color:var(--muted)}
+  .scorecard .val{font-size:28px;font-weight:700;color:var(--t700)}
+  .scorecard .val small{font-size:14px;color:var(--muted);font-weight:500}
+  .scorecard .note{font-size:13.5px;color:var(--ink2)}
+  .bar{height:7px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t600),var(--t500,#008597))}
+
+  /* Callouts */
+  .call{border-left:4px solid var(--t600);background:var(--t50);padding:14px 18px;border-radius:10px;margin:16px 0}
+  .call.good{border-color:var(--ok);background:var(--ok-soft)}
+  .call.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .call.bad{border-color:var(--neg);background:var(--neg-soft)}
+  .call h4{margin:0 0 4px}
+
+  /* Badges */
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+  .p0{background:var(--neg-soft);color:var(--neg-ink)}
+  .p1{background:var(--warn-soft);color:var(--warn-ink)}
+  .p2{background:var(--info-soft);color:#134f78}
+  .ok{background:var(--ok-soft);color:var(--ok-ink)}
+  .id{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted)}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--raised);font-weight:700;font-size:12.5px;letter-spacing:.02em;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .pass{color:var(--ok-ink);font-weight:700}
+  .fail{color:var(--neg);font-weight:700}
+  .cell-fail{background:var(--neg-soft)}
+  .cell-pass{background:var(--ok-soft)}
+  .cell-watch{background:var(--warn-soft)}
+
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .lede{font-size:17px;color:var(--ink2)}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Critical Design Review · QA-level audit</div>
+    <h1>Gasvla — Figma Ecosystem Review</h1>
+    <div class="meta">
+      <span><b>File:</b> Gasvla – Wireframes (<span class="mono" style="background:rgba(255,255,255,.15);color:#fff">YD52gh0…</span>)</span>
+      <span><b>Date:</b> 2026-06-23</span>
+      <span><b>Scope:</b> UI · Screens · UI Kit Components · Foundations · Variables</span>
+      <span><b>Excluded:</b> Wireframes page</span>
+    </div>
+    <div class="scorewrap">
+      <div class="bigscore"><span class="n">7.3</span><span class="d">/ 10 overall</span></div>
+      <div class="verdict">Strong product thinking and a <b>professional two-tier token core</b>, dragged down by <b>design-system hygiene</b> (orphans, duplication) and a handful of <b>accessibility &amp; scope gaps</b> (border contrast, touch targets, monolingual file). Grounded entirely in the live file; contrast computed on real hex.</div>
+    </div>
+  </div>
+</header>
+
+<div style="background:var(--ok-soft);border-top:3px solid var(--ok);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="padding:22px">
+    <h2 style="border:none;color:var(--ok-ink);font-size:21px;margin:0 0 6px">✅ Remediation status — executed &amp; verified 2026-06-23</h2>
+    <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink2)">All five phases were run <b>in the live Figma file</b> and verified (instance / live-tree scans + screenshots). The audit below documents the <b>original</b> state. Both HTML sources (<code>ui_screens.html</code>, <code>UI_Kit.html</code>) were synced to match.</p>
+    <table>
+      <tr><th>Area</th><th>Finding</th><th>Status</th></tr>
+      <tr class="cell-pass"><td>Orphans / clutter</td><td><span class="id">A2a·b·c</span></td><td><span class="pass">✅ Fixed</span> — 8 dead components + <code>Badge/Verified</code> deleted; <code>TopNav2→TopNav</code>; kit consolidated; stray instance removed</td></tr>
+      <tr class="cell-pass"><td>Component adoption</td><td><span class="id">A2d·B1·B4</span></td><td><span class="pass">✅ Fixed</span> — <code>Stepper</code> for seats; <b>Share my plan</b> on Confirmed; filter live-count</td></tr>
+      <tr class="cell-pass"><td>Gated explanation</td><td><span class="id">B2</span></td><td><span class="pass">✅ Already present</span> — a shield note already explained the gate (audit was wrong)</td></tr>
+      <tr class="cell-pass"><td>Border contrast</td><td><span class="id">C1</span></td><td><span class="pass">✅ Fixed</span> — <code>Border/Interactive</code> #7f868a (3.7:1) on all form controls</td></tr>
+      <tr class="cell-pass"><td>Warning-as-text</td><td><span class="id">C2</span></td><td><span class="pass">✅ N/A</span> — 0 instances (already used Warning/Ink)</td></tr>
+      <tr class="cell-pass"><td>Rating stars</td><td><span class="id">C3</span></td><td><span class="pass">✅ Fixed</span> — empty outline + filled dark-gold edge</td></tr>
+      <tr class="cell-pass"><td>Touch targets</td><td><span class="id">C4</span></td><td><span class="pass">✅ Fixed</span> — chips → 44px (toggle/radio compliant via ≥44px rows)</td></tr>
+      <tr class="cell-pass"><td>Spacing tokens</td><td><span class="id">new</span></td><td><span class="pass">✅ Fixed</span> — 1,311 paddings/gaps → <code>Space</code> tokens (was 0%); <code>Space 18</code> added</td></tr>
+      <tr class="cell-pass"><td>Radius tokens</td><td><span class="id">new</span></td><td><span class="pass">✅ Fixed</span> — non-device radii bound; 72 phone-frame corners left as chrome</td></tr>
+      <tr class="cell-watch"><td>Variables SSOT</td><td><span class="id">A1a</span></td><td>◐ Partial — spacing + radius tokenized; OKLCH↔hex <i>color</i> reconciliation still recommended</td></tr>
+      <tr class="cell-watch"><td>Foundations · localization · responsive · prototype · pills</td><td><span class="id">A1b·D1·D2·D5·D7</span></td><td>○ Pending (optional, larger scope)</td></tr>
+    </table>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)"><code>StatusBadge</code> was kept (canonical status component), not force-adopted onto the bespoke <code>vbadge</code>/<code>minibadge</code> pills — a genuinely different pattern.</p>
+  </div>
+</div>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Summary</a>
+  <a href="#arch">1 · System Architecture</a>
+  <a href="#flows">2 · UI / UX Flows</a>
+  <a href="#a11y">3 · Accessibility</a>
+  <a href="#addendum">4 · Auditor's Addendum</a>
+  <a href="#fixes">5 · Fix list</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <h2><span class="num">0 ·</span> Executive summary</h2>
+    <p class="lede">This is one of the more thoroughly considered accelerator design systems I've audited — which is exactly why it earns a hard review. The token architecture is genuinely professional, the screen set ships the empty / loading / offline / error / rejected states most portfolios omit, and Trust &amp; Safety is wired into the flows rather than bolted on. Three things hold it back:</p>
+    <div class="grid cols-3">
+      <div class="card"><h4>① Accessibility</h4><p style="font-size:14px;margin:4px 0">Text contrast is strong, but <b>every border fails 1.4.11</b> (1.3–1.6:1 vs 3:1), rating gold is 2.03:1, <code>Warning</code> text is 3.17:1, and <b>chips/toggles are under 44px</b>.</p></div>
+      <div class="card"><h4>② Library hygiene</h4><p style="font-size:14px;margin:4px 0"><b>~9 of ~50 components are orphans</b>, there are <b>two parallel nav organisms</b>, the kit is <b>fragmented across 3 frames</b> with a stray instance at negative-x, and the live nav lives in a dated "Added" appendix.</p></div>
+      <div class="card"><h4>③ Governance / scope</h4><p style="font-size:14px;margin:4px 0">Two sources of truth disagree (DESIGN.md OKLCH vs Figma hex), the product is <b>bilingual but the file is 100% Georgian</b>, and it's a <b>single device size with no prototype</b>.</p></div>
+    </div>
+
+    <h3>Scorecard</h3>
+    <div class="grid cols-3">
+      <div class="card scorecard"><span class="lab">Variables / tokens</span><span class="val">8.5<small>/10</small></span><div class="bar"><i style="width:85%"></i></div><span class="note">Two-tier, aliased, fully tokenized — genuinely strong.</span></div>
+      <div class="card scorecard"><span class="lab">Component library</span><span class="val">6.5<small>/10</small></span><div class="bar"><i style="width:65%"></i></div><span class="note">Good bones, ~18% dead weight + duplication.</span></div>
+      <div class="card scorecard"><span class="lab">Screen &amp; flow UX</span><span class="val">8.5<small>/10</small></span><div class="bar"><i style="width:85%"></i></div><span class="note">Exceptional state coverage; a few spec misses.</span></div>
+      <div class="card scorecard"><span class="lab">Consistency (screens↔kit)</span><span class="val">8<small>/10</small></span><div class="bar"><i style="width:80%"></i></div><span class="note">639 instances, token-bound; minor bespoke chrome.</span></div>
+      <div class="card scorecard"><span class="lab">Accessibility (AA)</span><span class="val">6<small>/10</small></span><div class="bar"><i style="width:60%"></i></div><span class="note">Text great; borders/targets/stars fail.</span></div>
+      <div class="card scorecard"><span class="lab">Ecosystem / governance</span><span class="val">6.5<small>/10</small></span><div class="bar"><i style="width:65%"></i></div><span class="note">SSOT drift, naming, monolingual, static.</span></div>
+    </div>
+    <div class="legend"><b>Severity:</b>
+      <span><span class="tag p0">P0</span> ship-blocker</span>
+      <span><span class="tag p1">P1</span> credibility</span>
+      <span><span class="tag p2">P2</span> governance/scope</span>
+      <span><span class="tag ok">✓</span> strength</span>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="arch">
+    <h2><span class="num">1 ·</span> System Architecture (Foundations &amp; Components)</h2>
+
+    <h3>1.1 Variables — the strongest part of the project</h3>
+    <div class="call good"><h4>✓ What's right (credit)</h4>
+    Verified live two-tier model: <b>Primitive</b> <code>Role/Step</code> (full ramps 50→950) + <b>Semantic</b> <code>Role/State</code> aliased to primitives, with one convention across all six color roles — <code>Default=600 · Hover=700 · Pressed=800 · Disable=200 · Soft=50 · Ink=700 · On=#fff</code>. Typography (8 styles), Elevation, Spacing, Radius all tokenized. <code>get_variable_defs</code> on Home (<span class="id">656:1641</span>) confirms screens consume the tokens, not hardcoded values. This is scalable and serious.</div>
+
+    <table>
+      <tr><th style="width:60px">#</th><th>Problem (evidenced)</th><th>Recommendation</th></tr>
+      <tr><td><span class="tag p2">A1a</span></td><td><b>Two sources of truth disagree.</b> DESIGN.md is OKLCH; Figma is hex (e.g. <code>Negative #c62828</code>). The team's own GoldStandard plan flags drift in <code>Text/Muted</code>, <code>Surface/Page</code>, <code>Negative</code>, <code>Rating</code>.</td><td>Declare <b>Figma Variables the SSOT</b>; regenerate the DESIGN.md table from Figma; mark it "derived, do not edit."</td></tr>
+      <tr><td><span class="tag p1">A1b</span></td><td><b>Foundations doc out of sync.</b> <code>Surface/Screen #f8fbfb</code> is used on screens but is <b>not shown</b> on the Foundations page (<span class="id">241:954</span>, which lists only Page/Card/Raised/Sunken).</td><td>Add <code>Surface/Screen</code> to the swatches; diff "exists" vs "documented."</td></tr>
+      <tr><td><span class="tag p2">A1c</span></td><td><b>Aliasing collisions.</b> <code>Text/Brand</code> = <code>Primary/Ink</code> = <code>Primary/Hover</code> = <code>#00596a</code>. Three roles resolve identically — you can't diverge hover/ink/link later.</td><td>Document as intentional, or split <code>Primary/Hover</code> off 700 now.</td></tr>
+      <tr><td><span class="tag p2">A1d</span></td><td><b>Warning ramp steps unevenly.</b> <code>600 #c18434 → 700 #7a4b21</code> is a far larger lightness drop than the other ramps (skips ~<code>#9d6a2a</code>).</td><td>Re-derive Warning 600–800 to match the ΔL cadence of the other ramps.</td></tr>
+      <tr><td><span class="tag p1">A1e</span></td><td><b>Baked-fill workaround hides hardcoded values.</b> Per build log, instance <b>root</b> fills bound to a variable rendered black, so resolved RGB was baked into the paint — those fills won't follow a token change.</td><td>Audit root-fill overrides; move fills to child frames (which render bindings) or re-bind; log any still baked.</td></tr>
+      <tr><td><span class="tag ok">note</span></td><td><b>Single mode only.</b> No dark theme — a deliberate decision (DESIGN.md "one theme"), not a defect.</td><td>Record "single mode by decision" on the Foundations page so it doesn't read as an omission.</td></tr>
+    </table>
+
+    <h3>1.2 Components — good atomic structure, real clutter</h3>
+    <div class="call good"><h4>✓ What's right</h4>Clean <b>Atoms → Molecules → Organisms → Icons</b> taxonomy (<span class="id">309:1222</span>), variant-driven, with strong state coverage (Button 4×3; inputs 5 states; a thoughtful <code>Toggle/On-women</code>). Screens are ~88% instanced (639 instances).</div>
+
+    <h4>1.2.1 Orphan components — defined, never placed in <span class="id">UI · Screens</span></h4>
+    <p style="font-size:14px"><i>Method:</i> page-wide <code>&lt;instance&gt;</code> scan of <span class="id">239:954</span>. 0 instances = dead, or used only nested inside another component. Confirm in Figma via right-click → <b>"Select all instances"</b> before deleting.</p>
+    <table>
+      <tr><th>Component</th><th class="r">Uses</th><th>Verdict</th><th>Fix</th></tr>
+      <tr class="cell-fail"><td><code>TopNav</code> (old, 3 cfg)</td><td class="r">0</td><td><b>Dead — high</b></td><td>Superseded by <code>TopNav2</code> (62×). Delete; rename TopNav2→TopNav.</td></tr>
+      <tr class="cell-fail"><td><code>BottomSheet</code></td><td class="r">0</td><td><b>Dead — high</b></td><td>Modals are full-page (Filter <span class="id">670:1571</span>). Delete/repurpose.</td></tr>
+      <tr class="cell-fail"><td><code>FooterCTA</code></td><td class="r">0</td><td><b>Dead — high</b></td><td>Footers use raw Button. Adopt everywhere or delete.</td></tr>
+      <tr class="cell-fail"><td><code>ListCard</code></td><td class="r">0</td><td><b>Dead — high</b></td><td>My-activities (<span class="id">690:1571</span>) uses bespoke rows. Delete or refactor rows to it.</td></tr>
+      <tr class="cell-watch"><td><code>StatusBadge</code></td><td class="r">0</td><td>Dead — med</td><td>Status shown via Statebox/bespoke pills. Reconcile.</td></tr>
+      <tr class="cell-watch"><td><code>SectionHeader</code></td><td class="r">0</td><td>Dead — med</td><td>Screens use raw Label/Section text. Delete or adopt.</td></tr>
+      <tr class="cell-fail"><td><code>Stepper</code></td><td class="r">0</td><td><b>Dead — high</b></td><td>+ UX bug: Create "seats" uses a plain text input instead (A2d).</td></tr>
+      <tr class="cell-fail"><td><code>StepDots</code></td><td class="r">0</td><td><b>Redundant</b></td><td>Superseded by <code>StepBar</code> (11×). Keep one.</td></tr>
+      <tr class="cell-fail"><td><code>Badge/Verified</code></td><td class="r">0</td><td><b>Dead — confirmed</b></td><td>Build log: "no usage." Screens use Icon/verified + text.</td></tr>
+      <tr class="cell-watch"><td><code>AvatarStack</code>, <code>OptionList</code></td><td class="r">0*</td><td>Nested-only</td><td>Likely live inside EventCard / Select. Verify before removing.</td></tr>
+    </table>
+    <div class="call bad"><b>~9 genuinely dead components out of ~50 ≈ 18% dead weight.</b> After accessibility, this is the biggest drag on the kit reading as "production."</div>
+
+    <h4>1.2.2 Other component issues</h4>
+    <table>
+      <tr><th style="width:60px">#</th><th>Problem</th><th>Recommendation</th></tr>
+      <tr><td><span class="tag p1">A2b</span></td><td><b>Versioned/dated names + inverted hierarchy.</b> The <b>live</b> nav is <code>TopNav2</code>, sitting (with Spinner/HomeIndicator/Feedback) in a dated frame <b>"UI Kit — Added (2026-06)"</b> outside the atomic sections, while the <b>deprecated</b> <code>TopNav</code> occupies the official Organisms section.</td><td>Delete old TopNav; rename TopNav2→TopNav; fold "Added" + loose StepBar into the right sections; drop versions/dates from names.</td></tr>
+      <tr><td><span class="tag p1">A2c</span></td><td><b>Fragmentation + stray node.</b> Kit spans 3 disconnected frames (<span class="id">309:1222</span>; "Added" @x≈2200; StepBar <span class="id">854:2063</span> @x≈2220) and a <b>stray <code>IconButton</code> at x = −168</b> (<span class="id">785:3418</span>).</td><td>Delete the stray instance; consolidate into one master frame.</td></tr>
+      <tr><td><span class="tag p1">A2d</span></td><td><b>Stepper not used where it belongs.</b> Create → "seats" is free-text (<span class="id">689:1571</span>), inviting invalid input.</td><td>Use <code>Stepper</code> (min 1, sensible max) or add numeric/range validation.</td></tr>
+      <tr><td><span class="tag p2">A2e</span></td><td><b>Bespoke chrome not componentized:</b> removable filter chip (✕), loadmore, map pills, lockstrip, 3 composite Statebox cards. The removable chip recurs.</td><td>Componentize the removable chip as <code>Chip/Filter (removable=true)</code>; document the one-offs.</td></tr>
+      <tr><td><span class="tag p2">A2f</span></td><td><b>Empty component descriptions</b> — no usage / do-&amp;-don't notes.</td><td>Add a one-line description + when-to-use per top-level component.</td></tr>
+    </table>
+  </section>
+
+  <!-- FLOWS -->
+  <section id="flows">
+    <h2><span class="num">2 ·</span> UI Screens &amp; UX Flows</h2>
+
+    <div class="call good"><h4>✓ Heuristic strengths (genuinely above bar)</h4>
+    <ul style="margin:6px 0">
+      <li><b>Exceptional state coverage</b> — empty (<span class="id">665:1838</span>), loading, offline (<span class="id">665:2047</span>), error/validation, rejected (<span class="id">686:1812</span>), cancelled, full, location-denied. Most projects ship only the happy path.</li>
+      <li><b>The rejection screen is a model</b> — neutral copy + 2–3 real alternatives + a way back (no dead end). Fulfils persona Tekla #3 / locked #4.</li>
+      <li><b>Offline is honest &amp; recoverable</b> — names the cause (external sources/TKT.ge), offers Retry + cached.</li>
+      <li><b>T&amp;S wired through flows</b> — two-sided reputation + no-show count + badges on Profile (<span class="id">694:1571</span>); "who's going" with verified + "new member" marker (<span class="id">676:1571</span>); SOS with a false-alarm escape (<span class="id">696:1626</span>); 3-day chat note (<span class="id">692:1789</span>).</li>
+    </ul></div>
+
+    <table>
+      <tr><th style="width:60px">#</th><th>Problem (evidenced)</th><th>Recommendation</th></tr>
+      <tr><td><span class="tag p0">B1</span></td><td><b>"Share my plan" missing where it matters.</b> Confirmed (<span class="id">687:1571</span>) offers only Open chat + View activity, but persona Tekla #2 / locked #4 require the app to <b>offer Share-my-plan at confirmation</b>. Today it's only in a separate safety flow.</td><td>Add a "Share my plan" affordance to <b>Confirmed</b> and <b>Day-of</b> (<span class="id">687:1618</span>). Spec-backed, high value.</td></tr>
+      <tr><td><span class="tag p1">B2</span></td><td><b>Gated state under-explains the gate.</b> <span class="id">673:1765</span> signals locking only via the CTA label; no lock icon or one-line "why."</td><td>Add a lock glyph + one line ("This group requires verification") above the CTA.</td></tr>
+      <tr><td><span class="tag p1">B3</span></td><td><b>Create form — weak error prevention.</b> No required-field markers (description is mandatory per locked #9), seats free-text, no picker affordance.</td><td>Mark required fields, use date/location pickers, validate inline.</td></tr>
+      <tr><td><span class="tag p2">B4</span></td><td><b>Filter CTA lost its live count.</b> Kit BottomSheet says "show 24 results"; the live full-page Filter (<span class="id">670:1571</span>) says "show results" (no count).</td><td>Restore the live result count on the CTA.</td></tr>
+      <tr><td><span class="tag p1">B5</span></td><td><b>Rate-host default ambiguous.</b> On <span class="id">689:1651</span>, what is the came/no-show toggle's state before the organizer acts? Silent "came" or silent false "no-show" both have consequences.</td><td>Default to explicit-unset, or keep "came" + rely on the (good) amber warning. Make it explicit in the spec.</td></tr>
+      <tr><td><span class="tag p2">B6</span></td><td><b>No prototype / interaction layer</b> (verify) — 72 static frames, journeys unproven.</td><td>Wire the spine flow (discover→detail→join→confirm→rate) + the rejection→alternatives recovery.</td></tr>
+    </table>
+
+    <h3>2.3 Consistency (screens ↔ kit)</h3>
+    <p>Strong: screens are heavily instanced and token-bound. The real fault lines are the <b>kit-vs-reality divergences</b> from §1.2 — the kit advertises a <code>BottomSheet</code>, <code>ListCard</code>, <code>StatusBadge</code>, and <code>Stepper</code> the screens replace with bespoke equivalents. <b>Fix the kit and the screens fall in line.</b></p>
+  </section>
+
+  <!-- A11Y -->
+  <section id="a11y">
+    <h2><span class="num">3 ·</span> Accessibility (WCAG 2.x AA)</h2>
+    <p style="font-size:14px">Ratios computed on the <b>live variable hex</b> (sRGB luminance, WCAG formula). AA: <b>4.5:1</b> text, <b>3:1</b> large text / UI &amp; graphics.</p>
+
+    <h3>3.1 Text contrast — strong (credit)</h3>
+    <table>
+      <tr><th>Pair</th><th class="r">Ratio</th><th class="r">Req</th><th>AA</th></tr>
+      <tr class="cell-pass"><td>Text/Primary <code>#161d21</code> → Card</td><td class="r">17.05</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Text/Secondary <code>#3f464a</code> → Card</td><td class="r">9.61</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Text/Muted <code>#666d70</code> → Card</td><td class="r">5.27</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Text/Brand <code>#00596a</code> → Card (links)</td><td class="r">7.96</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>#fff → Primary <code>#006e81</code> (primary btn)</td><td class="r">5.92</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>#fff → Negative <code>#c62828</code> (SOS)</td><td class="r">5.62</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Warning/Ink → Warning/Soft (pending)</td><td class="r">6.41</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Positive/Ink → Positive/Soft (confirmed)</td><td class="r">8.03</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-pass"><td>Women/Ink → Women/Soft</td><td class="r">7.30</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+      <tr class="cell-watch"><td>Info/Default → Info/Soft <i>(thin margin)</i></td><td class="r">4.73</td><td class="r">4.5</td><td class="pass">PASS</td></tr>
+    </table>
+    <p style="font-size:14px">Status is also encoded by <b>icon + shape + color</b> (color-blind safe). Good.</p>
+
+    <h3>3.2 Failures (must fix)</h3>
+    <table>
+      <tr><th style="width:64px">#</th><th>Failure (measured)</th><th>Fix</th></tr>
+      <tr class="cell-fail"><td><span class="tag p0">C1</span></td><td><b>Non-text contrast (1.4.11) FAILS on borders.</b> <code>Border/Default #dde1e3</code> = <span class="fail">1.32:1</span>; <code>Border/Strong #c9ced0</code> = <span class="fail">1.59:1</span> vs the 3:1 floor. Every input outline, card edge, and divider that defines a control is non-compliant — systemic.</td><td>Add a <b><code>Border/Interactive</code> token ≥3:1</b> (≈ <code>#767d80</code>) for control boundaries. Keep the light hairline only for decorative dividers (exempt).</td></tr>
+      <tr class="cell-fail"><td><span class="tag p0">C2</span></td><td><b><code>Warning/Default #c18434</code> as text on white = <span class="fail">3.17:1</span></b> — fails 4.5 (passes 3:1 only as a ≥24px icon).</td><td>Use <code>Warning/Ink #7a4b21</code> (6.4:1) for warning text on light bg, never Warning/Default.</td></tr>
+      <tr class="cell-fail"><td><span class="tag p0">C3</span></td><td><b><code>Rating #e3ad4b</code> on white = <span class="fail">2.03:1</span></b> (graphic) and filled/empty reads as color/opacity.</td><td>Make filled/empty a <b>shape</b> difference (solid vs outline), darken/outline the gold, keep the numeric pairing.</td></tr>
+      <tr class="cell-fail"><td><span class="tag p0">C4</span></td><td><b>Touch targets below minimum.</b> Chip/Filter 76×<b>34</b>, Chip/Category 126×<b>36</b>, Toggle 48×<b>28</b>, Radio <b>22×22</b> — all under 44×44pt / 48dp (WCAG 2.5.5). Button (52) &amp; IconButton (48) are fine.</td><td>Raise chip height to ≥44 (or invisible 44px hit area); enlarge radio/toggle targets.</td></tr>
+      <tr class="cell-watch"><td><span class="tag p1">C5</span></td><td><b>Zero-margin passes.</b> Text/Muted → Sunken = <b>exactly 4.50</b>; → Page 4.94; Info→Info/Soft 4.73. Any bg/text shift breaks AA.</td><td>Nudge <code>Text/Muted</code> one step darker (≈ Neutral/650) for margin.</td></tr>
+      <tr class="cell-watch"><td><span class="tag p2">C6</span></td><td><b>Disabled.</b> <code>Primary/Disable #b0e0e8</code> + white text ≈ 1.3:1. Exempt, but invisible.</td><td>Keep disabled buttons neutral-gray; never put On/white text on a <code>*/Disable</code> fill.</td></tr>
+      <tr><td><span class="tag p2">C7</span></td><td><b>Focus beyond inputs.</b> Input focus ring <code>#008597</code> = 4.37:1 (good), but chips/buttons/cards have no focus state.</td><td>If this runs on web, define a visible focus ring for all interactive elements.</td></tr>
+    </table>
+  </section>
+
+  <!-- ADDENDUM -->
+  <section id="addendum">
+    <h2><span class="num">4 ·</span> Auditor's Addendum — what the brief didn't ask, but a complete audit must cover</h2>
+    <p>These dimensions are several of them <b>higher-impact than cosmetic UI fixes</b>.</p>
+    <table>
+      <tr><th style="width:64px">#</th><th>Gap</th><th>Why it matters</th><th>Recommendation</th></tr>
+      <tr><td><span class="tag p2">D1</span></td><td><b>Localization (top addition).</b> Product is bilingual (Georgian + English, locked #11) but the file is <b>100% Georgian</b> — no English variants.</td><td>GE/EN string lengths differ; buttons, chips, nav titles, KV strips are untested for the second language.</td><td>Build an <b>English variant of ~5 screens</b> (feed, detail, create, profile, long-button case); use component text props sized for both.</td></tr>
+      <tr><td><span class="tag p2">D2</span></td><td><b>Responsive &amp; dynamic type.</b> Every frame is <b>390×844 only</b> — no SE 375, no Pro Max 430, no large-text test.</td><td>Georgian + text scaling can overflow strips, chips, nav titles — invisible at one size.</td><td>Spot-check 3 screens at 375 &amp; 430 width and 120%/200% text scale.</td></tr>
+      <tr><td><span class="tag p2">D3</span></td><td><b>Governance / SSOT</b> (see A1a).</td><td>OKLCH vs hex already drifting; worsens each edit.</td><td>One SSOT = Figma Variables; write the sync rule into CLAUDE.md.</td></tr>
+      <tr><td><span class="tag p1">D4</span></td><td><b>Naming &amp; taxonomy.</b> Versioned/dated names (<code>TopNav2</code>, "Added (2026-06)"), mixed casing.</td><td>A library is judged on whether a stranger can find/trust a component by name.</td><td>One convention (<code>Category/Component/Variant</code>); de-version, de-date before submission.</td></tr>
+      <tr><td><span class="tag p2">D5</span></td><td><b>Prototype / flow wiring</b> (see B6).</td><td>This is a UX deliverable — the journeys are the point.</td><td>Wire the spine flow + the rejection→alternatives recovery (your best story).</td></tr>
+      <tr><td><span class="tag p2">D6</span></td><td><b>Kit documentation.</b> Empty descriptions; Foundations missing <code>Surface/Screen</code>.</td><td>Handoff and grading reward self-documenting kits.</td><td>Add descriptions, fix the Foundations gap, add usage notes per organism.</td></tr>
+      <tr><td><span class="tag p1">D7</span></td><td><b>Reusable empty-state template.</b> Screens nail empty/error states, but the kit ships only Skeleton/Spinner/Feedback.</td><td>The pattern is your strength — make it inheritable.</td><td>Add an <code>EmptyState</code> molecule (icon + title + body + up-to-3 actions) — the exact shape on <span class="id">665:1838</span>/<span class="id">665:2047</span>/<span class="id">686:1812</span>.</td></tr>
+    </table>
+  </section>
+
+  <!-- FIXES -->
+  <section id="fixes">
+    <h2><span class="num">5 ·</span> Prioritized fix list</h2>
+    <div class="grid cols-2">
+      <div class="card"><h4><span class="tag p0">P0</span> Accessibility &amp; correctness</h4>
+        <ul>
+          <li>New <code>Border/Interactive</code> ≥3:1 on all input/control outlines <span class="id">C1</span></li>
+          <li>Raise chip/toggle/radio targets to 44px <span class="id">C4</span></li>
+          <li>Inline <code>Warning/Default</code>→<code>Warning/Ink</code>; star filled/empty as shape <span class="id">C2·C3</span></li>
+          <li>Add "Share my plan" to Confirmed + Day-of <span class="id">B1</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4><span class="tag p1">P1</span> Library hygiene</h4>
+        <ul>
+          <li>Delete ~9 orphans (after "Select all instances"); delete old TopNav, rename TopNav2→TopNav</li>
+          <li>Consolidate the 3 kit frames; delete the stray IconButton at x=−168</li>
+          <li>Use <code>Stepper</code> for Create→seats <span class="id">A2d</span></li>
+        </ul>
+      </div>
+      <div class="card"><h4><span class="tag p2">P2</span> Governance &amp; scope</h4>
+        <ul>
+          <li>Figma Variables = SSOT; regenerate DESIGN.md from it</li>
+          <li>English variant of 5 screens; spot-check 375/430 + 200% text</li>
+          <li>Fix Foundations (<code>Surface/Screen</code>), even the Warning ramp, add descriptions</li>
+        </ul>
+      </div>
+      <div class="card"><h4><span class="tag p2">P3</span> Polish</h4>
+        <ul>
+          <li>Filter live-count <span class="id">B4</span></li>
+          <li>Gated lock + reason line <span class="id">B2</span></li>
+          <li>Rate-host default <span class="id">B5</span></li>
+          <li>Prototype wiring <span class="id">D5</span>; <code>EmptyState</code> component <span class="id">D7</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>Evidence map.</b> Pages: Wireframes <span class="id">396:54</span> (excluded) · Components <span class="id">200:954</span>/<span class="id">309:1222</span> · Foundations <span class="id">213:954</span>/<span class="id">241:954</span> · Screens <span class="id">239:954</span> (72 frames). Kit sections: Atoms <span class="id">309:1223</span>, Molecules <span class="id">309:1226</span>, Organisms <span class="id">309:1229</span>, Icons <span class="id">309:1232</span>, Added <span class="id">850:2051</span>, StepBar <span class="id">854:2063</span>, stray IconButton <span class="id">785:3418</span>. Contrast computed on live hex from <code>get_variable_defs(241:954)</code>.
+  <p style="margin-top:10px">Method note: <code>get_metadata</code> with no nodeId listed only 2 of 4 pages; all four were confirmed by direct node probes. Orphan counts are from a page-wide instance scan — confirm with Figma's "Select all instances" before deletion.</p>
+</div></footer>
+
+</body>
+</html>

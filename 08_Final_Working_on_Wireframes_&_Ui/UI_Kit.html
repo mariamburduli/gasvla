@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გასვლა — UI Kit · Deep Teal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   გასვლა — UI KIT · Deep Teal design system (single source of truth)
+   --------------------------------------------------------------------------
+   PART A below is COPIED VERBATIM from ui_screens.html (the approved hi-fi,
+   §1–§12, source lines 17–617). The kit DOCUMENTS those components; it never
+   re-styles them. PART B is the kit's own documentation chrome, namespaced
+   .uk-* so it can never collide with an app component class.
+   ============================================================================ */
+
+/* ===================== PART A — BEGIN VERBATIM (ui_screens.html 17–617) ===================== */
+/* ---------- 1. TOKENS (OKLCH, from DESIGN.md) ---------- */
+:root{
+  color-scheme: light;
+
+  /* Deep Teal brand ramp — primary = 600 */
+  --t-50:oklch(.974 .014 210);  --t-100:oklch(.935 .030 210); --t-200:oklch(.875 .050 209);
+  --t-300:oklch(.775 .072 208); --t-400:oklch(.655 .092 209); --t-500:oklch(.560 .106 210);
+  --t-600:oklch(.488 .104 211); --t-700:oklch(.418 .092 213); --t-800:oklch(.335 .072 215);
+  --t-900:oklch(.258 .052 218);
+  --on-brand:oklch(.99 .012 210);
+
+  /* Neutrals — faint teal lean */
+  --page:oklch(.964 .008 216); --screen:oklch(.985 .003 220); --card:oklch(1 0 0);
+  --raised:oklch(.972 .005 220); --sunken:oklch(.945 .006 220);
+  --ink:oklch(.225 .013 230); --ink-2:oklch(.39 .011 228); --muted:oklch(.50 .010 226);
+  --line:oklch(.908 .005 225); --line-2:oklch(.848 .006 224);
+  --line-ix:#7f868a; /* Border/Interactive — 3.7:1 on card (WCAG 1.4.11); for input/control edges */
+
+  /* Semantic — Trust & Safety (independent of brand) */
+  --ok:oklch(.52 .10 152); --ok-soft:oklch(.962 .035 152); --ok-ink:oklch(.40 .09 152);
+  --warn:oklch(.66 .12 70); --warn-soft:oklch(.958 .055 80); --warn-ink:oklch(.46 .085 60);
+  --danger:oklch(.525 .205 25); --danger-soft:oklch(.955 .045 25); --danger-ink:oklch(.46 .16 25);
+  --women:oklch(.52 .12 330); --women-soft:oklch(.962 .035 330); --women-ink:oklch(.44 .11 330);
+  --verified:oklch(.52 .12 245); --rating:oklch(.74 .145 78);
+
+  /* Elevation */
+  --e1: 0 1px 2px rgba(13,28,36,.06), 0 1px 1px rgba(13,28,36,.04);
+  --e2: 0 6px 20px -6px rgba(13,28,36,.14), 0 2px 6px -2px rgba(13,28,36,.08);
+  --e3: 0 20px 50px -16px rgba(13,28,36,.28);
+  --e-card: 0 1px 2px rgba(13,28,36,.05), 0 10px 22px -16px rgba(13,28,36,.22);
+
+  --r-field:14px; --r-card:18px; --r-pill:999px;
+
+  --ease: cubic-bezier(.22,.61,.36,1); /* ease-out-quart-ish */
+
+  /* z-index scale */
+  --z-pill:30; --z-island:40; --z-tabbar:20;
+}
+
+/* ---------- 2. RESET / BASE ---------- */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  /* Latin/numerals resolve to Noto Sans (listed first); Georgian glyphs fall through to Noto Sans Georgian — same superfamily. */
+  font-family:"Noto Sans", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(120% 80% at 50% -10%, oklch(.97 .012 214) 0%, var(--page) 56%);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100vh; padding:40px 24px 72px;
+}
+img{display:block;max-width:100%;}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{ outline:2.5px solid var(--t-600); outline-offset:2px; border-radius:6px; }
+
+/* ---------- 3. DOC CHROME (gallery page, not part of the app) ---------- */
+.docbar{ max-width:1180px; margin:0 auto 30px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+.docbar h1{ font-size:21px; font-weight:700; letter-spacing:-.01em; }
+.docbar .dot{ width:5px;height:5px;border-radius:50%;background:var(--t-600);align-self:center;}
+.docbar .sub{ font-size:13.5px; color:var(--ink-2); }
+.docbar .pill{ margin-left:auto; font-size:12px; font-weight:600; color:var(--t-700);
+  background:var(--t-50); border:1px solid var(--t-100); padding:5px 12px; border-radius:var(--r-pill); }
+
+.flow{ max-width:1180px; margin:0 auto; }
+.flow-h{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--ink-2);
+  margin:8px 0 22px; }
+.flow-h .ix{ font-size:11px; font-weight:700; color:var(--on-brand); background:var(--t-600);
+  padding:3px 8px; border-radius:7px; letter-spacing:.02em; }
+.flow-h::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); }
+.screens{ display:flex; gap:54px; flex-wrap:wrap; align-items:flex-start; }
+figure.screen-wrap{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+figcaption{ font-size:12.5px; color:var(--ink-2); text-align:center; max-width:390px; line-height:1.45; }
+figcaption b{ color:var(--ink); font-weight:600; }
+
+/* ---------- 4. DEVICE (phone frame) ---------- */
+.phone{
+  position:relative; width:390px; height:844px;
+  background:var(--screen); border-radius:46px; overflow:hidden;
+  display:flex; flex-direction:column; isolation:isolate;
+  box-shadow:
+    0 0 0 2px #0b1316, 0 0 0 11px #10181c, 0 0 0 12px #28343a,
+    0 38px 80px -28px rgba(7,16,21,.6), 0 12px 34px -22px rgba(7,16,21,.5);
+}
+.island{ position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:88px; height:25px; background:#0b1316; border-radius:14px; z-index:var(--z-island); }
+
+/* ---------- 5. STATUS BAR ---------- */
+.statusbar{ flex:0 0 auto; height:50px; padding:6px 30px 0;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:15px; font-weight:600; color:var(--ink); letter-spacing:.01em; }
+.statusbar .sb-right{ display:flex; align-items:center; gap:7px; color:var(--ink); }
+
+/* ---------- 6. APP BODY / SCROLL ---------- */
+.app{ position:relative; flex:1; min-height:0; display:flex; flex-direction:column; background:var(--screen); }
+.scroll{ flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+.scroll::-webkit-scrollbar{ width:0; height:0; }
+
+/* ---------- 7. FEED HEADER (search + categories) ---------- */
+.feedhead{ flex:0 0 auto; background:var(--screen); padding:6px 18px 12px;
+  border-bottom:1px solid color-mix(in oklch, var(--line) 70%, transparent); }
+.searchrow{ display:flex; gap:10px; align-items:center; }
+.search{ flex:1; display:flex; align-items:center; gap:9px; height:48px; padding:0 16px;
+  background:var(--sunken); border-radius:var(--r-pill); color:var(--ink-2);
+  font-size:15px; font-weight:500; transition:background .18s var(--ease); }
+.search .ico{ width:19px;height:19px; color:var(--muted); flex:0 0 auto; }
+.search:hover{ background:color-mix(in oklch, var(--sunken) 88%, var(--ink) 4%); }
+.iconbtn{ flex:0 0 auto; width:48px; height:48px; border-radius:var(--r-field);
+  background:var(--card); border:1px solid var(--line); color:var(--ink-2);
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--e1);
+  transition:border-color .18s var(--ease), background .18s var(--ease); }
+.iconbtn .ico{ width:21px;height:21px; }
+.iconbtn:hover{ border-color:var(--line-2); }
+
+/* category chips — horizontal scroll */
+.cats{ display:flex; gap:9px; margin-top:14px; overflow-x:auto; padding-bottom:2px;
+  scrollbar-width:none; }
+.cats::-webkit-scrollbar{ display:none; }
+.chip{ flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+  height:44px; padding:0 15px; border-radius:var(--r-pill);
+  background:var(--card); border:1px solid var(--line); color:var(--ink-2);
+  font-size:14px; font-weight:600; white-space:nowrap;
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease); }
+.chip .ico{ width:17px;height:17px; color:var(--muted); transition:color .18s var(--ease); }
+.chip:hover{ border-color:var(--line-2); }
+.chip.on{ background:var(--t-600); border-color:var(--t-600); color:var(--on-brand); box-shadow:var(--e1); }
+.chip.on .ico{ color:var(--on-brand); }
+
+/* ---------- 8. FEED LIST ---------- */
+.feed{ padding:16px 18px 80px; display:flex; flex-direction:column; gap:16px; }
+
+.acard{ display:block; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r-card); overflow:hidden; box-shadow:var(--e-card);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease); }
+.acard:hover{ transform:translateY(-2px); box-shadow:0 2px 4px rgba(13,28,36,.06), 0 18px 34px -20px rgba(13,28,36,.32); }
+.acard:active{ transform:translateY(0); }
+.acard .cover{ position:relative; height:178px; background:var(--sunken); }
+.acard .cover img{ width:100%; height:100%; object-fit:cover; }
+.acard .cover::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(10,22,28,.16) 0%, transparent 26%); }
+
+.acard .body{ padding:13px 15px 15px; }
+.titlerow{ display:flex; align-items:flex-start; gap:10px; }
+.acard h3{ flex:1; min-width:0; font-size:16.5px; font-weight:700; line-height:1.28; color:var(--ink);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+.tag{ flex:0 0 auto; font-size:12px; font-weight:700; padding:4px 10px; border-radius:var(--r-pill);
+  margin-top:1px; }
+.tag.group{ background:var(--t-50); color:var(--t-700); }
+.tag.open{ background:var(--sunken); color:var(--ink-2); }
+
+.when{ display:flex; align-items:center; gap:7px; margin-top:9px;
+  font-size:14px; font-weight:600; color:var(--ink-2); }
+.when .ico{ width:16px;height:16px; color:var(--muted); flex:0 0 auto; }
+
+.metarow{ display:flex; align-items:center; gap:6px; margin-top:6px;
+  font-size:13px; color:var(--ink-2); white-space:nowrap; }
+.metarow .ico{ width:15px;height:15px; color:var(--muted); flex:0 0 auto; }
+.metarow .sep{ color:var(--line-2); }
+.metarow .org{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--muted); }
+.rating{ display:inline-flex; align-items:center; gap:3px; color:var(--ink); font-weight:600; flex:0 0 auto; }
+.rating .ico{ width:14px;height:14px; color:var(--rating); fill:var(--rating); stroke:none; }
+
+.going{ display:flex; align-items:center; gap:9px; margin-top:12px; }
+.avstack{ display:flex; }
+.avstack img{ width:27px;height:27px; border-radius:50%; object-fit:cover;
+  border:2px solid var(--card); margin-left:-9px; background:var(--sunken); }
+.avstack img:first-child{ margin-left:0; }
+.going .count{ font-size:13px; font-weight:600; color:var(--ink-2); }
+.going.interested{ gap:6px; color:var(--ink-2); }
+.going.interested .ico{ width:16px;height:16px; color:var(--muted); }
+
+.loadmore{ display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:8px 0 2px; font-size:13.5px; font-weight:600; color:var(--t-700); }
+.loadmore .ico{ width:16px;height:16px; }
+
+/* ---------- 9. FLOATING MAP PILL ---------- */
+.mappill{ position:absolute; left:50%; bottom:86px; transform:translateX(-50%);
+  display:flex; align-items:center; gap:8px; height:46px; padding:0 20px;
+  background:var(--t-600); color:var(--on-brand); border-radius:var(--r-pill);
+  font-size:14.5px; font-weight:600; z-index:var(--z-pill);
+  box-shadow:0 10px 26px -8px rgba(13,28,36,.5), 0 4px 10px -4px rgba(13,28,36,.3);
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease); }
+.mappill .ico{ width:18px;height:18px; }
+.mappill:hover{ transform:translateX(-50%) translateY(-1px); box-shadow:0 14px 30px -8px rgba(13,28,36,.55); }
+
+/* ---------- 10. TAB BAR ---------- */
+.tabbar{ flex:0 0 auto; z-index:var(--z-tabbar);
+  display:flex; background:var(--card); border-top:1px solid var(--line);
+  padding:9px 0 22px; box-shadow:0 -1px 0 rgba(13,28,36,.02); }
+.tabbar a{ flex:1; display:flex; flex-direction:column; align-items:center; gap:5px;
+  font-size:9.5px; font-weight:500; letter-spacing:-.01em; color:var(--muted); min-width:0;
+  transition:color .16s var(--ease); }
+.tabbar a .ico{ width:23px;height:23px; }
+.tabbar a span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tabbar a.on{ color:var(--t-600); font-weight:600; }
+
+/* ---------- 10b. PUSHED-PAGE CHROME (app bar + sticky footer + content) ---------- */
+.appbar{ flex:0 0 auto; display:flex; align-items:center; gap:8px; height:54px; padding:0 8px;
+  background:var(--screen); border-bottom:1px solid color-mix(in oklch, var(--line) 70%, transparent); }
+.appbar .nav{ width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+  color:var(--ink-2); flex:0 0 auto; transition:background .16s var(--ease); }
+.appbar .nav:hover{ background:var(--sunken); }
+.appbar .nav .ico{ width:22px; height:22px; }
+.appbar .title{ flex:1; text-align:center; font-size:17px; font-weight:700; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.appbar .spacer{ width:40px; flex:0 0 auto; }
+.sosbtn{ height:32px; padding:0 13px; border-radius:var(--r-pill); background:var(--danger); color:#fff; font-size:12px; font-weight:700; letter-spacing:.6px; flex:0 0 auto; display:flex; align-items:center; }
+
+.content{ padding:16px 18px 22px; }
+.sticky{ flex:0 0 auto; padding:12px 18px 26px; background:var(--card); border-top:1px solid var(--line); }
+.sticky .hint{ text-align:center; font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.4; }
+
+/* buttons */
+.btn{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:52px;
+  border-radius:var(--r-field); font-size:15.5px; font-weight:600;
+  border:1.5px solid var(--t-600); background:var(--card); color:var(--t-700);
+  transition:transform .12s var(--ease), background .16s var(--ease), border-color .16s var(--ease); }
+.btn .ico{ width:19px; height:19px; }
+.btn.primary{ background:var(--t-600); border-color:var(--t-600); color:var(--on-brand); box-shadow:var(--e1); }
+.btn.primary:hover{ background:var(--t-700); border-color:var(--t-700); }
+.btn:active{ transform:scale(.99); }
+.btn + .btn{ margin-top:9px; }
+.btn.dis{ background:var(--sunken); border-color:var(--line); color:var(--muted); box-shadow:none; pointer-events:none; }
+.btn.dashed{ border-style:dashed; border-color:var(--line-2); color:var(--ink-2); }
+
+/* headings & labels */
+.ptitle{ font-size:20px; font-weight:700; line-height:1.25; letter-spacing:-.01em; color:var(--ink); }
+.subhead{ text-align:center; font-size:13px; color:var(--ink-2); margin-bottom:6px; }
+.flabel{ display:block; font-size:13px; font-weight:700; color:var(--ink); margin:18px 0 8px; }
+.flabel.t0{ margin-top:0; }
+.flabel .opt{ font-weight:400; color:var(--muted); }
+.divider{ height:1px; background:var(--line); margin:18px 0; }
+.prose{ font-size:14.5px; line-height:1.55; color:var(--ink-2); margin-top:4px; }
+.prose b{ font-weight:700; color:var(--ink); }
+.morelink{ display:inline-block; margin-top:6px; font-size:13.5px; font-weight:600; color:var(--t-700); }
+
+/* tags / T&S badges */
+.tags{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin-top:9px; }
+.wbadge{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600;
+  padding:4px 11px 4px 9px; border-radius:var(--r-pill); background:var(--women-soft); color:var(--women-ink); }
+.wbadge .ico{ width:14px; height:14px; }
+
+/* key-value strip */
+.kv{ margin-top:14px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card); }
+.kvrow{ display:flex; justify-content:space-between; gap:16px; padding:11px 14px; }
+.kvrow + .kvrow{ border-top:1px solid color-mix(in oklch, var(--line) 75%, transparent); }
+.kvrow .k{ font-size:13.5px; color:var(--ink-2); flex:0 0 auto; }
+.kvrow .v{ font-size:13.5px; font-weight:600; color:var(--ink); text-align:right; }
+
+/* map preview */
+.phero{ height:208px; background:var(--sunken); flex:0 0 auto; }
+.phero img{ width:100%; height:100%; object-fit:cover; }
+.mapprev{ position:relative; height:96px; margin-top:14px; border-radius:14px; overflow:hidden; border:1px solid var(--line);
+  background:
+    linear-gradient(0deg, color-mix(in oklch, var(--t-200) 55%, transparent) 0 1px, transparent 1px) 0 0/100% 24px,
+    linear-gradient(90deg, color-mix(in oklch, var(--t-200) 55%, transparent) 0 1px, transparent 1px) 0 0/24px 100%,
+    var(--t-50); }
+.mapprev .pinmark{ position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); color:var(--t-600); }
+.mapprev .pinmark .ico{ width:27px; height:27px; filter:drop-shadow(0 2px 3px rgba(13,28,36,.28)); }
+.mapprev .dir{ position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between;
+  gap:8px; padding:9px 13px; background:linear-gradient(0deg, var(--card) 62%, transparent);
+  font-size:12.5px; font-weight:600; color:var(--ink-2); }
+.mapprev .dir .ico{ width:16px; height:16px; color:var(--muted); }
+
+/* member row (organizer / detail) */
+.mrow{ display:flex; align-items:center; gap:12px; padding:4px 0; }
+.mrow .ava{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:0 0 auto; background:var(--sunken); }
+.mrow .nm{ font-size:15px; font-weight:600; color:var(--ink); }
+.mrow .sub{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:3px; font-size:12.5px; color:var(--ink-2); }
+.mrow .sub .vrf{ display:inline-flex; align-items:center; gap:3px; color:var(--verified); font-weight:600; }
+.mrow .sub .vrf .ico{ width:14px; height:14px; }
+.mrow .sub .rt{ display:inline-flex; align-items:center; gap:2px; }
+.mrow .sub .rt .ico{ width:13px; height:13px; color:var(--rating); fill:var(--rating); stroke:none; }
+.mrow .sub .sep{ color:var(--line-2); }
+
+/* who's going */
+.goinghead{ display:flex; align-items:center; justify-content:space-between; }
+.linklike{ font-size:13px; font-weight:600; color:var(--t-700); display:inline-flex; align-items:center; gap:2px; }
+.linklike .ico{ width:15px; height:15px; }
+.bigstack{ display:flex; align-items:center; margin-top:11px; }
+.bigstack img{ width:40px; height:40px; border-radius:50%; object-fit:cover; border:2.5px solid var(--card); margin-left:-10px; background:var(--sunken); }
+.bigstack img:first-child{ margin-left:0; }
+.bigstack .more{ width:40px; height:40px; border-radius:50%; margin-left:-10px; border:2.5px solid var(--card);
+  background:var(--t-50); color:var(--t-700); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+/* gate / info note */
+.note{ display:flex; gap:10px; padding:12px 14px; border-radius:14px; margin-top:14px; background:var(--t-50); border:1px solid var(--t-100); }
+.note .ico{ width:19px; height:19px; color:var(--t-700); flex:0 0 auto; margin-top:1px; }
+.note .txt{ font-size:13px; line-height:1.5; color:var(--t-800); }
+.note .txt b{ font-weight:700; }
+.note.neutral{ background:var(--sunken); border-color:var(--line); }
+.note.neutral .ico{ color:var(--ink-2); } .note.neutral .txt{ color:var(--ink-2); }
+
+/* form fields */
+.field{ width:100%; height:50px; padding:0 14px; border-radius:var(--r-field);
+  border:1.5px solid var(--line-ix); background:var(--card); color:var(--ink); font:inherit; font-size:15px;
+  transition:border-color .16s var(--ease), box-shadow .16s var(--ease); }
+.field::placeholder{ color:var(--ink-2); }
+.field:focus{ outline:none; border-color:var(--t-600); box-shadow:0 0 0 3px color-mix(in oklch, var(--t-600) 16%, transparent); }
+textarea.field{ height:auto; min-height:88px; padding:12px 14px; line-height:1.5; resize:none; }
+.selectwrap{ position:relative; }
+.selectwrap .ico{ position:absolute; right:13px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none; }
+.field.select{ appearance:none; padding-right:40px; }
+.frow{ display:flex; gap:12px; }
+.frow > div{ flex:1; min-width:0; }
+.chiprow{ display:flex; gap:9px; flex-wrap:wrap; margin-top:2px; }
+.chiprow .chip{ height:44px; }
+.stepper{ display:flex; align-items:stretch; height:50px; border:1.5px solid var(--line-ix); border-radius:var(--r-field); background:var(--card); overflow:hidden; }
+.stepper button{ width:50px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; color:var(--t-700); line-height:1; }
+.stepper button:disabled{ color:var(--line-2); }
+.stepper .val{ flex:1; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:var(--ink); border-left:1.5px solid var(--line); border-right:1.5px solid var(--line); }
+
+/* rate stars */
+.stars{ display:flex; gap:8px; margin:8px 0 2px; }
+.stars .ico{ width:32px; height:32px; color:var(--line-ix); fill:none; stroke:var(--line-ix); stroke-width:1.7; }
+.stars .ico.fill{ color:var(--rating); fill:var(--rating); stroke:#8a6a1c; stroke-width:1.1; }
+
+/* roster (rate-host) */
+.rrow{ display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-top:1px solid color-mix(in oklch, var(--line) 80%, transparent); }
+.rrow.t0{ border-top:none; }
+.rrow .ava{ width:42px; height:42px; border-radius:50%; object-fit:cover; flex:0 0 auto; background:var(--sunken); }
+.rrow .who{ flex:1; min-width:0; }
+.rrow .who .nm{ font-size:15px; font-weight:600; color:var(--ink); }
+.rrow .absent{ margin-top:7px; font-size:12.5px; color:var(--muted); }
+.gchip{ display:inline-flex; align-items:center; gap:6px; margin-top:8px; height:32px; padding:0 12px;
+  border-radius:var(--r-pill); border:1px solid var(--line); background:var(--card); color:var(--ink-2);
+  font-size:12.5px; font-weight:600; }
+.gchip .ico{ width:14px; height:14px; }
+.gchip.on{ background:var(--t-50); border-color:var(--t-100); color:var(--t-700); }
+.gchip.on .ico{ color:var(--t-700); }
+.rrow .ctrl{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.rrow .ctrl .st{ font-size:11px; font-weight:600; }
+.rrow .ctrl .st.came{ color:var(--ok-ink); } .rrow .ctrl .st.no{ color:var(--muted); }
+.warn{ display:flex; gap:8px; align-items:flex-start; margin-bottom:10px; font-size:12px; line-height:1.45; color:var(--ink-2); }
+.warn .ico{ width:16px; height:16px; color:var(--warn); flex:0 0 auto; margin-top:1px; }
+
+/* switch (came / no-show) */
+.switch{ width:46px; height:28px; border-radius:var(--r-pill); background:var(--ok); position:relative; flex:0 0 auto;
+  border:none; transition:background .18s var(--ease); }
+.switch i{ position:absolute; top:3px; left:21px; width:22px; height:22px; border-radius:50%; background:#fff;
+  box-shadow:0 1px 3px rgba(13,28,36,.3); transition:left .18s var(--ease); }
+.switch.off{ background:var(--line-2); }
+.switch.off i{ left:3px; }
+
+/* ---------- 10c. STATES · LISTS · MODALS · FLOW-SPECIFIC ---------- */
+
+/* status-bar combined glyphs */
+.statusglyphs{ color:var(--ink); display:block; }
+
+/* state box (empty / status / success / offline) */
+.statebox{ text-align:center; padding:22px 18px; border-radius:18px; background:var(--card); border:1px solid var(--line); }
+.statebox.plain{ border:none; background:transparent; }
+.icwrap{ width:62px; height:62px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; background:var(--t-50); }
+.icwrap .ico{ width:28px; height:28px; color:var(--t-700); }
+.icwrap.ok{ background:var(--ok-soft); } .icwrap.ok .ico{ color:var(--ok-ink); }
+.icwrap.warn{ background:var(--warn-soft); } .icwrap.warn .ico{ color:var(--warn-ink); }
+.icwrap.neutral{ background:var(--sunken); } .icwrap.neutral .ico{ color:var(--ink-2); }
+.statebox .big{ font-size:17px; font-weight:700; color:var(--ink); line-height:1.3; }
+.statebox .sub{ font-size:14px; line-height:1.5; color:var(--ink-2); margin-top:8px; }
+.center-pad{ padding-top:46px; }
+.stacked{ margin-top:14px; }
+
+/* spinner */
+.spinner{ width:32px; height:32px; border-radius:50%; border:3px solid var(--t-100); border-top-color:var(--t-600); margin:0 auto 14px; animation:spin .9s linear infinite; }
+.spinner.sm{ width:18px; height:18px; border-width:2px; margin:0; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* skeleton shimmer */
+.sk{ background:linear-gradient(100deg, var(--sunken) 28%, var(--raised) 50%, var(--sunken) 72%); background-size:200% 100%; border-radius:10px; animation:shimmer 1.3s ease-in-out infinite; }
+.sk.img{ height:178px; border-radius:16px; }
+.sk.line{ height:12px; margin:9px 0; } .sk.line.s{ width:42%; } .sk.line.m{ width:68%; } .sk.line.l{ width:88%; }
+@keyframes shimmer{ to{ background-position:-200% 0; } }
+
+/* active filter chips (removable) + result header */
+.fchips{ display:flex; gap:8px; flex-wrap:wrap; }
+.fchip{ display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 8px 0 14px; border-radius:var(--r-pill); background:var(--t-600); color:var(--on-brand); font-size:13px; font-weight:600; border:none; }
+.fchip .x{ width:18px; height:18px; border-radius:50%; background:color-mix(in oklch, var(--on-brand) 26%, transparent); display:flex; align-items:center; justify-content:center; }
+.fchip .x .ico{ width:11px; height:11px; }
+.resulthead{ display:flex; align-items:center; justify-content:space-between; margin:14px 2px 6px; }
+.resulthead .n{ font-size:14px; font-weight:700; color:var(--ink); }
+.resulthead .clear{ font-size:13px; font-weight:600; color:var(--t-700); }
+.sortbtn{ display:inline-flex; align-items:center; gap:4px; font-size:13px; color:var(--ink-2); font-weight:500; }
+.sortbtn .ico{ width:15px; height:15px; color:var(--muted); }
+
+/* generic list row */
+.lrow{ display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid color-mix(in oklch, var(--line) 75%, transparent); }
+.lrow:last-child{ border-bottom:none; }
+.lrow .lic{ width:38px; height:38px; border-radius:11px; background:var(--sunken); display:flex; align-items:center; justify-content:center; flex:0 0 auto; color:var(--ink-2); }
+.lrow .lic .ico{ width:19px; height:19px; }
+.lrow .lt{ flex:1; min-width:0; }
+.lrow .lt .nm{ font-size:14.5px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lrow .lt .mt{ font-size:12.5px; color:var(--ink-2); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lrow .end{ color:var(--muted); flex:0 0 auto; } .lrow .end .ico{ width:20px; height:20px; }
+.lrow .ava{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:0 0 auto; background:var(--sunken); }
+.radio{ width:22px; height:22px; border-radius:50%; border:2px solid var(--line-2); flex:0 0 auto; }
+.radio.on{ border-color:var(--t-600); background:radial-gradient(var(--t-600) 0 5px, transparent 6px); }
+
+/* segmented tabs */
+.segtabs{ display:flex; gap:4px; background:var(--sunken); border-radius:13px; padding:4px; margin:6px 0; }
+.segtabs button{ flex:1; height:38px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--ink-2); }
+.segtabs button.on{ background:var(--card); color:var(--ink); box-shadow:var(--e1); }
+
+/* underline tabs */
+.utabs{ display:flex; gap:20px; border-bottom:1px solid var(--line); margin:6px 0 12px; }
+.utabs button{ padding:8px 0; font-size:13.5px; font-weight:600; color:var(--muted); position:relative; }
+.utabs button.on{ color:var(--ink); }
+.utabs button.on::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2.5px; background:var(--t-600); border-radius:2px; }
+
+/* status badge */
+.sbadge{ display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 11px; border-radius:var(--r-pill); font-size:12px; font-weight:600; }
+.sbadge .ico{ width:13px; height:13px; }
+.sbadge.pending{ background:var(--warn-soft); color:var(--warn-ink); }
+.sbadge.confirmed{ background:var(--ok-soft); color:var(--ok-ink); }
+.sbadge.rejected{ background:var(--sunken); color:var(--ink-2); }
+.sbadge.closeout{ background:var(--warn-soft); color:var(--warn-ink); }
+
+/* simple card (status list, alternatives, my-activities) */
+.scard{ display:flex; align-items:center; gap:12px; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:var(--card); margin-top:10px; box-shadow:var(--e-card); width:100%; text-align:left; }
+.scard.hi{ border-color:var(--t-300); }
+.scard .thumb{ width:52px; height:52px; border-radius:11px; object-fit:cover; flex:0 0 auto; background:var(--sunken); }
+.scard .body{ flex:1; min-width:0; }
+.scard .ttl{ font-size:14.5px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.scard .mt{ font-size:12.5px; color:var(--ink-2); margin-top:3px; }
+.scard .end{ color:var(--muted); flex:0 0 auto; display:flex; align-items:center; gap:6px; } .scard .end .ico{ width:19px; height:19px; }
+.scard .topline{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+
+/* verification dots */
+.vdots{ display:flex; gap:8px; align-items:center; margin-bottom:18px; }
+.vdots i{ width:9px; height:9px; border-radius:50%; border:1.5px solid var(--line-2); display:inline-block; }
+.vdots i.on{ background:var(--t-600); border-color:var(--t-600); }
+.vdots b{ font-size:13px; font-weight:600; color:var(--ink-2); margin-left:6px; }
+
+/* OTP */
+.otp{ display:flex; gap:10px; }
+.otp .cell{ flex:1; height:62px; border-radius:14px; border:1.5px solid var(--line-ix); background:var(--card); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; color:var(--ink); }
+.otp .cell.filled{ border-color:var(--t-600); }
+.otp .cell.err{ border-color:var(--danger); color:var(--danger-ink); }
+
+/* camera / selfie + upload */
+.camera{ position:relative; height:300px; border-radius:20px; overflow:hidden; background:linear-gradient(155deg, #2b3a41, #10171b); display:flex; align-items:center; justify-content:center; }
+.camera .face{ width:148px; height:188px; border:2.5px dashed rgba(255,255,255,.72); border-radius:50%; }
+.camera .livetag{ position:absolute; top:14px; left:14px; display:inline-flex; align-items:center; gap:6px; background:rgba(8,16,20,.62); color:#fff; font-size:11px; font-weight:600; padding:5px 11px; border-radius:var(--r-pill); }
+.camera .livetag .dot{ width:7px; height:7px; border-radius:50%; background:var(--danger); box-shadow:0 0 0 3px color-mix(in oklch, var(--danger) 32%, transparent); }
+.uploadbox{ height:128px; border:1.5px dashed var(--line-2); border-radius:16px; background:var(--sunken); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; color:var(--ink-2); font-size:13.5px; font-weight:500; }
+.uploadbox .ico{ width:26px; height:26px; color:var(--muted); }
+
+/* inline error note */
+.errnote{ display:flex; gap:9px; padding:11px 13px; border-radius:12px; margin-top:10px; background:var(--danger-soft); border:1px solid color-mix(in oklch, var(--danger) 24%, transparent); }
+.errnote .ico{ width:18px; height:18px; color:var(--danger-ink); flex:0 0 auto; margin-top:1px; }
+.errnote .txt{ font-size:13px; line-height:1.45; color:var(--danger-ink); }
+.field.err{ border-color:var(--danger); }
+
+/* OR divider + social */
+.ordiv{ display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--muted); font-size:13px; }
+.ordiv::before, .ordiv::after{ content:""; flex:1; height:1px; background:var(--line); }
+.social{ display:flex; align-items:center; justify-content:center; gap:10px; height:52px; width:100%; border-radius:var(--r-field); border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; font-weight:600; }
+.social + .social{ margin-top:9px; }
+.social .glyph{ width:19px; height:19px; flex:0 0 auto; }
+.link-c{ text-align:center; font-size:13.5px; color:var(--ink-2); }
+.link-c b{ color:var(--t-700); font-weight:700; }
+.fineprint{ font-size:11.5px; line-height:1.5; color:var(--muted); margin-top:9px; }
+
+/* day label + notifications */
+.daylabel{ font-size:12.5px; font-weight:700; color:var(--ink-2); margin:16px 2px 4px; }
+.notif{ display:flex; gap:13px; padding:13px 0; border-bottom:1px solid color-mix(in oklch, var(--line) 75%, transparent); }
+.notif .nic{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.notif .nic .ico{ width:20px; height:20px; }
+.notif .nic.ok{ background:var(--ok-soft); color:var(--ok-ink); }
+.notif .nic.info{ background:var(--t-50); color:var(--t-700); }
+.notif .nic.warn{ background:var(--warn-soft); color:var(--warn-ink); }
+.notif .nic.neutral{ background:var(--sunken); color:var(--ink-2); }
+.notif .nbody{ flex:1; min-width:0; }
+.notif .nbody .nt{ font-size:14px; font-weight:600; color:var(--ink); }
+.notif .nbody .nm{ font-size:12.5px; color:var(--ink-2); margin-top:2px; }
+.altchip{ display:inline-flex; align-items:center; gap:5px; margin-top:8px; height:30px; padding:0 12px; border-radius:var(--r-pill); background:var(--t-50); border:1px solid var(--t-100); color:var(--t-700); font-size:12.5px; font-weight:600; }
+.altchip .ico{ width:14px; height:14px; }
+
+/* chat */
+.chatwrap{ padding:16px 16px 10px; display:flex; flex-direction:column; gap:5px; }
+.bubble{ max-width:80%; padding:9px 13px; border-radius:16px; font-size:14px; line-height:1.42; }
+.bubble.them{ align-self:flex-start; background:var(--card); border:1px solid var(--line); color:var(--ink); border-bottom-left-radius:5px; }
+.bubble.me{ align-self:flex-end; background:var(--t-600); color:var(--on-brand); border-bottom-right-radius:5px; }
+.chatnote{ text-align:center; font-size:12px; color:var(--muted); margin:12px auto 2px; padding:0 18px; line-height:1.45; max-width:80%; }
+.composer{ display:flex; align-items:center; gap:10px; }
+.composer .cinput{ flex:1; height:46px; padding:0 16px; border-radius:var(--r-pill); border:1.5px solid var(--line); background:var(--card); color:var(--ink-2); font-size:14.5px; display:flex; align-items:center; }
+.composer .send{ width:46px; height:46px; border-radius:50%; background:var(--t-600); color:var(--on-brand); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.composer .send .ico{ width:20px; height:20px; }
+.lockbar{ display:flex; align-items:center; justify-content:center; gap:8px; height:46px; border-radius:var(--r-field); background:var(--sunken); color:var(--ink-2); font-size:13.5px; font-weight:600; } .lockbar .ico{ width:16px; height:16px; }
+
+/* profile */
+.phead{ text-align:center; padding:6px 0 2px; }
+.phead .pava{ width:84px; height:84px; border-radius:50%; object-fit:cover; display:inline-block; background:var(--sunken); }
+.phead .pname{ font-size:18px; font-weight:700; color:var(--ink); margin-top:9px; }
+.phead .ploc{ font-size:13px; color:var(--ink-2); margin-top:2px; }
+.vbadges{ display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin:13px 0; }
+.vbadge{ display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:var(--r-pill); background:var(--ok-soft); color:var(--ok-ink); font-size:12.5px; font-weight:600; } .vbadge .ico{ width:14px; height:14px; }
+.vbadge.off{ background:var(--sunken); color:var(--muted); }
+.statcards{ display:flex; gap:10px; }
+.statcard{ flex:1; text-align:center; padding:14px 6px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+.statcard .v{ font-size:18px; font-weight:700; color:var(--ink); display:inline-flex; align-items:center; gap:4px; } .statcard .v .ico{ width:16px; height:16px; color:var(--rating); fill:var(--rating); stroke:none; }
+.statcard .l{ font-size:12px; color:var(--ink-2); margin-top:4px; }
+
+/* settings rows */
+.setrow{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; border-bottom:1px solid color-mix(in oklch, var(--line) 75%, transparent); }
+.setrow .sl{ font-size:14.5px; color:var(--ink); } .setrow .sl .d{ font-size:12.5px; color:var(--ink-2); margin-top:2px; }
+.setrow .sv{ font-size:13.5px; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px; } .setrow .sv .ico{ width:18px; height:18px; color:var(--muted); }
+
+/* full-page confirm dialog */
+.dialog{ text-align:center; padding:34px 22px 12px; }
+.dicon{ width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+.dicon.danger{ background:var(--danger); color:#fff; } .dicon.danger .ico{ width:30px; height:30px; }
+.dicon.neutral{ background:var(--ink); color:#fff; } .dicon.neutral .ico{ width:28px; height:28px; }
+.dicon.sos{ background:var(--danger); color:#fff; font-size:17px; font-weight:700; letter-spacing:.5px; }
+.dtitle{ font-size:18px; font-weight:700; color:var(--ink); margin-bottom:10px; }
+.dtext{ font-size:14px; line-height:1.5; color:var(--ink-2); padding:0 6px; }
+.btn.danger{ background:var(--danger); border-color:var(--danger); color:#fff; }
+.btn.danger:hover{ background:var(--danger-ink); border-color:var(--danger-ink); }
+.btn.lg{ height:56px; font-size:16px; }
+
+/* toast */
+.toast{ position:absolute; left:16px; right:16px; bottom:26px; z-index:var(--z-pill); display:flex; align-items:center; gap:10px; padding:13px 15px; border-radius:14px; background:var(--ink); color:#fff; font-size:13.5px; font-weight:500; box-shadow:var(--e3); }
+.toast .ic{ width:22px; height:22px; border-radius:50%; background:var(--ok); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.toast .ic .ico{ width:13px; height:13px; color:#fff; }
+
+/* contact row (share my plan) */
+.crow{ display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid color-mix(in oklch, var(--line) 75%, transparent); }
+.crow .ava{ width:42px; height:42px; border-radius:50%; object-fit:cover; background:var(--sunken); flex:0 0 auto; }
+.crow .ct{ flex:1; min-width:0; } .crow .ct .nm{ font-size:14.5px; font-weight:600; color:var(--ink); } .crow .ct .mt{ font-size:12.5px; color:var(--ink-2); margin-top:2px; }
+
+/* lock / full strip */
+.lockstrip{ display:flex; align-items:center; justify-content:center; gap:8px; height:48px; border-radius:var(--r-field); background:var(--sunken); border:1px dashed var(--line-2); color:var(--ink-2); font-size:13.5px; font-weight:600; margin-bottom:9px; }
+.lockstrip .ico{ width:16px; height:16px; }
+
+/* manage request card */
+.reqcard{ border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:11px; background:var(--card); box-shadow:var(--e-card); }
+.reqcard.hi{ border-color:var(--ok); background:var(--ok-soft); }
+.reqcard .letter{ font-size:13px; color:var(--ink-2); font-style:italic; line-height:1.45; margin-top:9px; }
+.reqcard .acts{ display:flex; gap:10px; margin-top:12px; }
+.reqcard .acts .btn{ height:46px; }
+.minibadges{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.minibadge{ display:inline-flex; align-items:center; gap:4px; height:24px; padding:0 9px; border-radius:7px; background:var(--sunken); color:var(--ink-2); font-size:11.5px; font-weight:600; }
+.minibadge.warn{ background:var(--warn-soft); color:var(--warn-ink); } .minibadge .ico{ width:12px; height:12px; }
+.btn.sm2{ height:38px; font-size:13.5px; width:auto; padding:0 15px; display:inline-flex; }
+.iconbtn-sq{ width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; border:1.5px solid var(--ok); background:var(--ok); color:#fff; }
+.iconbtn-sq.no{ background:var(--card); border-color:var(--line-2); color:var(--ink-2); }
+.iconbtn-sq .ico{ width:20px; height:20px; }
+.summcard{ background:var(--sunken); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+.summard .ttl, .summcard .ttl{ font-size:14.5px; font-weight:700; color:var(--ink); }
+
+/* note variants */
+.note.warn{ background:var(--warn-soft); border-color:color-mix(in oklch, var(--warn) 30%, transparent); }
+.note.warn .ico{ color:var(--warn-ink); } .note.warn .txt{ color:var(--warn-ink); }
+
+/* map */
+.maparea{ position:relative; flex:1; min-height:0; overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg, color-mix(in oklch, var(--t-300) 26%, transparent) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, color-mix(in oklch, var(--t-300) 26%, transparent) 0 1px, transparent 1px 28px),
+    var(--t-50); }
+.mpin{ position:absolute; transform:translate(-50%,-100%); color:var(--t-600); }
+.mpin .ico{ width:32px; height:32px; filter:drop-shadow(0 3px 4px rgba(13,28,36,.3)); }
+.cluster{ position:absolute; min-width:32px; height:32px; padding:0 9px; border-radius:16px; background:var(--t-600); color:var(--on-brand); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; border:2px solid var(--card); box-shadow:var(--e2); transform:translate(-50%,-50%); }
+.mtopbtn{ position:absolute; left:50%; top:12px; transform:translateX(-50%); background:var(--card); color:var(--ink); border-radius:var(--r-pill); padding:9px 16px; font-size:13px; font-weight:600; box-shadow:var(--e2); border:1px solid var(--line); white-space:nowrap; }
+.mfab{ position:absolute; width:44px; height:44px; border-radius:50%; background:var(--card); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; box-shadow:var(--e2); color:var(--ink-2); }
+.mfab .ico{ width:20px; height:20px; }
+.mcard{ position:absolute; left:14px; right:14px; bottom:74px; display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:11px; box-shadow:var(--e2); }
+.mcard .thumb{ width:54px; height:54px; border-radius:11px; object-fit:cover; flex:0 0 auto; background:var(--sunken); }
+.mlistbtn{ position:absolute; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; height:46px; padding:0 22px; border-radius:var(--r-pill); background:var(--t-600); color:var(--on-brand); font-size:14.5px; font-weight:600; box-shadow:0 8px 22px -6px rgba(13,28,36,.45); } .mlistbtn .ico{ width:18px; height:18px; }
+
+/* search overlay dim */
+.ovl{ position:absolute; inset:0; background:rgba(13,28,36,.26); z-index:5; }
+.searchpanel{ position:relative; z-index:6; background:var(--screen); }
+.searchbar{ display:flex; align-items:center; gap:10px; padding:8px 14px 12px; }
+.searchbar .sfield{ flex:1; display:flex; align-items:center; gap:9px; height:46px; padding:0 15px; background:var(--sunken); border-radius:var(--r-pill); font-size:15px; color:var(--ink); }
+.searchbar .sfield .ico{ width:18px; height:18px; color:var(--muted); }
+.caret{ display:inline-block; width:1.5px; height:18px; background:var(--t-600); margin-left:1px; vertical-align:-3px; }
+
+/* misc */
+.subnote{ font-size:13px; color:var(--ink-2); line-height:1.5; }
+.center-text{ text-align:center; }
+
+/* generalized sub-meta (verified / rating / separators) — works in any row */
+.sub{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:3px; font-size:12.5px; color:var(--ink-2); }
+.sub .vrf{ display:inline-flex; align-items:center; gap:3px; color:var(--verified); font-weight:600; }
+.sub .vrf .ico{ width:14px; height:14px; }
+.sub .rt{ display:inline-flex; align-items:center; gap:2px; }
+.sub .rt .ico{ width:13px; height:13px; color:var(--rating); fill:var(--rating); stroke:none; }
+.sub .sep{ color:var(--line-2); }
+.lrow .end .ico{ width:20px; height:20px; }
+
+/* review card (member profile) */
+.review{ background:var(--sunken); border-radius:12px; padding:11px 13px; margin-top:8px; }
+.review .q{ font-size:13px; color:var(--ink-2); line-height:1.45; }
+.review .s{ display:inline-flex; gap:1px; margin-top:6px; }
+.review .s .ico{ width:13px; height:13px; color:var(--rating); fill:var(--rating); stroke:none; }
+
+/* ---------- 11. ICONS ---------- */
+.ico{ display:inline-block; width:18px; height:18px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+.mcard .ttl, .mcard .mt{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ---------- 12. MOTION ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}
+/* ===================== PART A — END VERBATIM ===================== */
+
+
+/* ===================== PART B — KIT DOC CHROME (new; namespaced .uk-*) ===================== */
+
+.uk-wrap{ max-width:1080px; margin:0 auto; }
+
+/* ---- header ---- */
+.uk-top{ display:flex; align-items:baseline; gap:13px; flex-wrap:wrap; margin-bottom:9px; }
+.uk-top h1{ font-size:22px; font-weight:700; letter-spacing:-.01em; color:var(--ink); }
+.uk-top .dot{ width:5px; height:5px; border-radius:50%; background:var(--t-600); align-self:center; }
+.uk-top .sub{ font-size:13.5px; color:var(--ink-2); }
+.uk-top .pill{ margin-left:auto; font-size:12px; font-weight:600; color:var(--t-700);
+  background:var(--t-50); border:1px solid var(--t-100); padding:5px 12px; border-radius:var(--r-pill); }
+.uk-intro{ font-size:14px; line-height:1.62; color:var(--ink-2); max-width:720px; margin:2px 0 0; }
+.uk-intro b{ color:var(--ink); font-weight:600; }
+.uk-mono{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em;
+  background:var(--sunken); color:var(--ink); padding:1px 6px; border-radius:6px; }
+
+/* ---- callout banners ---- */
+.uk-banner{ display:flex; gap:13px; align-items:flex-start; margin-top:18px; padding:15px 17px;
+  border-radius:16px; background:var(--t-50); border:1px solid var(--t-100); }
+.uk-banner .ico{ width:22px; height:22px; color:var(--t-700); flex:0 0 auto; margin-top:1px; }
+.uk-banner h2{ font-size:14.5px; font-weight:700; color:var(--t-800); }
+.uk-banner p{ font-size:13px; line-height:1.55; color:var(--t-800); margin-top:4px; }
+.uk-banner p b{ font-weight:700; }
+.uk-banner .next{ margin-top:8px; font-size:12.5px; color:var(--ink-2); line-height:1.5; }
+.uk-banner.flag{ background:var(--warn-soft); border-color:color-mix(in oklch,var(--warn) 30%,transparent); }
+.uk-banner.flag .ico{ color:var(--warn-ink); } .uk-banner.flag h2,.uk-banner.flag p{ color:var(--warn-ink); }
+
+/* ---- table of contents ---- */
+.uk-toc{ display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 4px; }
+.uk-toc a{ font-size:12.5px; font-weight:600; color:var(--ink-2); background:var(--card);
+  border:1px solid var(--line); padding:6px 13px; border-radius:var(--r-pill);
+  transition:border-color .16s var(--ease), color .16s var(--ease); }
+.uk-toc a:hover{ border-color:var(--line-2); color:var(--ink); }
+
+/* ---- legend ---- */
+.uk-legend{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-top:14px;
+  padding:11px 15px; background:var(--card); border:1px solid var(--line); border-radius:13px;
+  font-size:12px; color:var(--ink-2); }
+.uk-legend .li{ display:inline-flex; align-items:center; gap:7px; }
+
+/* ---- section ---- */
+.uk-sec{ margin-top:56px; scroll-margin-top:18px; }
+.uk-sec-h{ display:flex; align-items:center; gap:11px; margin-bottom:9px; }
+.uk-sec-h .ix{ font-size:11px; font-weight:700; color:var(--on-brand); background:var(--t-600);
+  padding:4px 9px; border-radius:7px; letter-spacing:.04em; flex:0 0 auto; }
+.uk-sec-h h2{ font-size:18px; font-weight:700; letter-spacing:-.01em; color:var(--ink); flex:0 0 auto; }
+.uk-sec-h::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); }
+.uk-sec-desc{ font-size:13.5px; line-height:1.55; color:var(--ink-2); max-width:720px; margin-bottom:8px; }
+
+/* ---- subsection ---- */
+.uk-sub{ display:flex; align-items:baseline; gap:10px; margin:30px 0 13px; }
+.uk-sub h3{ font-size:14px; font-weight:700; color:var(--ink); }
+.uk-sub .c{ font-size:12px; color:var(--muted); }
+
+/* ---- component documentation block ---- */
+.uk-block{ background:var(--card); border:1px solid var(--line); border-radius:var(--r-card);
+  padding:20px 20px 18px; box-shadow:var(--e-card); margin-bottom:18px; }
+.uk-block-h{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:5px; }
+.uk-block-h h3{ font-size:15.5px; font-weight:700; color:var(--ink); }
+.uk-block-h .cls{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--t-700);
+  background:var(--t-50); border:1px solid var(--t-100); padding:2px 8px; border-radius:6px; }
+.uk-block-sub{ font-size:13px; line-height:1.5; color:var(--ink-2); margin-bottom:17px; max-width:760px; }
+.uk-block-sub b{ color:var(--ink); font-weight:600; }
+
+/* ---- specimen grid ---- */
+.uk-grid{ display:flex; flex-wrap:wrap; gap:14px; }
+.uk-cell{ display:flex; flex-direction:column; gap:9px; }
+.uk-stage{ position:relative; display:flex; align-items:center; justify-content:center; min-height:80px;
+  padding:20px; border-radius:13px; background:var(--screen);
+  border:1px solid color-mix(in oklch,var(--line) 70%,transparent); }
+.uk-stage.on-card{ background:var(--card); }
+.uk-stage.on-sunken{ background:var(--sunken); }
+.uk-stage.tall{ min-height:118px; }
+.uk-stage.top{ align-items:flex-start; }
+.uk-cap{ display:flex; flex-direction:column; gap:4px; padding:0 2px; max-width:360px; }
+.uk-cap .nm{ font-size:12.5px; font-weight:600; color:var(--ink); }
+.uk-cap .d{ font-size:11.5px; color:var(--ink-2); line-height:1.42; }
+.uk-cap .d code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:var(--ink); }
+
+/* ---- state tag (text-labeled, colour is a redundant cue only) ---- */
+.uk-st{ align-self:flex-start; font-size:10px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+  padding:2px 8px; border-radius:var(--r-pill); background:var(--sunken); color:var(--ink-2); }
+.uk-st.sel,.uk-st.hover{ background:var(--t-50); color:var(--t-700); }
+.uk-st.focus{ background:color-mix(in oklch,var(--verified) 12%,var(--card)); color:color-mix(in oklch,var(--verified) 55%,var(--ink)); }
+.uk-st.press{ background:var(--t-100); color:var(--t-800); }
+.uk-st.dis{ background:var(--sunken); color:var(--muted); }
+.uk-st.err{ background:var(--danger-soft); color:var(--danger-ink); }
+.uk-st.load{ background:var(--warn-soft); color:var(--warn-ink); }
+
+/* ---- usage note (use when / avoid) ---- */
+.uk-use{ display:flex; flex-direction:column; gap:7px; margin-top:17px; padding:13px 15px;
+  border-radius:12px; background:var(--sunken); }
+.uk-use .row{ display:flex; gap:8px; font-size:12.5px; line-height:1.5; color:var(--ink-2); }
+.uk-use .row .ico{ width:15px; height:15px; flex:0 0 auto; margin-top:2px; }
+.uk-use .yes .ico{ color:var(--ok-ink); } .uk-use .no .ico{ color:var(--danger-ink); }
+.uk-use b{ color:var(--ink); font-weight:600; }
+
+/* ---- source traceability ---- */
+.uk-src{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+.uk-src .lbl{ font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
+.uk-src .s{ font-size:11px; font-weight:600; color:var(--ink-2); background:var(--card);
+  border:1px solid var(--line); padding:2px 8px; border-radius:6px; }
+
+/* ---- 354px = phone content width (390 − 2×18) so full-width atoms read true-to-screen ---- */
+.uk-pw{ width:354px; max-width:100%; }
+
+/* ---- COLOUR swatches ---- */
+.uk-swgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:12px; }
+.uk-sw{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
+.uk-sw .col{ height:58px; }
+.uk-sw .col.bordered{ box-shadow:inset 0 0 0 1px var(--line); }
+.uk-sw .m{ padding:9px 11px 11px; border-top:1px solid var(--line); }
+.uk-sw .m .nm{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; font-weight:600; color:var(--ink); }
+.uk-sw .m .val{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; color:var(--ink-2); margin-top:3px; word-break:break-all; line-height:1.4; }
+.uk-sw .m .role{ font-size:11px; color:var(--muted); margin-top:6px; line-height:1.35; }
+.uk-sw.is-primary{ outline:2px solid var(--t-600); outline-offset:-1px; }
+.uk-sw.is-primary .m .nm::after{ content:" · primary"; color:var(--t-700); }
+
+/* ---- semantic (Trust & Safety) cards with shape backup ---- */
+.uk-sem{ display:grid; grid-template-columns:repeat(auto-fill,minmax(236px,1fr)); gap:12px; }
+.uk-semcard{ border:1px solid var(--line); border-radius:13px; padding:14px; background:var(--card); }
+.uk-semcard .hd{ display:flex; align-items:center; justify-content:space-between; gap:9px; }
+.uk-semcard .nm{ font-size:13px; font-weight:700; color:var(--ink); }
+.uk-semcard .sw3{ display:flex; gap:4px; }
+.uk-semcard .sw3 i{ width:20px; height:20px; border-radius:6px; display:block; box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 8%,transparent); }
+.uk-semcard .proof{ margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-height:28px; }
+.uk-semcard .vals{ margin-top:11px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.5px; color:var(--ink-2); line-height:1.6; word-break:break-all; }
+.uk-semcard .role{ font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.4; }
+
+/* ---- TYPE scale ---- */
+.uk-type{ display:flex; flex-direction:column; }
+.uk-typerow{ display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+  padding:14px 0; border-bottom:1px solid color-mix(in oklch,var(--line) 75%,transparent); }
+.uk-typerow:last-child{ border-bottom:none; }
+.uk-typerow .samp{ color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.uk-typerow .spec{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;
+  color:var(--ink-2); white-space:nowrap; text-align:right; flex:0 0 auto; }
+.uk-typerow .spec b{ color:var(--ink); font-weight:600; }
+
+/* ---- SPACING ---- */
+.uk-space{ display:flex; flex-direction:column; gap:10px; }
+.uk-spacerow{ display:flex; align-items:center; gap:13px; }
+.uk-spacerow .bar{ height:16px; background:var(--t-300); border-radius:4px; flex:0 0 auto; }
+.uk-spacerow .lab{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--ink-2); }
+.uk-spacerow .use{ font-size:11.5px; color:var(--muted); }
+
+/* ---- RADIUS ---- */
+.uk-radii{ display:flex; gap:16px; flex-wrap:wrap; }
+.uk-radii .r{ text-align:center; }
+.uk-radii .box{ width:76px; height:76px; background:var(--t-50); border:1.5px solid var(--t-300); }
+.uk-radii .lab{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:var(--ink-2); margin-top:8px; }
+.uk-radii .lab b{ color:var(--ink); font-weight:600; display:block; font-family:inherit; }
+
+/* ---- ELEVATION ---- */
+.uk-elev{ display:flex; gap:20px; flex-wrap:wrap; padding:6px 0 4px; }
+.uk-elev .e{ width:138px; height:88px; background:var(--card); border-radius:14px;
+  display:flex; align-items:flex-end; padding:11px; border:1px solid color-mix(in oklch,var(--line) 50%,transparent); }
+.uk-elev .e .lab{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:var(--ink-2); }
+.uk-elev .e.e1{ box-shadow:var(--e1); } .uk-elev .e.e2{ box-shadow:var(--e2); }
+.uk-elev .e.e3{ box-shadow:var(--e3); } .uk-elev .e.ec{ box-shadow:var(--e-card); }
+
+/* ---- MOTION ---- */
+.uk-motion{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+.uk-motiondemo{ width:230px; height:64px; border-radius:12px; background:var(--sunken);
+  border:1px solid var(--line); position:relative; overflow:hidden; cursor:pointer; }
+.uk-motiondemo i{ position:absolute; top:50%; left:8px; transform:translateY(-50%);
+  width:40px; height:40px; border-radius:10px; background:var(--t-600);
+  transition:left .22s var(--ease); }
+.uk-motiondemo:hover i{ left:182px; }
+.uk-motionnote{ font-size:12.5px; color:var(--ink-2); line-height:1.55; max-width:430px; }
+.uk-motionnote code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--ink); background:var(--sunken); padding:1px 6px; border-radius:6px; }
+
+/* ---- ICONS ---- */
+.uk-icons{ display:grid; grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:10px; }
+.uk-ic{ display:flex; flex-direction:column; align-items:center; gap:9px; padding:15px 6px;
+  border:1px solid var(--line); border-radius:11px; background:var(--card); }
+.uk-ic svg{ width:23px; height:23px; color:var(--ink); }
+.uk-ic .nm{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.5px; color:var(--ink-2); text-align:center; word-break:break-all; }
+
+/* ---- footer ---- */
+.uk-foot{ margin-top:64px; padding-top:20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.6; }
+.uk-foot b{ color:var(--ink-2); font-weight:600; }
+
+/* ---- realistic phone-top frame (status-bar showcase) ---- */
+.uk-phonetop{ position:relative; width:390px; max-width:100%; background:var(--screen);
+  border-radius:46px 46px 16px 16px; overflow:hidden; padding-bottom:14px;
+  box-shadow:0 0 0 2px #0b1316, 0 0 0 11px #10181c, 0 0 0 12px #28343a; }
+
+/* ---- guidance note (segment vs chips etc.) ---- */
+.uk-guide{ display:flex; gap:11px; padding:13px 15px; border-radius:12px; background:var(--t-50); border:1px solid var(--t-100); margin-top:2px; }
+.uk-guide .ico{ width:18px; height:18px; color:var(--t-700); flex:0 0 auto; margin-top:1px; }
+.uk-guide .tx{ font-size:12.5px; line-height:1.55; color:var(--t-800); }
+.uk-guide .tx b{ font-weight:700; }
+
+/* ---- mini app-bar frame so .appbar specimens read in context ---- */
+.uk-bar{ width:330px; max-width:100%; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.uk-bar .appbar{ background:var(--screen); }
+
+/* ---- content frame (354px app content area) for molecule context ---- */
+.uk-screen{ width:354px; max-width:100%; background:var(--screen); border:1px solid var(--line); border-radius:14px; padding:14px; }
+
+/* ============================================================================
+   FORCED-STATE MIRRORS — let static specimens show interactive states.
+   Each declaration is IDENTICAL to the source pseudo-class rule it mirrors
+   (values copied verbatim from PART A); nothing is re-styled, only forced on.
+   ============================================================================ */
+.btn.primary.is-hover{ background:var(--t-700); border-color:var(--t-700); }                 /* = .btn.primary:hover */
+.btn.danger.is-hover{ background:var(--danger-ink); border-color:var(--danger-ink); }         /* = .btn.danger:hover */
+.btn.is-press{ transform:scale(.99); }                                                        /* = .btn:active */
+.btn.is-focus{ outline:2.5px solid var(--t-600); outline-offset:2px; border-radius:6px; }     /* = :focus-visible */
+.chip.is-hover{ border-color:var(--line-2); }                                                 /* = .chip:hover */
+.chip.is-focus{ outline:2.5px solid var(--t-600); outline-offset:2px; border-radius:6px; }    /* = :focus-visible */
+.iconbtn.is-hover{ border-color:var(--line-2); }                                              /* = .iconbtn:hover */
+.iconbtn.is-focus{ outline:2.5px solid var(--t-600); outline-offset:2px; border-radius:6px; } /* = :focus-visible */
+.appbar .nav.is-hover{ background:var(--sunken); }                                            /* = .appbar .nav:hover */
+.search.is-hover{ background:color-mix(in oklch, var(--sunken) 88%, var(--ink) 4%); }          /* = .search:hover */
+.field.is-focus{ outline:none; border-color:var(--t-600);
+  box-shadow:0 0 0 3px color-mix(in oklch, var(--t-600) 16%, transparent); }                  /* = .field:focus */
+</style>
+</head>
+<body>
+
+<!-- ===================== BEGIN VERBATIM ICON SPRITE (ui_screens.html 622–681) ===================== -->
+<!-- ICON SPRITE (Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-1-8H8c-.5 4-1 6-1 8a5 5 0 0 0 5 5Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="i-cal-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-venus" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22"/><path d="M9 19h6"/></symbol>
+  <symbol id="i-thumbs" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.36 2.64L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.77"/><path d="M19 12.9a10 10 0 0 0-3.07-2.27"/><path d="M22 8.5A15 15 0 0 0 12.5 5"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4"/><path d="M14 14h4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+  <symbol id="i-calendar-x" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m14 14-4 4"/><path d="m10 14 4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8c0 7 3 9 3 9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M21 5 3 19"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-status" viewBox="0 0 62 13">
+    <g fill="currentColor"><rect x="0" y="8.5" width="3.2" height="4.2" rx="1"/><rect x="5" y="5.6" width="3.2" height="7.1" rx="1"/><rect x="10" y="2.8" width="3.2" height="9.9" rx="1"/><rect x="15" y="0" width="3.2" height="12.7" rx="1"/></g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform="translate(23,1.6)"><path d="M0 3a10 10 0 0 1 14 0"/><path d="M2.4 5.5a6.6 6.6 0 0 1 9.2 0"/><path d="M4.9 8a3.3 3.3 0 0 1 4.2 0"/></g>
+    <circle cx="30" cy="11.4" r=".9" fill="currentColor"/>
+    <g transform="translate(40,0.6)"><rect x="0.5" y="0.7" width="19" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2.2" width="14.2" height="7.6" rx="1.6" fill="currentColor"/><path d="M21 4.1v5c1-.3 1.6-1 1.6-1.85v-1.3C22.6 5.1 22 4.4 21 4.1Z" fill="currentColor" fill-opacity=".5"/></g>
+  </symbol>
+</svg>
+<!-- ===================== END VERBATIM ICON SPRITE ===================== -->
+
+<div class="uk-wrap">
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="uk-top">
+    <h1>გასვლა · UI Kit</h1>
+    <span class="dot"></span>
+    <span class="sub">Deep Teal design system · single source of truth</span>
+    <span class="pill">Complete · Foundations → Atoms → Molecules</span>
+  </header>
+  <p class="uk-intro">
+    Every token, colour, and component below is lifted <b>verbatim</b> from
+    <span class="uk-mono">ui_screens.html</span> — the approved hi-fi screens. This kit <b>documents</b>
+    those components; it never re-styles or re-invents them, so any component here overlays
+    pixel-identically onto the same component in the screens. Documentation is in English;
+    the product UI itself stays Georgian (locked&nbsp;#11).
+  </p>
+
+  <div class="uk-banner">
+    <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+    <div>
+      <h2>Complete kit — Foundations → Atoms → Molecules</h2>
+      <p><b>Foundations:</b> colour, type, spacing, radius, elevation, motion, icons.
+        <b>Atoms:</b> button, chip, input, icon-button, badge/tag, status badge, switch, avatar &amp; stack,
+        star-rating, selection (radio/dot), text controls.
+        <b>Molecules:</b> status bar, app-bar shell, activity card, key-value strip, rows (list/member/contact/simple),
+        search &amp; overlay, tabs (bottom/segment/underline), notes, state box, skeleton, toast, step-dots, profile bits.</p>
+      <p class="next">Every component is the exact CSS from <span class="uk-mono">ui_screens.html</span> — this kit <b>documents</b>
+        the components. Whole <b>screen-level compositions</b> live in <span class="uk-mono">ui_screens.html</span> itself.
+        Each specimen carries a state label, a usage note, and source-screen chips.</p>
+    </div>
+  </div>
+
+  <div class="uk-banner flag">
+    <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+    <div>
+      <h2>Resolved — <span class="uk-mono">.btn.ghost</span> = alias of Secondary</h2>
+      <p>The class <span class="uk-mono">btn ghost</span> is used 9× in the screens (reject / cancel / clear / report)
+        but <b>has no CSS rule</b>, so it renders identically to the base secondary button. <b>Decision:</b> no separate
+        "ghost" style is invented — it maps to <b>Secondary</b>. This keeps the kit pixel-identical to the screens and,
+        for the upcoming Figma transfer, means <b>one Secondary component</b> (no phantom ghost variant). A future
+        cleanup could drop the dead class from the screens.</p>
+    </div>
+  </div>
+
+  <nav class="uk-toc" aria-label="Kit sections">
+    <a href="#foundations">Foundations</a>
+    <a href="#color">· Colour</a>
+    <a href="#type">· Type</a>
+    <a href="#spacing">· Spacing</a>
+    <a href="#radius">· Radius</a>
+    <a href="#elevation">· Elevation</a>
+    <a href="#motion">· Motion</a>
+    <a href="#icons">· Icons</a>
+    <a href="#atoms">Atoms</a>
+    <a href="#a-button">· Button</a>
+    <a href="#a-chip">· Chip</a>
+    <a href="#a-input">· Input</a>
+    <a href="#a-iconbtn">· Icon-button</a>
+    <a href="#a-badge">· Badge/Tag</a>
+    <a href="#a-switch">· Switch</a>
+    <a href="#a-avatar">· Avatar</a>
+    <a href="#a-stars">· Rating</a>
+    <a href="#a-select">· Selection</a>
+    <a href="#a-text">· Text controls</a>
+    <a href="#molecules">Molecules</a>
+    <a href="#m-statusbar">· Status bar</a>
+  </nav>
+
+  <div class="uk-legend" aria-label="How to read this page">
+    <span class="li"><span class="uk-st">state</span> = component state (label, not colour-only)</span>
+    <span class="li"><span class="uk-src" style="margin:0;"><span class="s">F6 · rate</span></span> = source screen it appears on</span>
+    <span class="li"><span class="uk-mono">.class</span> = exact CSS class from the screens</span>
+  </div>
+
+
+  <!-- ======================================================================
+       SECTION 01 — FOUNDATIONS
+       ====================================================================== -->
+  <section class="uk-sec" id="foundations">
+    <div class="uk-sec-h"><span class="ix">01</span><h2>Foundations</h2></div>
+    <p class="uk-sec-desc">The primitives every component is built from — colour, type, spacing, radius,
+      elevation, motion, and the Lucide icon set. All values are the literal tokens from
+      <span class="uk-mono">:root</span> in the screens.</p>
+
+    <!-- ---- COLOUR ---- -->
+    <div id="color"></div>
+    <div class="uk-sub"><h3>Colour</h3><span class="c">OKLCH · light scheme only (one theme, not switchable)</span></div>
+
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Deep Teal — brand ramp</h3><span class="cls">--t-50 … --t-900</span></div>
+      <p class="uk-block-sub">One brand colour carries every action and accent. <b>Primary = <span class="uk-mono">--t-600</span></b>
+        (filled buttons, selected chips, links use <span class="uk-mono">--t-700</span>). White text on
+        <span class="uk-mono">--t-600</span> measures ≥ 4.5:1.</p>
+      <div class="uk-swgrid">
+        <div class="uk-sw"><div class="col" style="background:var(--t-50)"></div><div class="m"><div class="nm">--t-50</div><div class="val">oklch(.974 .014 210)</div><div class="role">tint bg / brand-soft</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-100)"></div><div class="m"><div class="nm">--t-100</div><div class="val">oklch(.935 .030 210)</div><div class="role">brand-soft-2 · tag bg</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-200)"></div><div class="m"><div class="nm">--t-200</div><div class="val">oklch(.875 .050 209)</div><div class="role">soft line / map grid</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-300)"></div><div class="m"><div class="nm">--t-300</div><div class="val">oklch(.775 .072 208)</div><div class="role">accent border</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-400)"></div><div class="m"><div class="nm">--t-400</div><div class="val">oklch(.655 .092 209)</div><div class="role">mid ramp</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-500)"></div><div class="m"><div class="nm">--t-500</div><div class="val">oklch(.560 .106 210)</div><div class="role">mid ramp</div></div></div>
+        <div class="uk-sw is-primary"><div class="col" style="background:var(--t-600)"></div><div class="m"><div class="nm">--t-600</div><div class="val">oklch(.488 .104 211)</div><div class="role">button / accent / selected</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-700)"></div><div class="m"><div class="nm">--t-700</div><div class="val">oklch(.418 .092 213)</div><div class="role">hover / link ink</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-800)"></div><div class="m"><div class="nm">--t-800</div><div class="val">oklch(.335 .072 215)</div><div class="role">note ink</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--t-900)"></div><div class="m"><div class="nm">--t-900</div><div class="val">oklch(.258 .052 218)</div><div class="role">deepest</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--on-brand)"></div><div class="m"><div class="nm">--on-brand</div><div class="val">oklch(.99 .012 210)</div><div class="role">text on brand fill</div></div></div>
+      </div>
+    </div>
+
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Neutrals</h3><span class="cls">surfaces · text · lines</span></div>
+      <p class="uk-block-sub">Faintly teal-leaning greys. Clean white canvas — warmth lives in the brand colour and
+        type, never in a tinted background.</p>
+      <div class="uk-swgrid">
+        <div class="uk-sw"><div class="col bordered" style="background:var(--page)"></div><div class="m"><div class="nm">--page</div><div class="val">oklch(.964 .008 216)</div><div class="role">document bg</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--screen)"></div><div class="m"><div class="nm">--screen</div><div class="val">oklch(.985 .003 220)</div><div class="role">app bg</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--card)"></div><div class="m"><div class="nm">--card</div><div class="val">oklch(1 0 0)</div><div class="role">card / sheet surface</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--raised)"></div><div class="m"><div class="nm">--raised</div><div class="val">oklch(.972 .005 220)</div><div class="role">raised surface</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--sunken)"></div><div class="m"><div class="nm">--sunken</div><div class="val">oklch(.945 .006 220)</div><div class="role">search / chip-off / fill</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--ink)"></div><div class="m"><div class="nm">--ink</div><div class="val">oklch(.225 .013 230)</div><div class="role">primary text</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--ink-2)"></div><div class="m"><div class="nm">--ink-2</div><div class="val">oklch(.39 .011 228)</div><div class="role">secondary text</div></div></div>
+        <div class="uk-sw"><div class="col" style="background:var(--muted)"></div><div class="m"><div class="nm">--muted</div><div class="val">oklch(.50 .010 226)</div><div class="role">tertiary / icon</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--line)"></div><div class="m"><div class="nm">--line</div><div class="val">oklch(.908 .005 225)</div><div class="role">hairline border</div></div></div>
+        <div class="uk-sw"><div class="col bordered" style="background:var(--line-2)"></div><div class="m"><div class="nm">--line-2</div><div class="val">oklch(.848 .006 224)</div><div class="role">strong border / hover</div></div></div>
+      </div>
+    </div>
+
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Semantic — Trust &amp; Safety</h3><span class="cls">functional · independent of brand</span></div>
+      <p class="uk-block-sub"><b>Rule:</b> status &amp; safety are carried by colour <b>and</b> an icon/shape (colour-blind safe).
+        Each card pairs the colour trio with the real component that backs it up. <b>SOS red is the only red</b> — there is
+        no brand red.</p>
+      <div class="uk-sem">
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">confirmed</span><span class="sw3"><i style="background:var(--ok)"></i><i style="background:var(--ok-soft)"></i><i style="background:var(--ok-ink)"></i></span></div>
+          <div class="proof"><span class="sbadge confirmed"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>დადასტურებული</span></div>
+          <div class="vals">--ok oklch(.52 .10 152)<br>--ok-soft oklch(.962 .035 152)<br>--ok-ink oklch(.40 .09 152)</div>
+          <div class="role">backup shape: check icon</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">pending</span><span class="sw3"><i style="background:var(--warn)"></i><i style="background:var(--warn-soft)"></i><i style="background:var(--warn-ink)"></i></span></div>
+          <div class="proof"><span class="sbadge pending"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>მოლოდინში</span></div>
+          <div class="vals">--warn oklch(.66 .12 70)<br>--warn-soft oklch(.958 .055 80)<br>--warn-ink oklch(.46 .085 60)</div>
+          <div class="role">backup shape: clock icon</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">rejected</span><span class="sw3"><i style="background:var(--sunken)"></i><i style="background:var(--ink-2)"></i></span></div>
+          <div class="proof"><span class="sbadge rejected">უარყოფილი</span></div>
+          <div class="vals">neutral — uses --sunken bg + --ink-2 text<br>(no own colour: rejection stays calm)</div>
+          <div class="role">backup shape: neutral, no icon</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">SOS / danger</span><span class="sw3"><i style="background:var(--danger)"></i><i style="background:var(--danger-soft)"></i><i style="background:var(--danger-ink)"></i></span></div>
+          <div class="proof"><span class="sosbtn">SOS</span></div>
+          <div class="vals">--danger oklch(.525 .205 25)<br>--danger-soft oklch(.955 .045 25)<br>--danger-ink oklch(.46 .16 25)</div>
+          <div class="role">backup shape: SOS text + phone/alert</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">women-only</span><span class="sw3"><i style="background:var(--women)"></i><i style="background:var(--women-soft)"></i><i style="background:var(--women-ink)"></i></span></div>
+          <div class="proof"><span class="wbadge"><svg class="ico" aria-hidden="true"><use href="#i-venus"/></svg>მხოლოდ ქალებისთვის</span></div>
+          <div class="vals">--women oklch(.52 .12 330)<br>--women-soft oklch(.962 .035 330)<br>--women-ink oklch(.44 .11 330)</div>
+          <div class="role">backup shape: venus icon</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">verified</span><span class="sw3"><i style="background:var(--verified)"></i></span></div>
+          <div class="proof"><span class="sub" style="margin:0;"><span class="vrf"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg>ვერიფიცირებული</span></span></div>
+          <div class="vals">--verified oklch(.52 .12 245)</div>
+          <div class="role">backup shape: badge-check icon</div>
+        </div>
+        <div class="uk-semcard">
+          <div class="hd"><span class="nm">rating</span><span class="sw3"><i style="background:var(--rating)"></i></span></div>
+          <div class="proof"><span class="rating"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.9</span></div>
+          <div class="vals">--rating oklch(.74 .145 78)</div>
+          <div class="role">backup shape: star (filled)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- TYPE ---- -->
+    <div id="type"></div>
+    <div class="uk-sub"><h3>Typography</h3><span class="c">Noto Sans + Noto Sans Georgian (400/500/600/700)</span></div>
+    <div class="uk-block">
+      <p class="uk-block-sub">One superfamily: Latin/numerals resolve to <b>Noto Sans</b>, Georgian glyphs fall through to
+        <b>Noto Sans Georgian</b>. <b>Never</b> <span class="uk-mono">text-transform:uppercase</span> on Georgian (it shifts to
+        Mtavruli and renders as tofu). Sizes are the literal values used in the screens.</p>
+      <div class="uk-type">
+        <div class="uk-typerow"><span class="samp" style="font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em;">აქტივობის სათაური · Page title</span><span class="spec"><b>.ptitle</b> · 20 / 700 · lh 1.25</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:17px;font-weight:700;">ეკრანის სათაური · Screen title</span><span class="spec"><b>.appbar .title</b> · 17 / 700</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:16.5px;font-weight:700;line-height:1.28;">ბარათის სათაური · Card title</span><span class="spec"><b>.acard h3</b> · 16.5 / 700 · lh 1.28</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:15.5px;font-weight:600;">ღილაკის ტექსტი · Button</span><span class="spec"><b>.btn</b> · 15.5 / 600</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:14.5px;font-weight:400;line-height:1.55;">ძირითადი ტექსტი — body copy that wraps across lines.</span><span class="spec"><b>.prose</b> · 14.5 / 400 · lh 1.55</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:13px;font-weight:700;">სექციის ლეიბლი · Section label</span><span class="spec"><b>.flabel</b> · 13 / 700</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:13px;font-weight:400;">მეტა-ინფორმაცია · meta text</span><span class="spec"><b>.metarow</b> · 13 / 400</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:12px;font-weight:700;">ბეჯი / ტეგი · BADGE</span><span class="spec"><b>.tag / .sbadge</b> · 12 / 600–700</span></div>
+        <div class="uk-typerow"><span class="samp" style="font-size:9.5px;font-weight:500;">აღმოაჩინე · tab bar label</span><span class="spec"><b>.tabbar a</b> · 9.5 / 500</span></div>
+      </div>
+    </div>
+
+    <!-- ---- SPACING ---- -->
+    <div id="spacing"></div>
+    <div class="uk-sub"><h3>Spacing</h3><span class="c">4 px base scale</span></div>
+    <div class="uk-block">
+      <div class="uk-space">
+        <div class="uk-spacerow"><span class="bar" style="width:4px"></span><span class="lab">4</span><span class="use">icon ↔ label gaps</span></div>
+        <div class="uk-spacerow"><span class="bar" style="width:8px"></span><span class="lab">8</span><span class="use">tight stacks, chip gaps</span></div>
+        <div class="uk-spacerow"><span class="bar" style="width:12px"></span><span class="lab">12</span><span class="use">row padding, control gaps</span></div>
+        <div class="uk-spacerow"><span class="bar" style="width:16px"></span><span class="lab">16</span><span class="use">card / feed gaps</span></div>
+        <div class="uk-spacerow"><span class="bar" style="width:24px"></span><span class="lab">24</span><span class="use">section spacing</span></div>
+        <div class="uk-spacerow"><span class="bar" style="width:32px"></span><span class="lab">32</span><span class="use">large blocks</span></div>
+      </div>
+    </div>
+
+    <!-- ---- RADIUS ---- -->
+    <div id="radius"></div>
+    <div class="uk-sub"><h3>Radius</h3><span class="c">corner rounding tokens</span></div>
+    <div class="uk-block">
+      <div class="uk-radii">
+        <div class="r"><div class="box" style="border-radius:var(--r-field)"></div><div class="lab"><b>--r-field</b>14px · field / button</div></div>
+        <div class="r"><div class="box" style="border-radius:var(--r-card)"></div><div class="lab"><b>--r-card</b>18px · card / sheet</div></div>
+        <div class="r"><div class="box" style="border-radius:24px"></div><div class="lab"><b>24px</b> · sheet top</div></div>
+        <div class="r"><div class="box" style="border-radius:var(--r-pill);width:120px"></div><div class="lab"><b>--r-pill</b>999px · chip / pill</div></div>
+        <div class="r"><div class="box" style="border-radius:50%"></div><div class="lab"><b>50%</b> · avatar</div></div>
+      </div>
+    </div>
+
+    <!-- ---- ELEVATION ---- -->
+    <div id="elevation"></div>
+    <div class="uk-sub"><h3>Elevation</h3><span class="c">shadow tokens</span></div>
+    <div class="uk-block">
+      <div class="uk-elev">
+        <div class="e e1"><span class="lab">--e1</span></div>
+        <div class="e ec"><span class="lab">--e-card</span></div>
+        <div class="e e2"><span class="lab">--e2</span></div>
+        <div class="e e3"><span class="lab">--e3</span></div>
+      </div>
+      <p class="uk-block-sub" style="margin:16px 0 0;"><span class="uk-mono">--e1</span> hairline lift (chips, icon-buttons) ·
+        <span class="uk-mono">--e-card</span> resting cards · <span class="uk-mono">--e2</span> floating (map card, sheet) ·
+        <span class="uk-mono">--e3</span> top layer (toast, dialog).</p>
+    </div>
+
+    <!-- ---- MOTION ---- -->
+    <div id="motion"></div>
+    <div class="uk-sub"><h3>Motion</h3><span class="c">purposeful, not decorative</span></div>
+    <div class="uk-block">
+      <div class="uk-motion">
+        <div class="uk-motiondemo" title="hover to preview"><i></i></div>
+        <p class="uk-motionnote">Durations <b>120–250 ms</b>, easing <code>--ease = cubic-bezier(.22,.61,.36,1)</code>.
+          Motion communicates state (press, hover, tab change, sheet open) — it never decorates. Hover the tile to preview.
+          <b>Respects <code>prefers-reduced-motion</code></b> → all transitions collapse to instant.</p>
+      </div>
+    </div>
+
+    <!-- ---- ICONS ---- -->
+    <div id="icons"></div>
+    <div class="uk-sub"><h3>Icons</h3><span class="c">Lucide · inline SVG sprite · stroke 1.75–2 · currentColor</span></div>
+    <div class="uk-block">
+      <p class="uk-block-sub">The complete icon set used across the screens. Every icon-only button carries an
+        <span class="uk-mono">aria-label</span>. Filled glyphs (star, status dot) set <span class="uk-mono">fill</span>;
+        all others are stroked.</p>
+      <div class="uk-icons">
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="nm">i-search</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg><span class="nm">i-filter</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="nm">i-grid</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg><span class="nm">i-mountain</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><span class="nm">i-activity</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><span class="nm">i-music</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-wine"/></svg><span class="nm">i-wine</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="nm">i-calendar</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="nm">i-pin</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span class="nm">i-star</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span class="nm">i-eye</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="nm">i-map</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg><span class="nm">i-chevron-down</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg><span class="nm">i-chevron-left</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg><span class="nm">i-chevron-right</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><span class="nm">i-compass</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-cal-check"/></svg><span class="nm">i-cal-check</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="nm">i-bell</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-bell-off"/></svg><span class="nm">i-bell-off</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-message"/></svg><span class="nm">i-message</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="nm">i-user</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg><span class="nm">i-user-plus</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="nm">i-share</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg><span class="nm">i-verified</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-venus"/></svg><span class="nm">i-venus</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-thumbs"/></svg><span class="nm">i-thumbs</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span class="nm">i-alert</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span class="nm">i-x</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="nm">i-check</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg><span class="nm">i-locate</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span class="nm">i-list</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-rotate"/></svg><span class="nm">i-rotate</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span class="nm">i-flag</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg><span class="nm">i-ban</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="nm">i-shield</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="nm">i-settings</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span class="nm">i-edit</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg><span class="nm">i-arrow-up</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="nm">i-phone</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span class="nm">i-plus</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg><span class="nm">i-undo</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="nm">i-globe</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg><span class="nm">i-wifi-off</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span class="nm">i-camera</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg><span class="nm">i-id</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span class="nm">i-sparkles</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span class="nm">i-info</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-calendar-x"/></svg><span class="nm">i-calendar-x</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="nm">i-lock</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="nm">i-clock</span></div>
+        <div class="uk-ic"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg><span class="nm">i-route</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       SECTION 02 — ATOMS (sample: button · chip · input · icon-button)
+       ====================================================================== -->
+  <section class="uk-sec" id="atoms">
+    <div class="uk-sec-h"><span class="ix">02</span><h2>Atoms</h2></div>
+    <p class="uk-sec-desc">The smallest building blocks — each with <b>every state</b> it has across the screens, labelled,
+      with a usage note and source-screen traceability.</p>
+
+    <!-- ============ BUTTON ============ -->
+    <div id="a-button"></div>
+    <div class="uk-sub"><h3>Button</h3><span class="c">primary · secondary · dashed · danger · sizes · states</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Button</h3><span class="cls">.btn</span></div>
+      <p class="uk-block-sub">Full-width by default (52px), shown at the true 354px sticky-footer width.
+        <b>Primary</b> = the one main action per screen; <b>secondary</b> (base <span class="uk-mono">.btn</span>) = the
+        alternative; <b>dashed</b> = skip/optional; <b>danger</b> = destructive (block) or SOS.</p>
+
+      <div class="uk-grid">
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary">შემოერთების მოთხოვნა</button></div></div>
+          <span class="uk-st sel">default</span>
+          <div class="uk-cap"><span class="nm">Primary</span><span class="d"><code>.btn.primary</code> — fill <code>--t-600</code>, text <code>--on-brand</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary is-hover">შემოერთების მოთხოვნა</button></div></div>
+          <span class="uk-st hover">hover</span>
+          <div class="uk-cap"><span class="nm">Primary · hover</span><span class="d">darkens to <code>--t-700</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary is-press">შემოერთების მოთხოვნა</button></div></div>
+          <span class="uk-st press">press</span>
+          <div class="uk-cap"><span class="nm">Primary · pressed</span><span class="d"><code>scale(.99)</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary is-focus">შემოერთების მოთხოვნა</button></div></div>
+          <span class="uk-st focus">focus</span>
+          <div class="uk-cap"><span class="nm">Primary · focus</span><span class="d">2.5px <code>--t-600</code> ring, 2px offset</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg>გაიარე ვერიფიკაცია</button></div></div>
+          <span class="uk-st sel">default</span>
+          <div class="uk-cap"><span class="nm">Primary · with leading icon</span><span class="d">19px icon + label</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn primary dis" aria-disabled="true">დადასტურება</button></div></div>
+          <span class="uk-st dis">disabled</span>
+          <div class="uk-cap"><span class="nm">Disabled</span><span class="d"><code>.dis</code> — <code>--sunken</code> / <code>--muted</code>, no pointer</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn">ფილტრების გასუფთავება</button></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Secondary</span><span class="d">base <code>.btn</code> — outline <code>--t-600</code>, text <code>--t-700</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn dashed">გამოტოვება</button></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Dashed (skip / optional)</span><span class="d"><code>.dashed</code> — dashed <code>--line-2</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn danger"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>დაბლოკვა</button></div></div>
+          <span class="uk-st err">danger</span>
+          <div class="uk-cap"><span class="nm">Danger</span><span class="d"><code>.danger</code> — fill <code>--danger</code>, white text</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn danger is-hover"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>დაბლოკვა</button></div></div>
+          <span class="uk-st hover">hover</span>
+          <div class="uk-cap"><span class="nm">Danger · hover</span><span class="d">darkens to <code>--danger-ink</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><div class="uk-pw"><button class="btn danger lg"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>დარეკე 112-ს და შეატყობინე ჯგუფს</button></div></div>
+          <span class="uk-st err">danger · lg</span>
+          <div class="uk-cap"><span class="nm">Danger · large (SOS)</span><span class="d"><code>.lg</code> — 56px, 16px text</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card"><button class="btn ghost sm2"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg>დააბრუნე</button></div>
+          <span class="uk-st">inline</span>
+          <div class="uk-cap"><span class="nm">Small inline</span><span class="d"><code>.sm2</code> — 38px, auto width</span></div>
+        </div>
+      </div>
+
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> exactly one <b>primary</b> per screen (the lead action). Pair it with a secondary for the alternative.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> two primaries competing. <b>Note:</b> <code>.btn.ghost</code> currently renders as secondary (see flag at top).</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F2 · activity detail</span><span class="s">F1 · empty / offline</span><span class="s">F5 · verification (dashed)</span><span class="s">F11 · SOS / block (danger)</span><span class="s">F7 · manage (undo)</span></div>
+    </div>
+
+    <!-- ============ CHIP ============ -->
+    <div id="a-chip"></div>
+    <div class="uk-sub"><h3>Chip</h3><span class="c">the single filter / category metaphor</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Chip</h3><span class="cls">.chip · .chip.on · .fchip</span></div>
+      <p class="uk-block-sub">Chips are the <b>only</b> filter metaphor in v7 (segmented controls were dropped, except the
+        my-activities join/organize switch). Off = <span class="uk-mono">--card</span> outline; on =
+        <span class="uk-mono">--t-600</span> fill. Used single-select (filter "type", distance) and multi-select (categories).</p>
+
+      <div class="uk-grid">
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip">ჯგუფური</button></div>
+          <span class="uk-st">off</span>
+          <div class="uk-cap"><span class="nm">Default (off)</span><span class="d"><code>.chip</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip on">ჯგუფური</button></div>
+          <span class="uk-st sel">on</span>
+          <div class="uk-cap"><span class="nm">Selected (on)</span><span class="d"><code>.chip.on</code> — fill <code>--t-600</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip is-hover">ჯგუფური</button></div>
+          <span class="uk-st hover">hover</span>
+          <div class="uk-cap"><span class="nm">Hover</span><span class="d">border → <code>--line-2</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip is-focus">ჯგუფური</button></div>
+          <span class="uk-st focus">focus</span>
+          <div class="uk-cap"><span class="nm">Focus</span><span class="d">2.5px <code>--t-600</code> ring</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip"><svg class="ico" aria-hidden="true"><use href="#i-mountain"/></svg>ლაშქრობა</button></div>
+          <span class="uk-st">off</span>
+          <div class="uk-cap"><span class="nm">With icon (off)</span><span class="d">category chip · 17px icon</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="chip on"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>ყველა</button></div>
+          <span class="uk-st sel">on</span>
+          <div class="uk-cap"><span class="nm">With icon (on)</span><span class="d">icon adopts <code>--on-brand</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="fchip">ლაშქრობა<span class="x"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></button></div>
+          <span class="uk-st sel">active filter</span>
+          <div class="uk-cap"><span class="nm">Removable filter</span><span class="d"><code>.fchip</code> — applied filter with ✕</span></div>
+        </div>
+      </div>
+
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> for categories (multi), filter facets (single), and removable active filters (<code>.fchip</code>).</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> a segmented control for filtering — chips are the agreed single metaphor.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · home (categories)</span><span class="s">F1 · filter sheet</span><span class="s">F1 · filtered (.fchip)</span></div>
+    </div>
+
+    <!-- ============ INPUT ============ -->
+    <div id="a-input"></div>
+    <div class="uk-sub"><h3>Text input</h3><span class="c">field · textarea · select · OTP</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Text input</h3><span class="cls">.field</span></div>
+      <p class="uk-block-sub">50px field, 14px radius, 1.5px border. Focus draws a <span class="uk-mono">--t-600</span> border
+        + soft ring; error swaps to <span class="uk-mono">--danger</span> and pairs with an inline error note.</p>
+
+      <div class="uk-grid">
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><input class="field" type="email" placeholder="name@mail.com"></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Empty (placeholder)</span><span class="d"><code>.field</code> · placeholder <code>--ink-2</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><input class="field" type="text" value="ლაშქრობა მთაწმინდაზე"></div></div>
+          <span class="uk-st sel">filled</span>
+          <div class="uk-cap"><span class="nm">Filled</span><span class="d">value in <code>--ink</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><input class="field is-focus" type="text" value="ლაშქ"></div></div>
+          <span class="uk-st focus">focus</span>
+          <div class="uk-cap"><span class="nm">Focus</span><span class="d">border <code>--t-600</code> + 3px ring</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><input class="field err" type="password" value="123456"><div class="errnote"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div class="txt">იმეილი ან პაროლი არასწორია.</div></div></div></div>
+          <span class="uk-st err">error</span>
+          <div class="uk-cap"><span class="nm">Error</span><span class="d"><code>.field.err</code> + <code>.errnote</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><textarea class="field" placeholder="აღწერე მოკლედ…"></textarea></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Textarea</span><span class="d"><code>textarea.field</code> · min-height 88</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><div class="selectwrap"><select class="field select" aria-label="მდებარეობა"><option>თბილისი</option><option>ბათუმი</option></select><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></div></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Select</span><span class="d"><code>.field.select</code> + chevron</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><div class="otp"><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></div></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">OTP — empty</span><span class="d"><code>.otp .cell</code> · 4-digit SMS</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><div class="otp"><span class="cell filled">3</span><span class="cell filled">9</span><span class="cell"></span><span class="cell"></span></div></div></div>
+          <span class="uk-st sel">filled</span>
+          <div class="uk-cap"><span class="nm">OTP — filling</span><span class="d"><code>.cell.filled</code> · border <code>--t-600</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-card top"><div class="uk-pw"><div class="otp"><span class="cell err">3</span><span class="cell err">9</span><span class="cell err">1</span><span class="cell err">4</span></div></div></div>
+          <span class="uk-st err">error</span>
+          <div class="uk-cap"><span class="nm">OTP — error</span><span class="d"><code>.cell.err</code> · code mismatch</span></div>
+        </div>
+      </div>
+
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> a paired <code>.flabel</code> above every field; show errors inline with <code>.errnote</code>, never as an alert.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Note:</b> the screens define no disabled-field style — none is shown rather than invent one.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F4 · login / signup</span><span class="s">F5 · verification (OTP)</span><span class="s">F7 · create activity</span><span class="s">F1 · filter (select)</span></div>
+    </div>
+
+    <!-- ============ ICON-BUTTON ============ -->
+    <div id="a-iconbtn"></div>
+    <div class="uk-sub"><h3>Icon-button</h3><span class="c">icon-only controls · always aria-labelled</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Icon-button</h3><span class="cls">.iconbtn · .appbar .nav · .iconbtn-sq</span></div>
+      <p class="uk-block-sub">Icon-only controls in three sizes: <b>48px boxed</b> (<span class="uk-mono">.iconbtn</span>, search row),
+        <b>40px app-bar</b> (<span class="uk-mono">.nav</span>, back / close / share), and <b>46px square accept-reject</b>
+        (<span class="uk-mono">.iconbtn-sq</span>). Every one carries an <span class="uk-mono">aria-label</span>.</p>
+
+      <div class="uk-grid">
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="iconbtn" aria-label="ფილტრები"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></button></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Boxed 48px</span><span class="d"><code>.iconbtn</code> · card + <code>--e1</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="iconbtn is-hover" aria-label="ფილტრები"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></button></div>
+          <span class="uk-st hover">hover</span>
+          <div class="uk-cap"><span class="nm">Boxed · hover</span><span class="d">border → <code>--line-2</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="iconbtn is-focus" aria-label="ფილტრები"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></button></div>
+          <span class="uk-st focus">focus</span>
+          <div class="uk-cap"><span class="nm">Boxed · focus</span><span class="d">2.5px ring</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="appbar" style="height:auto;border:none;background:transparent;padding:0;"><button class="nav" aria-label="უკან"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button></span></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">App-bar nav (back)</span><span class="d"><code>.appbar .nav</code> · 40px</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="appbar" style="height:auto;border:none;background:transparent;padding:0;"><button class="nav is-hover" aria-label="უკან"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button></span></div>
+          <span class="uk-st hover">hover</span>
+          <div class="uk-cap"><span class="nm">Nav · hover</span><span class="d">bg → <code>--sunken</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="appbar" style="height:auto;border:none;background:transparent;padding:0;"><button class="nav" aria-label="დახურვა"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></span></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Nav (close ✕)</span><span class="d">every modal closes top-right</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="appbar" style="height:auto;border:none;background:transparent;padding:0;"><button class="nav" aria-label="გაზიარება"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button></span></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Nav (share)</span><span class="d">activity detail</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="iconbtn-sq"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+          <span class="uk-st sel">accept</span>
+          <div class="uk-cap"><span class="nm">Square accept</span><span class="d"><code>.iconbtn-sq</code> · <code>--ok</code> fill</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><span class="iconbtn-sq no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></div>
+          <span class="uk-st">reject</span>
+          <div class="uk-cap"><span class="nm">Square reject</span><span class="d"><code>.iconbtn-sq.no</code> · outline</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-sunken"><button class="mfab" aria-label="ჩემი მდებარეობა"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg></button></div>
+          <span class="uk-st">default</span>
+          <div class="uk-cap"><span class="nm">Map FAB</span><span class="d"><code>.mfab</code> · round 44px + <code>--e2</code></span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage"><button class="sosbtn" aria-label="გადაუდებელი დახმარება — SOS">SOS</button></div>
+          <span class="uk-st err">danger</span>
+          <div class="uk-cap"><span class="nm">SOS pill</span><span class="d"><code>.sosbtn</code> · app-bar, day-of &amp; chat</span></div>
+        </div>
+      </div>
+
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> an <code>aria-label</code> on every icon-only button; keep the tap target ≥ 44px.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> icon-only buttons where a word is clearer — primary actions stay labelled.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · search row / map</span><span class="s">F2 · app bar</span><span class="s">F7 · manage (accept/reject)</span><span class="s">F6/F11 · SOS</span></div>
+    </div>
+
+    <!-- ============ BADGE & TAG ============ -->
+    <div id="a-badge"></div>
+    <div class="uk-sub"><h3>Badge &amp; Tag</h3><span class="c">type tags · status · trust · counts</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Badge &amp; Tag</h3><span class="cls">.tag · .sbadge · .wbadge · .vbadge · .minibadge · .altchip</span></div>
+      <p class="uk-block-sub">Small non-interactive labels. <b>Status badges</b> (<span class="uk-mono">.sbadge</span>) reuse the
+        Trust &amp; Safety semantic colours and always pair colour with an icon.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="tag group">ჯგუფური</span></div><span class="uk-st sel">group</span><div class="uk-cap"><span class="nm">Type tag — group</span><span class="d"><code>.tag.group</code> · brand-soft</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="tag open">ღია</span></div><span class="uk-st">open</span><div class="uk-cap"><span class="nm">Type tag — open</span><span class="d"><code>.tag.open</code> · neutral</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="sbadge pending"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>მოლოდინში</span></div><span class="uk-st load">pending</span><div class="uk-cap"><span class="nm">Status — pending</span><span class="d"><code>.sbadge.pending</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="sbadge confirmed"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>დადასტურებული</span></div><span class="uk-st sel">confirmed</span><div class="uk-cap"><span class="nm">Status — confirmed</span><span class="d"><code>.sbadge.confirmed</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="sbadge rejected">უარყოფილი</span></div><span class="uk-st">rejected</span><div class="uk-cap"><span class="nm">Status — rejected</span><span class="d"><code>.sbadge.rejected</code> · neutral</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="sbadge closeout"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>დასახურია</span></div><span class="uk-st load">close-out</span><div class="uk-cap"><span class="nm">Status — close-out</span><span class="d"><code>.sbadge.closeout</code> · soft nudge</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="wbadge"><svg class="ico" aria-hidden="true"><use href="#i-venus"/></svg>მხოლოდ ქალებისთვის</span></div><span class="uk-st">women-only</span><div class="uk-cap"><span class="nm">Women-only badge</span><span class="d"><code>.wbadge</code> · T&amp;S layer-3</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="vbadge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>ტელეფონი</span></div><span class="uk-st sel">verified</span><div class="uk-cap"><span class="nm">Verification — on</span><span class="d"><code>.vbadge</code> · phone/photo/ID</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="vbadge off">ტელეფონი —</span></div><span class="uk-st dis">off</span><div class="uk-cap"><span class="nm">Verification — off</span><span class="d"><code>.vbadge.off</code> · not yet done</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="minibadge">12 შეხვედრა</span></div><span class="uk-st">neutral</span><div class="uk-cap"><span class="nm">Mini badge</span><span class="d"><code>.minibadge</code> · request meta</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="minibadge warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>გამოუცხადებლობა: 2</span></div><span class="uk-st load">warn</span><div class="uk-cap"><span class="nm">Mini badge — warn</span><span class="d"><code>.minibadge.warn</code> · no-show count</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="altchip">ნახე ალტერნატივები<svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></div><span class="uk-st sel">link chip</span><div class="uk-cap"><span class="nm">Alternative chip</span><span class="d"><code>.altchip</code> · notification CTA</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> a status badge to show request state; always keep its icon (colour-blind safety).</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> badges as buttons — they're labels. For a tappable alternative use <code>.altchip</code>.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1/F2 · card &amp; detail (tag)</span><span class="s">F6 · my-activities (sbadge)</span><span class="s">F3/F10 · profile (vbadge)</span><span class="s">F7 · manage (minibadge)</span><span class="s">F9 · notifications (altchip)</span></div>
+    </div>
+
+    <!-- ============ SWITCH & TOGGLE ============ -->
+    <div id="a-switch"></div>
+    <div class="uk-sub"><h3>Switch &amp; toggle</h3><span class="c">on / off · came↔no-show · toggle chip</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Switch &amp; toggle</h3><span class="cls">.switch · .gchip</span></div>
+      <p class="uk-block-sub">A binary control. In the <b>close-out roster</b> it reads came (on, green) ↔ no-show (off) and
+        <b>defaults to "came"</b> — the organiser only flips the rare no-shows. The good-companion <span class="uk-mono">.gchip</span>
+        is a toggle chip (<span class="uk-mono">aria-pressed</span>).</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="switch" role="switch" aria-checked="true" aria-label="ჩართულია"><i></i></button></div><span class="uk-st sel">on</span><div class="uk-cap"><span class="nm">Switch — on</span><span class="d"><code>.switch</code> · <code>--ok</code> (came / enabled)</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="switch off" role="switch" aria-checked="false" aria-label="გამორთულია"><i></i></button></div><span class="uk-st">off</span><div class="uk-cap"><span class="nm">Switch — off</span><span class="d"><code>.switch.off</code> · <code>--line-2</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><div class="ctrl" style="align-items:flex-end;"><span class="st came">მოვიდა</span><button class="switch" role="switch" aria-checked="true" aria-label="მოვიდა"><i></i></button></div></div><span class="uk-st sel">came</span><div class="uk-cap"><span class="nm">Roster — came (default)</span><span class="d"><code>.ctrl .st.came</code> + switch on</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><div class="ctrl" style="align-items:flex-end;"><span class="st no">არ მოვიდა</span><button class="switch off" role="switch" aria-checked="false" aria-label="არ მოვიდა"><i></i></button></div></div><span class="uk-st">no-show</span><div class="uk-cap"><span class="nm">Roster — no-show</span><span class="d"><code>.st.no</code> + switch off · organiser-only</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="gchip" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-thumbs"/></svg>კარგი კომპანიონი</button></div><span class="uk-st">off</span><div class="uk-cap"><span class="nm">Good-companion chip — off</span><span class="d"><code>.gchip</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="gchip on" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-thumbs"/></svg>კარგი კომპანიონი</button></div><span class="uk-st sel">on</span><div class="uk-cap"><span class="nm">Good-companion chip — on</span><span class="d"><code>.gchip.on</code> · positive-only</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> the roster default "came"; only <b>no-show is organiser-marked</b> and writes to the member's profile.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> letting attendees mark no-show — peers can only give the positive "good companion".</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F7 · rate-host (came/no-show)</span><span class="s">F1 · filter (women-only)</span><span class="s">F10 · settings</span><span class="s">F11 · share-plan</span></div>
+    </div>
+
+    <!-- ============ AVATAR & STACK ============ -->
+    <div id="a-avatar"></div>
+    <div class="uk-sub"><h3>Avatar &amp; stack</h3><span class="c">single · overlapping stacks · +N</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Avatar &amp; stack</h3><span class="cls">.ava · .pava · .avstack · .bigstack</span></div>
+      <p class="uk-block-sub">Round photos (<span class="uk-mono">i.pravatar.cc</span>). Stacks preview "who's going" on cards
+        (<span class="uk-mono">.avstack</span>, 27px) and on detail (<span class="uk-mono">.bigstack</span>, 40px) with a
+        <span class="uk-mono">+N</span> overflow chip.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><img class="ava" src="https://i.pravatar.cc/96?img=16" alt="წევრის ფოტო"></div><span class="uk-st">44px</span><div class="uk-cap"><span class="nm">Avatar — row</span><span class="d"><code>.ava</code> · 44px (member rows)</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><img class="pava" src="https://i.pravatar.cc/160?img=49" alt="პროფილის ფოტო"></div><span class="uk-st">84px</span><div class="uk-cap"><span class="nm">Avatar — profile</span><span class="d"><code>.pava</code> · 84px (profile head)</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="going"><span class="avstack"><img src="https://i.pravatar.cc/64?img=47" alt=""><img src="https://i.pravatar.cc/64?img=12" alt=""><img src="https://i.pravatar.cc/64?img=32" alt=""></span><span class="count">12 მიდის</span></span></div><span class="uk-st">stack 27px</span><div class="uk-cap"><span class="nm">Stack + count</span><span class="d"><code>.avstack</code> · card "who's going"</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="bigstack"><img src="https://i.pravatar.cc/96?img=47" alt=""><img src="https://i.pravatar.cc/96?img=12" alt=""><img src="https://i.pravatar.cc/96?img=32" alt=""><img src="https://i.pravatar.cc/96?img=5" alt=""><span class="more">+8</span></span></div><span class="uk-st">stack 40px</span><div class="uk-cap"><span class="nm">Big stack + overflow</span><span class="d"><code>.bigstack</code> + <code>.more</code> (+N)</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> stacks to show group transparency <b>before</b> a join request (locked #5).</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> stacks longer than ~4 + overflow; tapping the stack opens the full "who's going" list.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · cards (.avstack)</span><span class="s">F2 · detail (.bigstack)</span><span class="s">F10 · profile (.pava)</span><span class="s">F3 · member rows (.ava)</span></div>
+    </div>
+
+    <!-- ============ STAR RATING ============ -->
+    <div id="a-stars"></div>
+    <div class="uk-sub"><h3>Star rating</h3><span class="c">interactive · inline · review</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Star rating</h3><span class="cls">.stars · .rating · .review .s</span></div>
+      <p class="uk-block-sub">Stars use <span class="uk-mono">--rating</span> (gold). Large interactive set for rating;
+        compact inline form for card / profile meta.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><div class="stars" role="img" aria-label="4 / 5"><svg class="ico fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico fill" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div></div><span class="uk-st sel">interactive</span><div class="uk-cap"><span class="nm">Rating input</span><span class="d"><code>.stars</code> · 32px · <code>.ico.fill</code> selected</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="rating"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.7</span></div><span class="uk-st">inline</span><div class="uk-cap"><span class="nm">Inline rating</span><span class="d"><code>.rating</code> · card / organiser meta</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="review" style="margin:0;"><span class="s"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span></span></div><span class="uk-st">review</span><div class="uk-cap"><span class="nm">Review stars</span><span class="d"><code>.review .s</code> · 13px on quote card</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> stars for the two-way rating: attendee rates organiser + activity; both rate "good companion".</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> showing a private participation history — only public ratings appear on a profile.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F6 · rate (.stars)</span><span class="s">F1/F2 · cards (.rating)</span><span class="s">F3 · member (.review)</span></div>
+    </div>
+
+    <!-- ============ SELECTION ============ -->
+    <div id="a-select"></div>
+    <div class="uk-sub"><h3>Selection</h3><span class="c">radio choice · live dot</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Selection</h3><span class="cls">.radio · .livetag .dot</span></div>
+      <p class="uk-block-sub">Single-choice radio (report reason). The live recording dot belongs to the camera molecule;
+        the multi-step <span class="uk-mono">.vdots</span> indicator is documented under Molecules.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="radio"></span></div><span class="uk-st">off</span><div class="uk-cap"><span class="nm">Radio — off</span><span class="d"><code>.radio</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><span class="radio on"></span></div><span class="uk-st sel">on</span><div class="uk-cap"><span class="nm">Radio — selected</span><span class="d"><code>.radio.on</code> · <code>--t-600</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage" style="background:#1a2228;"><span class="livetag"><span class="dot"></span>ცოცხალი შემოწმება</span></div><span class="uk-st err">live</span><div class="uk-cap"><span class="nm">Live indicator</span><span class="d"><code>.livetag .dot</code> · selfie capture</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> a radio for mutually-exclusive choices in a list row; the whole row is the tap target.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> radios for on/off settings — use the switch instead.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F3 · report reason (.radio)</span><span class="s">F5 · selfie (.livetag)</span></div>
+    </div>
+
+    <!-- ============ TEXT CONTROLS ============ -->
+    <div id="a-text"></div>
+    <div class="uk-sub"><h3>Text controls</h3><span class="c">links · sort · load-more · clear</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Text controls</h3><span class="cls">.linklike · .morelink · .sortbtn · .loadmore · .clear</span></div>
+      <p class="uk-block-sub">Low-emphasis text actions in brand ink (<span class="uk-mono">--t-700</span>) — "see all", "show more",
+        sort, clear, and the feed's load-more.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card"><a class="linklike" href="#">ნახე ყველა<svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div><span class="uk-st">link</span><div class="uk-cap"><span class="nm">See all</span><span class="d"><code>.linklike</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><a class="morelink" href="#">მეტის ნახვა</a></div><span class="uk-st">link</span><div class="uk-cap"><span class="nm">Show more</span><span class="d"><code>.morelink</code> · expand text</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="sortbtn">დახარისხება<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div><span class="uk-st">control</span><div class="uk-cap"><span class="nm">Sort</span><span class="d"><code>.sortbtn</code> · results header</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><button class="clear">გასუფთავება</button></div><span class="uk-st">control</span><div class="uk-cap"><span class="nm">Clear</span><span class="d"><code>.clear</code> · remove all filters</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><div class="loadmore"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg>ჩატვირთე მეტი</div></div><span class="uk-st">control</span><div class="uk-cap"><span class="nm">Load more</span><span class="d"><code>.loadmore</code> · feed pagination</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> for secondary navigation inside a screen; keep verbs short and Georgian.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> using a text link where the action is primary — promote it to a button.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F2 · detail (.linklike/.morelink)</span><span class="s">F1 · results (.sortbtn/.clear)</span><span class="s">F1 · home (.loadmore)</span></div>
+    </div>
+
+  </section>
+
+  <!-- ======================================================================
+       SECTION 03 — MOLECULES
+       ====================================================================== -->
+  <section class="uk-sec" id="molecules">
+    <div class="uk-sec-h"><span class="ix">03</span><h2>Molecules</h2></div>
+    <p class="uk-sec-desc">Atoms composed into reusable units — device chrome (status bar, app bar), cards, rows,
+      search, tabs, notes, state boxes, feedback, and profile blocks.</p>
+
+    <!-- activity card + kv -->
+    <div class="uk-sub"><h3>Activity card</h3><span class="c">the feed's core unit</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Activity card</h3><span class="cls">.acard</span></div>
+      <p class="uk-block-sub">Cover, title + type tag, when, meta (distance · rating · organiser), and a "who's going" footer.
+        <b>Group</b> cards show an avatar stack + "N მიდის"; <b>open</b> events show "N დაინტერესებულია".</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-sunken top"><div class="uk-pw">
+          <a class="acard" href="#"><div class="cover"><img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=800&q=80&auto=format&fit=crop" alt="მთის ლანდშაფტი"></div><div class="body"><div class="titlerow"><h3>ლაშქრობა მთაწმინდაზე</h3><span class="tag group">ჯგუფური</span></div><div class="when"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>ხვალ · 10:00</div><div class="metarow"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>3.2 კმ<span class="sep">·</span><span class="rating"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.7</span><span class="sep">·</span><span class="org">ლაშქრობის კლუბი</span></div><div class="going"><span class="avstack"><img src="https://i.pravatar.cc/64?img=47" alt=""><img src="https://i.pravatar.cc/64?img=12" alt=""><img src="https://i.pravatar.cc/64?img=32" alt=""></span><span class="count">12 მიდის</span></div></div></a>
+        </div></div><span class="uk-st sel">group</span><div class="uk-cap"><span class="nm">Group activity</span><span class="d"><code>.tag.group</code> + <code>.avstack</code> · "N მიდის"</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-sunken top"><div class="uk-pw">
+          <a class="acard" href="#"><div class="cover"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80&auto=format&fit=crop" alt="ღია სცენა"></div><div class="body"><div class="titlerow"><h3>ღია მიკროფონის საღამო</h3><span class="tag open">ღია</span></div><div class="when"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>ხუთშაბათი · 21:00</div><div class="metarow"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>5.1 კმ<span class="sep">·</span><span class="rating"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.5</span></div><div class="going interested"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span class="count">9 დაინტერესებულია</span></div></div></a>
+        </div></div><span class="uk-st">open</span><div class="uk-cap"><span class="nm">Open event</span><span class="d"><code>.tag.open</code> + <code>.going.interested</code></span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> in the flat nearest-first feed; the whole card is one tap to detail (hover lifts via <code>--e-card</code>).</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> separate "near you" / "all Georgia" rails — ordering carries the hybrid concept (locked #2).</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · home / search results</span></div>
+    </div>
+
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Key-value strip</h3><span class="cls">.kv · .kvrow</span></div>
+      <p class="uk-block-sub">The facts block on activity detail — date, start, duration, and cost (price is informational only,
+        locked #10).</p>
+      <div class="uk-grid"><div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw">
+        <div class="kv" style="margin-top:0;"><div class="kvrow"><span class="k">თარიღი</span><span class="v">ხვალ</span></div><div class="kvrow"><span class="k">დაწყება</span><span class="v">10:00</span></div><div class="kvrow"><span class="k">ხანგრძლივობა</span><span class="v">3 საათი</span></div><div class="kvrow"><span class="k">ხარჯი</span><span class="v">ფიქსირებული ფასი არ აქვს · ჯგუფი აფასებს</span></div></div>
+      </div></div><span class="uk-st">default</span><div class="uk-cap"><span class="nm">Detail facts</span><span class="d"><code>.kvrow</code> · key left / value right</span></div></div></div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F2 · activity detail</span></div>
+    </div>
+
+    <!-- rows -->
+    <div class="uk-sub"><h3>Rows</h3><span class="c">list · member · contact · simple card</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Rows</h3><span class="cls">.lrow · .mrow · .crow · .scard</span></div>
+      <p class="uk-block-sub">Horizontal records. Member rows surface trust signals (verified, rating, "new member") so people can be
+        vetted before meeting.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card top"><div class="uk-pw">
+          <div class="mrow"><img class="ava" src="https://i.pravatar.cc/96?img=49" alt=""><div><div class="nm">ნინო</div><div class="sub"><span class="vrf"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg>ვერიფიცირებული</span><span class="sep">·</span><span class="rt"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.9</span><span class="sep">·</span>18 შეხვედრა</div></div></div>
+        </div></div><span class="uk-st">member</span><div class="uk-cap"><span class="nm">Member row</span><span class="d"><code>.mrow</code> · verified + rating + meetings</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card top"><div class="uk-pw">
+          <a class="lrow" href="#" style="border-bottom:none;"><span class="lic"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><div class="lt"><div class="nm">ლაშქრობა მთაწმინდაზე</div><div class="mt">წინადადება</div></div><span class="end"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a>
+        </div></div><span class="uk-st">list · icon</span><div class="uk-cap"><span class="nm">List row (icon)</span><span class="d"><code>.lrow</code> + <code>.lic</code> + <code>.end</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card top"><div class="uk-pw">
+          <button class="lrow" style="width:100%;text-align:left;border-bottom:none;"><div class="lt"><div class="nm" style="font-weight:500;">ყალბი პროფილი</div></div><span class="radio on"></span></button>
+        </div></div><span class="uk-st sel">list · radio</span><div class="uk-cap"><span class="nm">List row (choice)</span><span class="d"><code>.lrow</code> + <code>.radio.on</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw">
+          <a class="scard" href="#" style="margin-top:0;"><img class="thumb" src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=200&q=70&auto=format&fit=crop" alt=""><div class="body"><div class="ttl">ლაშქრობა — კოჯორი</div><div class="mt">შაბათი · უფასო</div></div><span class="end"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a>
+        </div></div><span class="uk-st">simple</span><div class="uk-cap"><span class="nm">Simple card</span><span class="d"><code>.scard</code> · alternatives / my-activities</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card top"><div class="uk-pw">
+          <div class="crow" style="border-bottom:none;"><img class="ava" src="https://i.pravatar.cc/96?img=45" alt=""><div class="ct"><div class="nm">დედა</div><div class="mt">+995 555 …</div></div><button class="switch off" role="switch" aria-checked="false" aria-label="დედა"><i></i></button></div>
+        </div></div><span class="uk-st">contact</span><div class="uk-cap"><span class="nm">Contact row</span><span class="d"><code>.crow</code> + switch · Share my plan</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw">
+          <a class="scard hi" href="#" style="margin-top:0;"><div class="body"><div class="ttl">ფრენბურთი ვაკეში</div><div class="mt">გასულ ოთხშაბათს · შეაფასე</div></div><span class="end"><span class="sbadge closeout"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>დასახურია</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a>
+        </div></div><span class="uk-st load">highlighted</span><div class="uk-cap"><span class="nm">Simple card — highlighted</span><span class="d"><code>.scard.hi</code> · needs action</span></div></div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> the member row anywhere a person is listed; tapping opens their trust profile.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> exposing private history in a row — only verified/rating/new-member signals.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F3 · who's going / report</span><span class="s">F6 · status / alternatives</span><span class="s">F11 · share-plan</span></div>
+    </div>
+
+    <!-- search + overlay -->
+    <div class="uk-sub"><h3>Search &amp; overlay</h3><span class="c">trigger → inline overlay → results</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Search &amp; overlay</h3><span class="cls">.search · .searchbar · .sfield · .caret · .resulthead</span></div>
+      <p class="uk-block-sub">Tapping the search field opens an <b>inline overlay</b> on the same surface (recents → suggestions → results),
+        not a new page (locked #2 / v7). On the map, search re-pins and stays on the map.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="searchrow"><button class="search" aria-label="ძებნა"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>მოძებნე აქტივობა</span></button><button class="iconbtn" aria-label="ფილტრები"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg></button></div></div></div><span class="uk-st">trigger</span><div class="uk-cap"><span class="nm">Search row</span><span class="d"><code>.search</code> + filter <code>.iconbtn</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="searchbar" style="padding:0;"><button class="nav" aria-label="დახურვა"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><span class="sfield"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>ლაშქ<span class="caret"></span></span></div></div></div><span class="uk-st focus">typing</span><div class="uk-cap"><span class="nm">Overlay search bar</span><span class="d"><code>.sfield</code> + blinking <code>.caret</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="resulthead" style="margin:0;"><span class="n">6 შედეგი</span><button class="sortbtn">დახარისხება<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></div></div><span class="uk-st">results</span><div class="uk-cap"><span class="nm">Results header</span><span class="d"><code>.resulthead</code> · count + sort</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="fchips"><button class="fchip">ლაშქრობა<span class="x"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></button><button class="fchip">10 კმ<span class="x"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></span></button></div></div></div><span class="uk-st sel">active filters</span><div class="uk-cap"><span class="nm">Active filter chips</span><span class="d"><code>.fchips</code> · removable</span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · search / results / filtered</span></div>
+    </div>
+
+    <!-- tabs -->
+    <div class="uk-sub"><h3>Tabs &amp; segments</h3><span class="c">bottom nav · segmented · underline</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Tabs &amp; segments</h3><span class="cls">.tabbar · .segtabs · .utabs</span></div>
+      <p class="uk-block-sub">The 5-item bottom bar is the app's primary nav. Inside a screen, <b>segmented</b> tabs switch a binary mode
+        and <b>underline</b> tabs switch a sub-view.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-card top" style="padding:0;overflow:hidden;"><div class="uk-pw"><nav class="tabbar" aria-label="ნავიგაცია"><a href="#" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><span>აღმოაჩინე</span></a><a href="#"><svg class="ico" aria-hidden="true"><use href="#i-cal-check"/></svg><span>ჩემი</span></a><a href="#"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>შეტყობ.</span></a><a href="#"><svg class="ico" aria-hidden="true"><use href="#i-message"/></svg><span>ჩატები</span></a><a href="#"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>პროფილი</span></a></nav></div></div><span class="uk-st sel">bottom nav</span><div class="uk-cap"><span class="nm">Tab bar (5)</span><span class="d"><code>.tabbar a.on</code> = current</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="segtabs" style="margin:0;"><button class="on">ვუერთდები</button><button>ვაორგანიზებ</button></div></div></div><span class="uk-st sel">segmented</span><div class="uk-cap"><span class="nm">Segmented</span><span class="d"><code>.segtabs</code> · join / organize</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="utabs" style="margin:0;"><button class="on">შევუერთდი</button><button>დავაორგანიზე</button></div></div></div><span class="uk-st sel">underline</span><div class="uk-cap"><span class="nm">Underline tabs</span><span class="d"><code>.utabs</code> · profile sub-view</span></div></div>
+      </div>
+      <div class="uk-guide"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div class="tx"><b>Segments vs chips:</b> use <b>segmented</b> only for a true binary mode switch (join↔organize). For all
+        filtering and categories use <b>chips</b> — the single agreed filter metaphor (v7 dropped segmented filters).</div></div>
+      <div class="uk-src" style="margin-top:11px;"><span class="lbl">SOURCE</span><span class="s">F1–F11 · bottom bar</span><span class="s">F6 · my-activities (segtabs)</span><span class="s">F10 · profile (utabs)</span></div>
+    </div>
+
+    <!-- status bar -->
+    <div id="m-statusbar"></div>
+    <div class="uk-sub"><h3>Status bar</h3><span class="c">device chrome · top of every screen</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Status bar</h3><span class="cls">.statusbar · .island · .statusglyphs</span></div>
+      <p class="uk-block-sub">A faithful iOS-style status bar at the very top of every phone screen, paired with the
+        Dynamic-Island notch. Decorative chrome (<span class="uk-mono">aria-hidden</span>): <b>9:41</b> on the left;
+        signal · Wi-Fi · battery on the right. Two builds — explicit inline SVGs (crispest) and the compact
+        <span class="uk-mono">#i-status</span> sprite glyph.</p>
+      <div class="uk-grid">
+        <div class="uk-cell">
+          <div class="uk-stage on-screen" style="padding:24px 22px 18px;">
+            <div class="uk-phonetop">
+              <div class="island"></div>
+              <div class="statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <span class="sb-right">
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 4.1a11 11 0 0 1 15 0"/><path d="M3.6 6.7a7.4 7.4 0 0 1 9.8 0"/><path d="M6.1 9.2a3.8 3.8 0 0 1 4.8 0"/></svg>
+                  <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3.2" stroke="currentColor" stroke-opacity=".45"/><rect x="2.8" y="2.8" width="15.5" height="7.4" rx="1.8" fill="currentColor"/><path d="M24 4.6v3.8c1-.35 1.6-1.1 1.6-1.9S25 5 24 4.6Z" fill="currentColor" fill-opacity=".5"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <span class="uk-st sel">realistic</span>
+          <div class="uk-cap"><span class="nm">Status bar + island</span><span class="d"><code>.statusbar</code> + <code>.island</code> · inline signal / Wi-Fi / battery</span></div>
+        </div>
+        <div class="uk-cell">
+          <div class="uk-stage on-screen" style="padding:24px 22px 18px;">
+            <div class="uk-phonetop">
+              <div class="island"></div>
+              <div class="statusbar" aria-hidden="true"><span>9:41</span><svg class="statusglyphs" width="44" height="13" viewBox="0 0 62 13"><use href="#i-status"/></svg></div>
+            </div>
+          </div>
+          <span class="uk-st">compact</span>
+          <div class="uk-cap"><span class="nm">Compact glyph</span><span class="d"><code>.statusglyphs</code> + <code>#i-status</code> sprite (one symbol)</span></div>
+        </div>
+      </div>
+      <div class="uk-use">
+        <div class="row yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Use</b> at the top of every full screen; keep the conventional <b>9:41</b> and the island notch.</span></div>
+        <div class="row no"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span><b>Avoid</b> making it interactive or wiring real device data — it's <code>aria-hidden</code> chrome.</span></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1–F11 · every screen</span></div>
+    </div>
+
+    <!-- app-bar shell -->
+    <div class="uk-sub"><h3>App-bar shell</h3><span class="c">pushed-page &amp; modal headers</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>App-bar shell</h3><span class="cls">.appbar · .sticky</span></div>
+      <p class="uk-block-sub">Every pushed page / modal has an app bar. Pushed pages use a back chevron; <b>every modal closes with a ✕</b>
+        (v7 rule). A sticky footer holds the screen's actions.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen"><div class="uk-bar"><div class="appbar"><button class="nav" aria-label="უკან"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="title">აქტივობა</div><button class="nav" aria-label="გაზიარება"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button></div></div></div><span class="uk-st">pushed</span><div class="uk-cap"><span class="nm">Back + title + share</span><span class="d">detail page header</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen"><div class="uk-bar"><div class="appbar"><div class="title" style="text-align:left;">ფილტრები</div><button class="nav" aria-label="დახურვა"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div></div></div><span class="uk-st">modal</span><div class="uk-cap"><span class="nm">Title + close ✕</span><span class="d">every modal closes top-right</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen"><div class="uk-bar"><div class="appbar"><button class="nav" aria-label="უკან"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><div class="title">აქტივობა</div><button class="sosbtn" aria-label="SOS">SOS</button></div></div></div><span class="uk-st err">day-of</span><div class="uk-cap"><span class="nm">Back + title + SOS</span><span class="d">day-of &amp; chat</span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F2–F11 · all pushed pages &amp; modals</span></div>
+    </div>
+
+    <!-- notes -->
+    <div class="uk-sub"><h3>Notes &amp; callouts</h3><span class="c">brand · neutral · warn · error</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Notes &amp; callouts</h3><span class="cls">.note · .note.neutral · .note.warn · .errnote</span></div>
+      <p class="uk-block-sub">Inline guidance. Brand note for trust/verification context, neutral for plain info, warn for the soft
+        close-out nudge, and the danger error note pairs with an invalid field.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="note" style="margin-top:0;"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><div class="txt"><b>საჭიროა ვერიფიკაცია.</b> ჯგუფში შემოსაერთებლად ჯერ ვერიფიკაცია უნდა გაიარო.</div></div></div></div><span class="uk-st sel">brand</span><div class="uk-cap"><span class="nm">Note — brand</span><span class="d"><code>.note</code> · trust context</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="note neutral" style="margin-top:0;"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div class="txt">ეს არის ღია ღონისძიება — მოთხოვნა საჭირო არ არის.</div></div></div></div><span class="uk-st">neutral</span><div class="uk-cap"><span class="nm">Note — neutral</span><span class="d"><code>.note.neutral</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="note warn" style="margin-top:0;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div class="txt">„ფრენბურთი ვაკეში" ჯერ არ დაგიხურავს — შეაფასე მონაწილეები. ახლის შექმნა მაინც შეგიძლია.</div></div></div></div><span class="uk-st load">warn</span><div class="uk-cap"><span class="nm">Note — warn</span><span class="d"><code>.note.warn</code> · soft nudge</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="errnote" style="margin-top:0;"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div class="txt">აღწერა სავალდებულოა — დაამატე მოკლე აღწერა გამოქვეყნებამდე.</div></div></div></div><span class="uk-st err">error</span><div class="uk-cap"><span class="nm">Error note</span><span class="d"><code>.errnote</code> · with invalid field</span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F2 · gate</span><span class="s">F2 · open event</span><span class="s">F7 · host / create</span><span class="s">F4/F7 · validation</span></div>
+    </div>
+
+    <!-- state box -->
+    <div class="uk-sub"><h3>State box</h3><span class="c">empty · success · status · error</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>State box</h3><span class="cls">.statebox · .icwrap</span></div>
+      <p class="uk-block-sub">Centered icon + headline + subtext, then stacked CTAs — used for empty, success, status, and offline.
+        <b>No dead ends:</b> every state offers a way forward. Icon wrap tints by meaning.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="statebox plain"><div class="icwrap neutral"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="big">ამ არეალში ჯერ აქტივობა არ არის</div><div class="sub">გააფართოვე მანძილი ან ნახე მთელი საქართველო.</div></div><div class="stacked"><button class="btn primary"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>მთელი საქართველო</button></div></div></div><span class="uk-st">empty</span><div class="uk-cap"><span class="nm">Empty + CTA</span><span class="d"><code>.icwrap.neutral</code> + <code>.stacked</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="statebox plain"><div class="icwrap ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div><div class="big">მოთხოვნა დადასტურებულია</div><div class="sub">ლაშქრობა მთაწმინდაზე</div></div></div></div><span class="uk-st sel">success</span><div class="uk-cap"><span class="nm">Success</span><span class="d"><code>.icwrap.ok</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="statebox"><div class="spinner"></div><div class="big">დასტურის მოლოდინში</div><div class="sub">ლაშქრობა მთაწმინდაზე</div></div></div></div><span class="uk-st load">waiting</span><div class="uk-cap"><span class="nm">Status — spinner</span><span class="d"><code>.statebox</code> + <code>.spinner</code></span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="statebox plain"><div class="icwrap warn"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="big">ვერიფიკაცია ვერ მოხერხდა</div><div class="sub">სცადე ხელახლა ან გამოტოვე ID.</div></div></div></div><span class="uk-st err">error</span><div class="uk-cap"><span class="nm">Failure</span><span class="d"><code>.icwrap.warn</code></span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · empty/offline</span><span class="s">F6 · status</span><span class="s">F5 · verify result</span></div>
+    </div>
+
+    <!-- feedback -->
+    <div class="uk-sub"><h3>Feedback</h3><span class="c">skeleton · spinner · toast · step-dots</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Feedback</h3><span class="cls">.sk · .spinner · .toast · .vdots</span></div>
+      <p class="uk-block-sub">Loading and progress. The feed loads with a <b>shimmer skeleton</b> (not a blank spinner); a toast confirms
+        background actions; step-dots track the verification flow.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="sk img"></div><div class="sk line m"></div><div class="sk line s"></div></div></div><span class="uk-st load">loading</span><div class="uk-cap"><span class="nm">Skeleton</span><span class="d"><code>.sk.img</code> + <code>.sk.line</code> shimmer</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-card"><div class="spinner"></div></div><span class="uk-st load">spinner</span><div class="uk-cap"><span class="nm">Spinner</span><span class="d"><code>.spinner</code> (+ <code>.sm</code>)</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen" style="position:relative;min-height:96px;"><div class="toast" style="position:static;"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>გეგმა გაეგზავნა: დედა</div></div><span class="uk-st sel">toast</span><div class="uk-cap"><span class="nm">Toast</span><span class="d"><code>.toast</code> · transient confirm</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="vdots" style="margin:0;"><i class="on"></i><i class="on"></i><i></i><b>ფოტო</b></div></div></div><span class="uk-st">progress</span><div class="uk-cap"><span class="nm">Step dots</span><span class="d"><code>.vdots</code> · verification 1-2-3</span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F1 · loading</span><span class="s">F11 · share-plan toast</span><span class="s">F5 · verification</span></div>
+    </div>
+
+    <!-- profile & surfaces -->
+    <div class="uk-sub"><h3>Profile &amp; surfaces</h3><span class="c">reputation · settings · review · map · upload</span></div>
+    <div class="uk-block">
+      <div class="uk-block-h"><h3>Profile &amp; surfaces</h3><span class="cls">.statcards · .setrow · .review · .mapprev · .uploadbox · .lockbar</span></div>
+      <p class="uk-block-sub">Composite blocks used on profile, settings, detail, verification, and chat.</p>
+      <div class="uk-grid">
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="statcards"><div class="statcard"><div class="v"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.9</div><div class="l">წევრი · 18 შეხვედრა</div></div><div class="statcard"><div class="v"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>4.8</div><div class="l">ორგანიზ. · 12 აქტ.</div></div></div></div></div><span class="uk-st">reputation</span><div class="uk-cap"><span class="nm">Stat cards</span><span class="d"><code>.statcards</code> · dual rating</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="setrow" style="padding-top:0;"><div class="sl">შეტყობინებები</div><button class="switch" role="switch" aria-checked="true" aria-label="შეტყობინებები"><i></i></button></div><div class="setrow" style="border-bottom:none;"><div class="sl">ენა</div><div class="sv">ქართული<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></div></div></div></div><span class="uk-st">settings</span><div class="uk-cap"><span class="nm">Settings row</span><span class="d"><code>.setrow</code> · label + control</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="review" style="margin-top:0;"><div class="q">„დროულად მოვიდა, თავაზიანი იყო."</div><div class="s"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div></div></div></div><span class="uk-st">review</span><div class="uk-cap"><span class="nm">Review card</span><span class="d"><code>.review</code> · quote + stars</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="mapprev" style="margin-top:0;"><div class="pinmark"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="dir"><span>რუკა · მიმართულებები</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></div></div></div><span class="uk-st">map</span><div class="uk-cap"><span class="nm">Map preview</span><span class="d"><code>.mapprev</code> · detail location</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="uploadbox"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg>ატვირთე / გადაიღე</div></div></div><span class="uk-st">upload</span><div class="uk-cap"><span class="nm">Upload box</span><span class="d"><code>.uploadbox</code> · ID capture</span></div></div>
+        <div class="uk-cell"><div class="uk-stage on-screen top"><div class="uk-pw"><div class="lockbar"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>წერა დახურულია</div></div></div><span class="uk-st dis">locked</span><div class="uk-cap"><span class="nm">Lock bar</span><span class="d"><code>.lockbar</code> · chat closed (3 days)</span></div></div>
+      </div>
+      <div class="uk-src"><span class="lbl">SOURCE</span><span class="s">F10 · profile / settings</span><span class="s">F3 · member review</span><span class="s">F2 · map preview</span><span class="s">F5 · ID upload</span><span class="s">F8 · chat closed</span></div>
+    </div>
+  </section>
+
+
+  <footer class="uk-foot">
+    <b>გასვლა · UI Kit</b> — complete: Foundations · Atoms · Molecules. Tokens, component CSS, and the icon sprite are
+    spliced <b>byte-identically</b> from <span class="uk-mono">ui_screens.html</span> (which also holds the full screen-level
+    compositions). Deep Teal · 2026-06-19. Next stage: Figma transfer.
+  </footer>
+
+</div>
+</body>
+</html>

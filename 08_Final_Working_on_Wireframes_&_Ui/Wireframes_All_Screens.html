@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გასვლა — ყველა ეკრანი (Wireframes v7 · flow-based)</title>
+<style>
+  :root{--ink:#1a1a1a;--line:#8a8a8a;--line2:#c4c4c4;--fill:#e6e6e6;--fill2:#f1f2f4;--muted:#777;--paper:#fff;--bg:#eef0f2;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI","Noto Sans Georgian",sans-serif;background:var(--bg);color:var(--ink);padding:26px;}
+  h1{font-size:20px;font-weight:700;} .sub{color:var(--muted);font-size:12px;margin:4px 0 8px;max-width:1100px;}
+  .legend{font-size:11px;margin-bottom:10px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .pg{background:#1a1a1a;color:#fff;border-radius:4px;padding:1px 6px;font-size:8px;font-weight:700;letter-spacing:.5px;}
+  .md{background:#fff;border:1.5px solid #1a1a1a;color:#1a1a1a;border-radius:4px;padding:0 5px;font-size:8px;font-weight:700;letter-spacing:.5px;}
+  .statehdr{margin:36px 0 4px;padding:9px 15px;background:#1a1a1a;color:#fff;border-radius:8px;font-size:15px;font-weight:700;display:block;}
+  .statesub{color:#555;font-size:11px;margin:0 0 6px;max-width:980px;}
+  .tabhdr{font-size:13px;font-weight:700;margin:20px 0 10px;padding:4px 11px;border-left:5px solid #1a1a1a;background:#fff;display:inline-block;border-radius:0 6px 6px 0;}
+  .row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;}
+  .col{width:300px;}
+  .cap{font-size:10.5px;line-height:1.4;color:#333;background:#fff;border:1px solid var(--line2);border-radius:7px;padding:7px 9px;margin-bottom:7px;} .cap b{font-weight:700;}
+  .frame{width:300px;height:642px;background:var(--paper);border:2px solid var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;position:relative;}
+  .frame.modal{background:var(--paper);} /* v6: ყველა modal → full-page */
+  .frame.modal .dimlabel,.frame.modal .grabber{display:none;}
+  .frame.modal .msheet{margin-top:0!important;border-radius:0;border-top:none;}
+  .sb{height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 13px;font-size:8px;color:var(--muted);}
+  .msheet{flex:1 1 auto;margin-top:90px;background:var(--paper);border-radius:18px 18px 0 0;border-top:2px solid var(--ink);display:flex;flex-direction:column;overflow:hidden;}
+  .grabber{width:34px;height:4px;background:#cfcfcf;border-radius:2px;margin:8px auto 2px;flex:0 0 auto;}
+  .dimlabel{position:absolute;top:42px;left:0;right:0;text-align:center;font-size:9px;color:#6b6e72;}
+  .scroll{flex:1 1 auto;overflow:hidden;padding:8px 11px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:5px 0 9px;border-bottom:1px solid var(--line2);margin-bottom:9px;}
+  .topbar .t{font-size:13px;font-weight:700;}
+  .ic{width:26px;height:24px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;}
+  .ic.ghost{border:none;background:none;visibility:hidden;}
+  .sos{min-width:34px;height:24px;padding:0 7px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.5px;}
+  .label{font-size:10.5px;font-weight:700;color:#444;margin:10px 0 5px;} .muted{color:var(--muted);font-size:10px;}
+  .btn{border:1.5px solid var(--ink);border-radius:7px;padding:8px;text-align:center;font-size:11px;font-weight:600;background:#fff;}
+  .btn.solid{background:var(--ink);color:#fff;} .btn.block{width:100%;} .btn.sm{padding:4px 10px;font-size:10px;}
+  .btn.dis{background:#e6e6e6;color:#777;border-color:#e6e6e6;}
+  .field{border:1px solid var(--line);border-radius:7px;padding:8px 9px;font-size:10px;color:var(--muted);background:#fff;}
+  .ta{border:1px solid var(--line);border-radius:7px;padding:8px;min-height:50px;font-size:10px;color:var(--muted);}
+  .r2{display:flex;gap:7px;align-items:center;}
+  .divider{height:1px;background:var(--line2);margin:10px 0;}
+  .or{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;margin:9px 0;} .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line2);}
+  .bar{height:7px;background:var(--fill);border-radius:4px;margin:5px 0;} .bar.s{width:40%;} .bar.m{width:65%;} .bar.l{width:88%;}
+  .ph{border:1px dashed var(--line);border-radius:7px;background:repeating-linear-gradient(45deg,#f4f4f4 0 8px,#ececec 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:9px;}
+  .avatar{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);flex:0 0 auto;background:var(--fill2);}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:8px;color:#444;}
+  .note{border:1px solid var(--line2);border-radius:7px;padding:7px;font-size:9px;color:#555;background:var(--fill2);}
+  .member{display:flex;gap:7px;align-items:center;padding:6px 0;border-bottom:1px solid #eee;} .member .nm{font-size:10px;font-weight:600;} .member .mt{font-size:9px;color:var(--muted);}
+  .sticky{flex:0 0 auto;border-top:1px solid var(--line2);padding:9px 11px;}
+  .swt{width:30px;height:17px;border-radius:10px;border:1px solid var(--line);background:var(--ink);position:relative;flex:0 0 auto;} .swt i{position:absolute;right:2px;top:1.5px;width:12px;height:12px;border-radius:50%;background:#fff;}
+  .swt.off{background:#fff;} .swt.off i{left:2px;right:auto;border:1px solid var(--line);}
+  .search{flex:1;border:1px solid var(--line);border-radius:18px;padding:8px 12px;font-size:10px;color:var(--muted);background:var(--fill2);}
+  .filt{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 7px;flex:0 0 auto;position:relative;}
+  .filt span{display:none;} /* C2: ჰამბურგერი → ძაბრი (ქვემოთ ::before) */
+  .filt::before{content:"";width:13px;height:11px;background:#555;clip-path:polygon(0 0,100% 0,60% 42%,60% 100%,40% 82%,40% 42%);}
+  .chips{display:flex;gap:6px;margin-top:9px;overflow:hidden;flex-wrap:wrap;}
+  .chip{border:1px solid var(--line);border-radius:13px;padding:4px 11px;font-size:10px;color:#444;white-space:nowrap;} .chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .chip.sm{padding:3px 8px;font-size:9px;}
+  .ttabs{display:flex;gap:14px;margin-top:11px;padding-bottom:7px;border-bottom:1px solid var(--line2);overflow-x:auto;} /* v7.1: კატეგორიები ჰორიზონტ. სქროლვადი (clip→scroll) */
+  .ttab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:var(--muted);white-space:nowrap;} .ttab .ti{width:20px;height:20px;border:1px solid var(--line);border-radius:6px;}
+  .ttab.on{color:#1a1a1a;font-weight:700;} .ttab.on .ti{background:var(--fill);}
+  .ecard{border:1px solid var(--line2);border-radius:11px;overflow:hidden;margin-bottom:13px;} .ecard .eimg{height:104px;} .ecard .body{padding:9px 10px;}
+  .ecard .eti{font-size:12px;font-weight:700;line-height:1.25;} .ecard .ewhen{font-size:10px;color:#333;margin-top:4px;} .ecard .eorg{font-size:9px;color:var(--muted);margin-top:2px;}
+  .ecard .going{display:flex;align-items:center;gap:5px;margin-top:7px;} .ecard .going .avatar{width:18px;height:18px;} .ecard .going b{font-size:9.5px;color:#333;font-weight:600;}
+  .star{font-size:9px;color:#333;}
+  .blocklabel{font-size:11px;font-weight:700;margin:12px 0 6px;} /* hybrid-feed ვერტიკალური სექციები */
+  .mappill{position:absolute;left:50%;transform:translateX(-50%);bottom:62px;background:var(--ink);color:#fff;border-radius:17px;padding:7px 16px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:4;} .mappill .mi{width:13px;height:11px;border:1.5px solid #fff;border-radius:2px;}
+  .tabbar{flex:0 0 auto;border-top:1px solid var(--line2);display:flex;justify-content:space-around;padding:7px 3px 9px;font-size:7.5px;color:#666;}
+  .tabbar div{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;text-align:center;} .tabbar .dot{width:18px;height:18px;border:1px solid var(--line);border-radius:5px;}
+  .tabbar .on{color:#1a1a1a;font-weight:700;} .tabbar .on .dot{background:var(--ink);}
+  .map{flex:1 1 auto;position:relative;background:repeating-linear-gradient(0deg,#eceef0 0 17px,#e4e6e9 17px 18px),repeating-linear-gradient(90deg,#eceef0 0 17px,#e4e6e9 17px 18px);}
+  .pin{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;background:#1a1a1a;transform:rotate(-45deg);border:2px solid #fff;}
+  .pbadge{position:absolute;background:#1a1a1a;color:#fff;font-size:8px;font-weight:700;border-radius:8px;padding:1px 5px;border:1px solid #fff;}
+  .mtop{position:absolute;left:50%;top:9px;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:10px;font-weight:600;border-radius:14px;padding:6px 13px;}
+  .mloc{position:absolute;right:9px;top:9px;width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .mlist{position:absolute;right:9px;top:46px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:5px 11px;font-size:10px;font-weight:600;color:var(--ink);} /* v7: map→list opt-in */
+  .mcards{position:absolute;left:8px;right:-40px;bottom:54px;display:flex;gap:8px;} .mcard{min-width:230px;background:#fff;border:1.5px solid var(--ink);border-radius:11px;padding:8px;flex:0 0 auto;}
+  .vdots{display:flex;gap:6px;align-items:center;margin-bottom:11px;} .vdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block;} .vdots i.on{background:var(--ink);} .vdots b{font-size:9px;color:#555;margin-left:4px;}
+  .camera{height:160px;border:1.5px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(45deg,#f2f2f2 0 9px,#eaeaea 9px 18px);display:flex;align-items:center;justify-content:center;position:relative;}
+  .face{width:84px;height:104px;border:2px dashed #888;border-radius:50%;}
+  .livedot{position:absolute;top:14px;right:30px;width:12px;height:12px;border-radius:50%;background:#1a1a1a;}
+  .livetag{position:absolute;left:8px;top:8px;background:#1a1a1a;color:#fff;font-size:8px;font-weight:700;border-radius:6px;padding:2px 6px;}
+  .tabs{display:flex;border-bottom:1px solid var(--line2);font-size:10px;} .tabs div{padding:6px 10px;color:#777;} .tabs .on{color:#1a1a1a;font-weight:700;border-bottom:2px solid #1a1a1a;}
+  .req{display:flex;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #eee;} .bsm{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:9px;} .bsm.ok{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .bubble{max-width:78%;border:1px solid var(--line2);border-radius:9px;padding:6px 8px;font-size:9px;margin:5px 0;background:#fff;} .bubble.me{margin-left:auto;background:var(--fill);}
+  .statebox{border:1.5px solid var(--ink);border-radius:9px;padding:14px;text-align:center;} .statebox .big{font-size:12px;font-weight:700;margin-bottom:5px;} .spinner{width:24px;height:24px;border:2px dashed var(--line);border-radius:50%;margin:0 auto 7px;}
+  .card{border:1px solid var(--line2);border-radius:9px;padding:7px;margin-bottom:7px;} .meta{font-size:9px;color:var(--muted);margin-top:2px;}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:10px;} .seg div{flex:1;text-align:center;padding:5px;} .seg .on{background:var(--fill);}
+  .lrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eee;}
+  .rate-stars{font-size:20px;letter-spacing:4px;text-align:center;color:#444;}
+  .avstack{display:flex;align-items:center;} .avstack .avatar{margin-left:-7px;border:1.5px solid #fff;} .avstack .avatar:first-child{margin-left:0;}
+  .avmore{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#444;margin-left:-7px;}
+  .tag{display:inline-block;border:1px solid var(--ink);border-radius:5px;padding:1px 6px;font-size:8px;font-weight:700;color:var(--ink);}
+  .lock{height:46px;border:1.5px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555;background:var(--fill2);text-align:center;padding:0 8px;}
+  .kv{margin-top:6px;} .kvr{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--line2);font-size:10px;} .kvr .k{color:var(--muted);} .kvr .v{color:var(--ink);font-weight:600;}
+  .iconbtn{width:30px;height:26px;border-radius:6px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto;} .iconbtn.ok{background:var(--ink);color:#fff;} .iconbtn.no{background:#fff;color:var(--ink);}
+  .sk{background:repeating-linear-gradient(90deg,#ececec 0 10px,#f4f4f4 10px 20px);border-radius:7px;} .sk.line{height:9px;margin:5px 0;} .sk.line.s{width:45%;} .sk.line.m{width:70%;} .sk.img{height:90px;margin-bottom:7px;}
+  .toast{position:absolute;left:12px;right:12px;bottom:64px;background:var(--ink);color:#fff;border-radius:9px;padding:9px 11px;font-size:10px;display:flex;align-items:center;gap:7px;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:6;}
+  .ovl{position:absolute;inset:0;background:rgba(26,26,26,.18);z-index:5;} /* v7: search overlay dim მინიშნება */
+  .infostrip{border:1px solid var(--line2);border-radius:7px;padding:6px 8px;font-size:9px;color:#555;background:var(--fill2);display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0;} /* v7: empty-block broaden */
+</style>
+</head>
+<body>
+<h1>გასვლა — ყველა ეკრანი · Wireframes v7</h1>
+<div class="sub">v7: დალაგებულია <b>flow-ების მიხედვით</b> (state A/B/C/D/E-ის ნაცვლად) — F1 აღმოჩენა → F2 აქტივობა → F3 ხალხი → F4 ავტორიზაცია → F5 ვერიფიკაცია → F6 შემოერთება/სტატუსი/day-of/შეფასება → F7 ორგანიზება → F8–F11 ჩატები/შეტყობ./პროფილი/უსაფრთხოება. თითო flow იკითხება ზევიდან ქვევით. დუბლიკატები გაერთიანდა; state-ვარიანტები გვერდიგვერდ დგას. იხ. phase1_review/. შავ-თეთრი · mobile-first · GEO-default.</div>
+<div class="legend"><span><span class="pg">PAGE</span> = სრული ეკრანი</span> <span><span class="md">MODAL</span> = full-page ფურცელი/დიალოგი</span></div>
+
+<!-- ============================================================
+     CHANGELOG — v7 (2026-06-19 · flow-based reorg + owner review)
+     წყარო: phase1_review/ia_reorg_plan.md · search_feed_ux.md · critique_cases.md
+     · STRUCTURE: 5 state-სექცია → 11 flow-სექცია (F1–F11), ერთი flow იკითხება უწყვეტად.
+     · DEDUP: b-home→home · c-member→member · b-chats→chats · b-notifications→notifications · b-myact/c-myact/c-myact-host → tabbed (state-ვარიანტები გვერდიგვერდ).
+     · FEED: ჰორიზონტ. rails მოიხსნა → ერთი ვერტიკალური ლისტი; 2 hybrid ბლოკი ვერტიკალურად (ახლოს შენთან / ახალი საქართველოში); ჩიპები გლობალურად ფილტრავენ; ფილტრისას → ბრტყელი „N შედეგი" ლისტი; ცარიელი ბლოკი იკეცება.
+     · SEARCH: input აღარ ხსნის ახალ ფეიჯს → inline overlay (recents/suggest→results იმავე surface-ზე); რუკაზე ძებნა რჩება რუკაზე (re-pin) + „≣ სია" opt-in.
+     · CASES: (1) signup gender helper მოიხსნა; (2) v1 ღილაკი → „კოდის გაგზავნა"; (3) rate წევრის ბლოკი → ერთი mutually-exclusive control; (4) map search in-place; (5) rate-host + create-gate-closeout (no-show მხოლოდ ორგანიზატორი; close-out gate); (6) signup-success/published → +✕, „მოგვიანებით"→„დახურვა"; ყველა modal-ს ✕.
+     · NAV gaps: report→report-reason→report-sent; settings sign-out→signout-confirm; cover→waiting; verify-fail→help.
+     · CARRY-FORWARD (build/hi-fi, NOT wireframe-tier) იგივეა რაც v6-ში: semantic HTML, font-load+Noto-first, focus/ARIA/reduced-motion, რეალური კონტრასტი, 44px targets, Lucide SVG, overflow tokens, pluralization, skeleton-shimmer, toast-component.
+     ============================================================ -->
+
+<!-- ##################### F1 — აღმოჩენა & ძიება ##################### -->
+<div class="statehdr">F1 · აღმოჩენა & ძიება — ფიდი, ფილტრი, ძებნა, რუკა (რეგისტრაციის გარეშე იხსნება)</div>
+<div class="statesub">ერთი ვერტიკალური ფიდი ორი hybrid ბლოკით. ჩიპები გლობალურად ფილტრავენ; ფილტრისას ბრტყელ „N შედეგ" ლისტად იკეცება. ძებნა = inline overlay (ფეიჯს არ ხსნის). რუკაზე ძებნა რჩება რუკაზე.</div>
+
+<div class="tabhdr">ფიდი (ვერტიკალური) + მისი მდგომარეობები</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აღმოჩენა (Home) — გაერთიანებული</b> — <b>ერთიანი ბრტყელი ლისტი, სექციების გარეშე</b> (ახლოს ჯერ, შემდეგ შორს). ჩიპები/ფილტრი/ძებნა ფილტრავენ ამავე ლისტს; ქვევით სქროლვა → მეტი ჩაიტვირთება. <b>ანონ:</b> tab „ანგარიში"→შესვლა; <b>ავტ:</b> →პროფილი.</div>
+    <div class="frame" id="home">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="search" role="button" aria-label="ძებნა">მოძებნე აქტივობა</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div>
+        <div class="ttabs"><div class="ttab on"><span class="ti"></span>ყველა</div><div class="ttab"><span class="ti"></span>ლაშქრობა</div><div class="ttab"><span class="ti"></span>სპორტი</div><div class="ttab"><span class="ti"></span>მუსიკა</div><div class="ttab"><span class="ti"></span>ღვინო</div></div>
+        <div style="margin-top:10px;"></div>
+        <div class="ecard"><div class="eimg ph">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">ლაშქრობა მთაწმინდაზე</div><span class="tag">ჯგუფური</span></div><div class="ewhen">ხვალ · 10:00</div><div class="eorg">3.2 კმ · ლაშქრობის კლუბი · <span class="star">★4.7</span></div><div class="going"><span class="avatar"></span><span class="avatar"></span><b>12 მიდის</b></div></div></div>
+        <div class="ecard"><div class="eimg ph">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">ფრენბურთი ვაკეში</div><span class="tag">ჯგუფური</span></div><div class="ewhen">ოთხშაბათი · 19:00</div><div class="eorg">4.5 კმ · ვაკის გუნდი · <span class="star">★4.6</span></div><div class="going"><span class="avatar"></span><span class="avatar"></span><b>8 მიდის</b></div></div></div>
+        <div class="ecard"><div class="eimg ph">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">ღია მიკროფონის საღამო</div><span class="tag">ღია</span></div><div class="ewhen">ხუთშაბათი · 21:00</div><div class="eorg">5.1 კმ · Crossroads · <span class="star">★4.5</span></div><div class="going"><b>9 დაინტერესებულია</b></div></div></div>
+        <div class="ecard"><div class="eimg ph">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">ჯაზის საღამო — ბათუმი</div><span class="tag">ღია</span></div><div class="ewhen">პარასკევი · 21:00</div><div class="eorg">ბათუმი · <span class="star">★4.6</span></div><div class="going"><b>23 დაინტერესებულია</b></div></div></div>
+        <div class="muted" style="text-align:center;padding:7px 0 2px;">↓ ჩატვირთე მეტი</div>
+      </div>
+      <div class="mappill"><span class="mi"></span>რუკა</div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აღმოჩენა — გაფილტრული</b> — ჩიპი/ფილტრი აქტიურია → ორი ბლოკი იკეცება <b>ერთ ბრტყელ „N შედეგ" ლისტად</b> (ახლოს ჯერ). აქტიური ფილტრები ✕-ით მოსაშორებლად.</div>
+    <div class="frame" id="home-filtered">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="search" role="button" aria-label="ძებნა">მოძებნე აქტივობა</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div>
+        <div class="chips" style="margin-top:9px;"><span class="chip on">ლაშქრობა ✕</span><span class="chip on">10 კმ ✕</span><span class="chip on">უფასო ✕</span></div>
+        <div class="r2" style="justify-content:space-between;margin-top:8px;"><div class="label" style="margin:0;">8 შედეგი</div><div class="muted" style="text-decoration:underline;">გასუფთავება</div></div>
+        <div class="ecard" style="margin-top:6px;"><div class="ph eimg">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">ლაშქრობა მთაწმინდაზე</div><span class="tag">ჯგუფური</span></div><div class="ewhen">ხვალ · 10:00</div><div class="eorg">3.2 კმ · <span class="star">★4.7</span></div><div class="going"><span class="avatar"></span><span class="avatar"></span><b>12 მიდის</b></div></div></div>
+        <div class="ecard"><div class="ph eimg">სურათი</div><div class="body"><div class="r2" style="justify-content:space-between;"><div class="eti">სამთო ლაშქრობა — გუდაური</div><span class="tag">ჯგუფური</span></div><div class="ewhen">შაბათი · 08:00</div><div class="eorg">12 კმ · <span class="star">★4.8</span></div><div class="going"><span class="avatar"></span><b>5 მიდის</b></div></div></div>
+      </div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აღმოჩენა — ცარიელი (ფილტრი/არეალი)</b> — ფილტრმა ან არეალმა 0 დააბრუნა. ჩიხის გარეშე: გააფართოვე / გაასუფთავე / რუკა.</div>
+    <div class="frame" id="home-empty">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="search" role="button" aria-label="ძებნა">მოძებნე აქტივობა</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div>
+        <div class="chips" style="margin-top:9px;"><span class="chip on">ჯგუფური ✕</span><span class="chip on">2 კმ ✕</span></div>
+        <div class="statebox" style="margin-top:22px;"><div class="big">ამ არეალში ჯერ აქტივობა არ არის</div><div class="muted">გააფართოვე მანძილი, მოაშორე ფილტრები ან ნახე მთელი საქართველო.</div></div>
+        <div class="btn solid block" style="margin-top:10px;">მთელი საქართველოს ჩვენება</div>
+        <div class="btn block" style="margin-top:6px;">ფილტრების გასუფთავება</div>
+        <div class="btn block" style="margin-top:6px;">რუკაზე ნახვა</div>
+      </div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აღმოჩენა — ჩატვირთვა (skeleton)</b> — content-spinner-ის ნაცვლად skeleton (shimmer → build).</div>
+    <div class="frame" id="home-loading">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="search">მოძებნე აქტივობა</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div>
+        <div class="sk line m" style="margin-top:12px;"></div>
+        <div class="sk img"></div><div class="sk line m"></div><div class="sk line s"></div>
+        <div class="sk img"></div><div class="sk line m"></div><div class="sk line s"></div>
+      </div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აღმოჩენა — ვერ ჩაიტვირთა / ოფლაინ</b> — ლიდ-ფუნქცია + TKT.ge fallback. ქეშირებული გზა ღიაა (ჩიხის გარეშე).</div>
+    <div class="frame" id="home-offline">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="search">მოძებნე აქტივობა</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div>
+        <div class="statebox" style="margin-top:40px;"><div class="big">აქტივობები ვერ ჩაიტვირთა</div><div class="muted">შეამოწმე ინტერნეტი. გარე წყაროები (მაგ. TKT.ge) დროებით მიუწვდომელია — ვცდილობთ თავიდან.</div></div>
+        <div class="btn solid block" style="margin-top:10px;">ხელახლა ცდა</div>
+        <div class="muted" style="text-align:center;margin-top:7px;text-decoration:underline;">ბოლოს ნანახის ნახვა (ქეში)</div>
+      </div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>ფილტრები</b> — full-page. ჩიპები (single-select „ტიპი"); ქვემოთ Clear + Apply დაჯგუფებული. იხსნება ძაბრის აიქონიდან (Home/search/map).</div>
+    <div class="frame modal" id="filter">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">ფილტრები</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="label">ტიპი <span class="muted" style="font-weight:400;">· ერთის არჩევა</span></div><div class="chips"><span class="chip on">ყველა</span><span class="chip">ჯგუფური</span><span class="chip">ღია ღონისძიება</span></div>
+          <div class="label">მდებარეობა</div><div class="field">თბილისი ▾</div>
+          <div class="label">მანძილი</div><div class="chips"><span class="chip">2 კმ</span><span class="chip on">10 კმ</span><span class="chip">ნებისმიერი</span></div>
+          <div class="r2" style="justify-content:space-between;align-items:center;margin-top:11px;border-top:1px solid var(--line2);padding-top:9px;"><div class="label" style="margin:0;">მეტი ფილტრი</div><div class="muted">▾</div></div>
+          <div class="label">ფასი</div><div class="chips"><span class="chip on">ნებისმიერი</span><span class="chip">უფასო</span><span class="chip">ფასიანი</span></div>
+          <div class="label">დრო</div><div class="chips"><span class="chip on">მომავალი</span><span class="chip">დღეს</span><span class="chip">ხვალ</span><span class="chip">ამ უქმეებზე</span></div>
+          <div class="divider"></div>
+          <div class="r2" style="justify-content:space-between;"><div><div style="font-size:11px;font-weight:700;">მხოლოდ ქალებისთვის</div><div class="muted">აჩვენე აქტივობები, რომლებიც მხოლოდ ქალებისთვისაა</div></div><div class="swt off"><i></i></div></div>
+        </div>
+        <div class="sticky"><div class="r2" style="gap:7px;"><div class="btn block" style="flex:1;">გასუფთავება</div><div class="btn solid block" style="flex:2;">აჩვენე შედეგები</div></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="tabhdr">ძებნა — inline overlay (ფეიჯს არ ხსნის)</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ძებნა — ფოკუსირებული overlay (ფიდზე)</b> — input-ზე დაჭერა <b>ახალ ფეიჯს არ ხსნის</b>; იშლება overlay-ად მიმდინარე surface-ზე. ბოლოდროინდელი + ხშირად ეძებენ. ✕/‹ — ერთ ფენას ხსნის.</div>
+    <div class="frame" id="search">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="ovl"></div>
+      <div class="scroll" style="position:relative;z-index:6;background:var(--paper);">
+        <div class="r2"><div class="ic" role="button" aria-label="დახურვა (surface რჩება)">✕</div><div class="search" style="flex:1;">ლაშქ|</div></div>
+        <div class="label">ბოლოდროინდელი ძიებები</div>
+        <div class="lrow"><div class="ic">↺</div><div class="muted" style="color:#333;">ლაშქრობა</div></div>
+        <div class="lrow"><div class="ic">↺</div><div class="muted" style="color:#333;">ღვინის დეგუსტაცია</div></div>
+        <div class="label">ხშირად ეძებენ</div>
+        <div class="chips"><span class="chip">ლაშქრობა</span><span class="chip">იოგა</span><span class="chip">კონცერტი</span><span class="chip">ფრენბურთი</span></div>
+        <div class="label">წინადადებები</div>
+        <div class="lrow"><div class="ic">🔍</div><div class="muted" style="color:#333;">ლაშქრობა მთაწმინდაზე</div></div>
+        <div class="lrow"><div class="ic">🔍</div><div class="muted" style="color:#333;">ლაშქრობა გუდაური</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ძებნა — შედეგები (იმავე surface-ზე)</b> — submit → overlay იხურება, ფიდი ადგილზევე ნახულდება. წვრილი active-bar (query + ✕). ბოლოდროინდელი აღარ ჩანს.</div>
+    <div class="frame" id="search-results">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll" style="padding-bottom:56px;">
+        <div class="r2"><div class="ic" role="button" aria-label="ძებნის გასუფთავება">‹</div><div class="search" style="flex:1;">„ლაშქრობა" <span style="float:right;">✕</span></div></div>
+        <div class="r2" style="justify-content:space-between;margin-top:8px;"><div class="label" style="margin:0;">6 შედეგი</div><div class="muted">დახარისხება ▾</div></div>
+        <div class="ecard" style="margin-top:6px;"><div class="eimg ph" style="height:70px;">სურათი</div><div class="body"><div class="eti">ლაშქრობა მთაწმინდაზე</div><div class="ewhen">ხვალ · 10:00</div><div class="eorg">3.2 კმ · <span class="star">★4.7</span></div></div></div>
+        <div class="ecard"><div class="eimg ph" style="height:70px;">სურათი</div><div class="body"><div class="eti">სამთო ლაშქრობა — გუდაური</div><div class="ewhen">შაბათი · 08:00</div><div class="eorg">12 კმ · <span class="star">★4.8</span></div></div></div>
+      </div>
+      <div class="tabbar"><div class="on"><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ძებნა — შედეგი არ არის (inline)</b> — იმავე surface-ზე, ფეიჯის გარეშე. ჩიხის გარეშე: გაასუფთავე / სხვა სიტყვა.</div>
+    <div class="frame" id="search-empty">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="r2"><div class="ic" role="button" aria-label="ძებნის გასუფთავება">‹</div><div class="search" style="flex:1;">ჯაზის კონცერტი <span style="float:right;">✕</span></div></div>
+        <div class="statebox" style="margin-top:30px;"><div class="big">ვერაფერი მოიძებნა „ჯაზის კონცერტი"-ზე</div><div class="muted">სცადე სხვა საძიებო სიტყვა ან მოაშორე ფილტრები.</div></div>
+        <div class="btn block" style="margin-top:9px;">ფილტრების გასუფთავება</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>რუკა</b> — pins + რაოდენობა. ზედა მარცხნივ ‹ = სიაში დაბრუნება. ძებნა <b>რჩება რუკაზე</b> (re-pin), არ გადადის სიის ფეიჯზე; „≣ სია" — opt-in.</div>
+    <div class="frame" id="map">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div style="padding:8px 11px;"><div class="r2"><div class="ic" role="button" aria-label="სიაში დაბრუნება">‹</div><div class="search" role="button" aria-label="ძებნა რუკაზე">მოძებნე რუკაზე</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div></div>
+      <div class="map">
+        <div class="mtop">მოძებნე ამ არეალში</div><div class="mloc" aria-label="ჩემი მდებარეობა">➤</div><div class="mlist" role="button" aria-label="სიის ხედი">≣ სია</div>
+        <span class="pin" style="left:62px;top:60px;"></span><span class="pbadge" style="left:55px;top:42px;">14</span>
+        <span class="pin" style="left:160px;top:110px;"></span><span class="pbadge" style="left:156px;top:92px;">4</span>
+        <span class="pin" style="left:210px;top:80px;"></span><span class="pbadge" style="left:206px;top:62px;">1</span>
+        <div class="mcards"><div class="mcard"><div class="r2"><div class="ph" style="width:48px;height:40px;">სურათი</div><div><div style="font-size:10px;font-weight:700;">ღია მიკროფონი</div><div class="meta">ხუთშაბათი · 20:00</div></div></div></div><div class="mcard"><div style="font-size:10px;font-weight:700;">კარაოკე</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>რუკა — მდებარეობა უარყოფილია</b> — permission denied / pins არ არის. ჩიხის გარეშე: ჩართე მდებარეობა / სიაში ნახვა.</div>
+    <div class="frame" id="map-denied">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div style="padding:8px 11px;"><div class="r2"><div class="ic" role="button" aria-label="სიაში დაბრუნება">‹</div><div class="search">მოძებნე რუკაზე</div><div class="filt" role="button" aria-label="ფილტრები"><span></span><span></span><span></span></div></div></div>
+      <div class="map" style="display:flex;align-items:center;justify-content:center;">
+        <div class="statebox" style="background:#fff;width:228px;"><div class="big">მდებარეობა გამორთულია</div><div class="muted">ჩართე მდებარეობა, რომ ახლომახლო აქტივობები რუკაზე დაინახო.</div><div class="btn solid block" style="margin-top:9px;">მდებარეობის ჩართვა</div><div class="btn block" style="margin-top:6px;">სიაში ნახვა</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F2 — აქტივობის დეტალები ##################### -->
+<div class="statehdr">F2 · აქტივობის დეტალები — ერთი გვერდი, ხუთი gating-ვარიანტი (გვერდიგვერდ)</div>
+<div class="statesub">ერთი და იგივე აქტივობის გვერდი: ანონიმური · ღია/solo · ჯგუფური-დაკეტილი · ჯგუფური-ვერიფიცირებული · სავსე. სხვაობა მხოლოდ sticky CTA-ში და gate-შენიშვნაში.</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — ანონიმური</b> — „ვინ მიდის" ჩანს მოთხოვნამდე. „შემოერთების მოთხოვნა" → შესვლის ფურცელი (F4).</div>
+    <div class="frame" id="a-activity">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="ic" aria-label="აქტივობის გაზიარება">↗</div></div>
+        <div class="ph" style="height:80px;">სურათი</div>
+        <div class="r2" style="margin-top:7px;justify-content:space-between;"><div style="font-size:13px;font-weight:700;">ლაშქრობა მთაწმინდაზე</div><div class="r2" style="gap:4px;"><span class="tag">ჯგუფური</span><span class="badge">მხოლოდ ქალებისთვის</span></div></div>
+        <div class="kv"><div class="kvr"><span class="k">თარიღი</span><span class="v">ხვალ</span></div><div class="kvr"><span class="k">დაწყება</span><span class="v">10:00</span></div><div class="kvr"><span class="k">ხანგრძლივობა</span><span class="v">3 საათი</span></div><div class="kvr"><span class="k">ხარჯი</span><span class="v">ფიქსირებული ფასი არ აქვს · ჯგუფი აფასებს</span></div></div>
+        <div class="ph" style="height:44px;margin-top:7px;">რუკა · მიმართულებები</div>
+        <div class="label">აღწერა</div><div style="font-size:10px;color:#444;line-height:1.45;">მარტივი ლაშქრობა მთაწმინდაზე, დაახლოებით 3 საათი. ვიკრიბებით ფუნიკულიორის ქვედა სადგურთან 10:00 საათზე.</div><div class="muted" style="text-decoration:underline;margin-top:3px;">მეტის ნახვა</div>
+        <div class="divider"></div>
+        <div class="label" style="margin-bottom:3px;">ორგანიზატორი</div>
+        <div class="member" style="border:none;padding:4px 0;"><span class="avatar"></span><div><div class="nm">ნინო</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.9</span> · 18 შეხვედრა</div></div></div>
+        <div class="divider"></div>
+        <div class="r2" style="justify-content:space-between;"><div class="label" style="margin:0;">ვინ მიდის (12)</div><div class="muted" style="text-decoration:underline;">ნახე ყველა →</div></div>
+        <div class="avstack" style="margin-top:6px;"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avmore">+8</span></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">შემოერთების მოთხოვნა</div><div class="muted" style="text-align:center;margin-top:4px;">დაჭერისას გაიხსნება შესვლის ფურცელი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — ღია / solo</b> — Sandro: ვერიფიკაცია არ სჭირდება; „მაინტერესებს" მუშაობს მოთხოვნის გარეშე.</div>
+    <div class="frame" id="b-activity-open">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="ic" aria-label="აქტივობის გაზიარება">↗</div></div>
+        <div class="ph" style="height:74px;">სურათი</div>
+        <div class="r2" style="margin-top:7px;justify-content:space-between;"><div style="font-size:13px;font-weight:700;">ღია მიკროფონის საღამო</div><span class="tag">ღია</span></div>
+        <div class="kv"><div class="kvr"><span class="k">თარიღი</span><span class="v">ხუთშაბათი</span></div><div class="kvr"><span class="k">დაწყება</span><span class="v">21:00</span></div><div class="kvr"><span class="k">ადგილი</span><span class="v">Crossroads</span></div><div class="kvr"><span class="k">ფასი</span><span class="v">უფასო</span></div></div>
+        <div class="ph" style="height:44px;margin-top:7px;">რუკა · მიმართულებები</div>
+        <div class="label">აღწერა</div><div style="font-size:10px;color:#444;line-height:1.45;">ღია სცენა ყველასთვის. მოდი მარტო ან მეგობრებთან ერთად. დარეგისტრირება საჭირო არ არის.</div>
+        <div class="note" style="margin-top:9px;">ეს არის ღია ღონისძიება — მოთხოვნა საჭირო არ არის.</div>
+      </div>
+      <div class="sticky"><div class="btn block">მაინტერესებს</div><div class="muted" style="text-align:center;margin-top:4px;">9 დაინტერესებულია · სტატუსი არასავალდებულოა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — ჯგუფური, დაკეტილი (ვერიფ. საჭიროა)</b> — ყველაფერი ჩანს, join დაკეტილია → F5. <b>ვარიანტი ↔ ვერიფიცირებული (გვერდით).</b></div>
+    <div class="frame" id="b-activity-group">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="ic" aria-label="აქტივობის გაზიარება">↗</div></div>
+        <div class="ph" style="height:74px;">სურათი</div>
+        <div class="r2" style="margin-top:7px;justify-content:space-between;"><div style="font-size:13px;font-weight:700;">ლაშქრობა მთაწმინდაზე</div><span class="tag">ჯგუფური</span></div>
+        <div class="kv"><div class="kvr"><span class="k">თარიღი</span><span class="v">ხვალ</span></div><div class="kvr"><span class="k">დაწყება</span><span class="v">10:00</span></div><div class="kvr"><span class="k">ხანგრძლივობა</span><span class="v">3 საათი</span></div><div class="kvr"><span class="k">ხარჯი</span><span class="v">ფიქსირებული ფასი არ აქვს · ჯგუფი აფასებს</span></div></div>
+        <div class="label">ორგანიზატორი</div>
+        <div class="member" style="border:none;padding:4px 0;"><span class="avatar"></span><div><div class="nm">ნინო</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.9</span></div></div></div>
+        <div class="r2" style="justify-content:space-between;"><div class="label" style="margin:0;">ვინ მიდის (12)</div><div class="muted" style="text-decoration:underline;">ნახე ყველა →</div></div>
+        <div class="avstack" style="margin-top:6px;"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avmore">+9</span></div>
+        <div class="note" style="margin-top:10px;"><b>საჭიროა ვერიფიკაცია.</b> ჯგუფში შემოსაერთებლად ჯერ ვერიფიკაცია უნდა გაიარო.</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გაიარე ვერიფიკაცია</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — ჯგუფური, ვერიფიცირებული</b> — „შემოერთების მოთხოვნა" → წერილი (F6). იგივე გვერდი, gate მოხსნილი.</div>
+    <div class="frame" id="c-activity">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="ic" aria-label="აქტივობის გაზიარება">↗</div></div>
+        <div class="ph" style="height:74px;">სურათი</div>
+        <div class="r2" style="margin-top:7px;justify-content:space-between;"><div style="font-size:13px;font-weight:700;">ლაშქრობა მთაწმინდაზე</div><span class="tag">ჯგუფური</span></div>
+        <div class="kv"><div class="kvr"><span class="k">თარიღი</span><span class="v">ხვალ</span></div><div class="kvr"><span class="k">დაწყება</span><span class="v">10:00</span></div><div class="kvr"><span class="k">ხანგრძლივობა</span><span class="v">3 საათი</span></div><div class="kvr"><span class="k">ხარჯი</span><span class="v">ფიქსირებული ფასი არ აქვს · ჯგუფი აფასებს</span></div></div>
+        <div class="divider"></div>
+        <div class="label" style="margin-bottom:3px;">ორგანიზატორი</div>
+        <div class="member" style="border:none;padding:4px 0;"><span class="avatar"></span><div><div class="nm">ნინო</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.9</span> · 18 შეხვედრა</div></div></div>
+        <div class="divider"></div>
+        <div class="r2" style="justify-content:space-between;"><div class="label" style="margin:0;">ვინ მიდის (12)</div><div class="muted" style="text-decoration:underline;">ნახე ყველა →</div></div>
+        <div class="avstack" style="margin-top:6px;"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avmore">+8</span></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">შემოერთების მოთხოვნა</div><div class="muted" style="text-align:center;margin-top:4px;">ორგანიზატორი დაადასტურებს შენს მოთხოვნას</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — ადგილები შეივსო (6/6)</b> — join გათიშულია, ჩიხის გარეშე: „შემატყობინე გათავისუფლებისას".</div>
+    <div class="frame" id="activity-full">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="ic" aria-label="აქტივობის გაზიარება">↗</div></div>
+        <div class="ph" style="height:74px;">სურათი</div>
+        <div class="r2" style="margin-top:7px;justify-content:space-between;"><div style="font-size:13px;font-weight:700;">ფრენბურთი ვაკეში</div><span class="tag">ჯგუფური</span></div>
+        <div class="kv"><div class="kvr"><span class="k">თარიღი</span><span class="v">ოთხშაბათი</span></div><div class="kvr"><span class="k">დაწყება</span><span class="v">19:00</span></div><div class="kvr"><span class="k">ადგილები</span><span class="v">6/6 — შევსებულია</span></div></div>
+        <div class="note" style="margin-top:9px;">ადგილები შეივსო. შეგიძლია მოიცადო — გათავისუფლების შემთხვევაში შეგატყობინებთ.</div>
+      </div>
+      <div class="sticky"><div class="lock" style="margin-bottom:6px;">ადგილები შევსებულია (6/6)</div><div class="btn solid block">შემატყობინე გათავისუფლებისას</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F3 — ხალხი & ნდობა ##################### -->
+<div class="statehdr">F3 · ხალხი & ნდობა — ვინ მიდის, წევრის პროფილი, გასაჩივრება/დაბლოკვა</div>
+<div class="statesub">აქტივობიდან გახსნადი read-only ხედები. წევრის პროფილი ერთადერთი „სხვისი" ხედია (პირადი ისტორია არ ჩანს). გასაჩივრება → მიზეზი → გაიგზავნა (ნავ-gap შევსებულია).</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ვინ მიდის — სია</b> — ერთი ეკრანი ყველა აქტივობა-ვარიანტისთვის. სახელზე დაჭერა → წევრის პროფილი. მსუბუქი row + ★.</div>
+    <div class="frame" id="a-attendees">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვინ მიდის (12)</div><div class="ic ghost"></div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">ნინო</div><div class="mt"><span class="badge">ორგანიზატორი</span> · ✓ ვერიფიცირებული · <span class="star">★4.9</span></div></div><div class="ic">›</div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">ანა</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.8</span></div></div><div class="ic">›</div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">გიორგი</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.6</span></div></div><div class="ic">›</div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">მარიამი</div><div class="mt">ახალი წევრი</div></div><div class="ic">›</div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">ლუკა</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.9</span></div></div><div class="ic">›</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>წევრის პროფილი (გაერთიანებული)</b> — ნდობის სიგნალები ჩანს; პირადი მონაწილეობა — არა. ერთი modal ორივე კონტექსტში (ორგანიზატორის badge = ვარიანტი, ყოფ. c-member გაერთიანდა).</div>
+    <div class="frame modal" id="member">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">წევრის პროფილი</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div style="text-align:center;"><span class="avatar" style="width:50px;height:50px;display:inline-block;"></span><div class="nm" style="font-size:13px;margin-top:5px;">ანა</div><div class="muted">26 · GEO/ENG · წევრი 2024 წლიდან</div></div>
+          <div class="r2" style="justify-content:center;gap:5px;margin:8px 0;"><span class="badge">✓ ტელეფონი</span><span class="badge">✓ ფოტო</span><span class="badge">✓ ID</span></div>
+          <div class="label">შეფასება</div>
+          <div class="meta">როგორც წევრი: <span class="star">★4.8</span> · 12 შეხვედრა · 0 გამოუცხადებლობა</div>
+          <div class="meta">როგორც ორგანიზატორი: <span class="star">★4.7</span> · დააორგანიზა 5 აქტივობა</div>
+          <div class="r2" style="justify-content:space-between;margin-top:8px;"><div class="label" style="margin:0;">რას ამბობს ხალხი</div><div class="muted" style="text-decoration:underline;">ნახე ყველა შეფასება →</div></div>
+          <div class="card"><div class="meta">„დროულად მოვიდა, თავაზიანი იყო." · <span class="star">★5</span></div></div>
+          <div class="card"><div class="meta">„კარგი კომპანიაა, აუცილებლად კიდევ შევხვდები." · <span class="star">★5</span></div></div>
+          <div class="note" style="margin-top:4px;">პირადი მონაწილეობის ისტორია სხვას არ უჩანს — მხოლოდ თავად პიროვნებას.</div>
+        </div>
+        <div class="sticky"><div class="btn block">გასაჩივრება / დაბლოკვა</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>გასაჩივრება / დაბლოკვა</b> — წევრის პროფილიდან ან ჩატიდან. „გასაჩივრება" → მიზეზის არჩევა; „დაბლოკვა" → დადასტურება (F11).</div>
+    <div class="frame modal" id="report">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">გასაჩივრება / დაბლოკვა</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="lrow"><div class="ic">⚑</div><div class="vt" style="font-size:11px;flex:1;">გასაჩივრება</div><div class="ic ghost"></div><div class="muted">›</div></div>
+          <div class="lrow"><div class="ic">⊘</div><div class="vt" style="font-size:11px;flex:1;">დაბლოკვა</div><div class="muted">›</div></div>
+          <div class="muted" style="margin-top:8px;">გასაჩივრება ანონიმურია · დაბლოკვის შემდეგ ეს ადამიანი ვეღარ დაგინახავს.</div>
+        </div>
+        <div class="sticky"><div class="btn block">გაუქმება</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>გასაჩივრება — მიზეზი</b> · ნავ-gap შევსებული — „გასაჩივრება" ადრე არსად მიდიოდა. მიზეზის არჩევა → გაგზავნა.</div>
+    <div class="frame" id="report-reason">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">გასაჩივრება</div><div class="ic ghost"></div></div>
+        <div class="muted">რა მოხდა? აირჩიე მიზეზი — გასაჩივრება ანონიმურია.</div>
+        <div class="lrow"><div class="vt" style="font-size:10px;flex:1;">შეურაცხყოფა ან აგრესია</div><div class="ic">○</div></div>
+        <div class="lrow"><div class="vt" style="font-size:10px;flex:1;">სპამი ან თაღლითობა</div><div class="ic">○</div></div>
+        <div class="lrow"><div class="vt" style="font-size:10px;flex:1;">ყალბი პროფილი</div><div class="ic">●</div></div>
+        <div class="lrow"><div class="vt" style="font-size:10px;flex:1;">გამოუცხადებლობა</div><div class="ic">○</div></div>
+        <div class="lrow"><div class="vt" style="font-size:10px;flex:1;">სხვა</div><div class="ic">○</div></div>
+        <div class="label">დამატებითი დეტალები (არასავალდებულო)</div><div class="ta">აღწერე მოკლედ…</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გასაჩივრების გაგზავნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>გასაჩივრება — გაიგზავნა</b> · დადასტურება (ჩიხის გარეშე).</div>
+    <div class="frame" id="report-sent">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="statebox" style="margin-top:50px;"><div class="big">გასაჩივრება გაიგზავნა ✓</div><div class="muted">მადლობა. გუნდი განიხილავს — ეს ანონიმურია და მეორე მხარეს არ ეცნობება.</div></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">დასრულება</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F4 — ავტორიზაცია ##################### -->
+<div class="statehdr">F4 · ავტორიზაცია — ჩნდება მხოლოდ სოციალურ მოქმედებაზე</div>
+<div class="statesub">შესვლის კედელი → login/signup. ანონიმს ფიდი ისედაც აქვს; რეგისტრაცია მხოლოდ შემოერთებაზე/შექმნაზე.</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შესვლის კედელი</b> — tab „ჩემი/შეტყობ./ჩატები" ან „შემოერთება" ანონიმზე → ეს გვერდი.</div>
+    <div class="frame" id="a-wall">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ჩემი</div><div class="ic ghost"></div></div>
+        <div class="statebox" style="margin-top:40px;"><div class="big">შენი აქტივობების სანახავად შედი ანგარიშზე</div><div class="muted">დაათვალიერე თავისუფლად — შესვლა მხოლოდ მაშინ, როცა შეერთება ან შექმნა მოგინდება.</div></div>
+        <div class="btn solid block" style="margin-top:12px;">შესვლა</div>
+        <div class="btn block" style="margin-top:6px;">დარეგისტრირდი</div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div class="on"><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>შესვლა</b> — კონტექსტური full-page ფურცელი.</div>
+    <div class="frame modal" id="login">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">შესვლა — რომ შეუერთდე</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="label">იმეილი</div><div class="field">name@mail.com</div>
+          <div class="label">პაროლი</div><div class="field">••••••••</div>
+          <div class="btn solid block" style="margin-top:10px;">შესვლა</div>
+          <div class="or">ან</div>
+          <div class="btn block" style="margin-bottom:5px;">გააგრძელე Google-ით</div>
+          <div class="btn block">გააგრძელე Apple-ით</div>
+          <div class="muted" style="font-size:9px;margin-top:6px;">Google/Apple-ით შესვლისას სქესს მოგვიანებით გეკითხება — პირველ ჯერზე, როცა „მხოლოდ ქალებისთვის" გამოიყენებ.</div>
+          <div class="muted" style="text-align:center;margin-top:10px;">არ გაქვს ანგარიში? <b>დარეგისტრირდი</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>შესვლა — შეცდომა</b> — არასწორი მონაცემები; inline შეცდომა.</div>
+    <div class="frame modal" id="login-error">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">შესვლა</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="label">იმეილი</div><div class="field">name@mail.com</div>
+          <div class="label">პაროლი</div><div class="field" style="border:1.5px solid var(--ink);">••••••••</div>
+          <div class="note" style="border:1.5px solid var(--ink);margin-top:7px;color:#1a1a1a;">⚠ იმეილი ან პაროლი არასწორია. გადაამოწმე და სცადე ხელახლა.</div>
+          <div class="btn solid block" style="margin-top:9px;">შესვლა</div>
+          <div class="muted" style="text-align:center;margin-top:6px;text-decoration:underline;">დაგავიწყდა პაროლი?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>რეგისტრაცია</b> · Case 1 — სქესის helper-ტექსტი მოიხსნა; ჩიპები წინასწარ არ არის არჩეული.</div>
+    <div class="frame modal" id="signup">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">რეგისტრაცია</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="label">სახელი</div><div class="field">სახელი</div>
+          <div class="label">იმეილი</div><div class="field">name@mail.com</div>
+          <div class="label">სქესი</div><div class="chips"><span class="chip">ქალი</span><span class="chip">კაცი</span><span class="chip">სხვა</span></div>
+          <div class="label">პაროლი</div><div class="field">••••••••</div>
+          <div class="label">გაიმეორე პაროლი</div><div class="field">••••••••</div>
+          <div class="btn solid block" style="margin-top:10px;">რეგისტრაცია</div>
+          <div class="muted" style="margin-top:8px;font-size:9px;">რეგისტრაციით შენ ეთანხმები საზოგადოების წესებს.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>რეგისტრაცია წარმატდა</b> · Case 6 — დაემატა ✕; „მოგვიანებით" → „დახურვა".</div>
+    <div class="frame modal" id="signup-success">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">რეგისტრაცია</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="statebox" style="border:none;margin-top:16px;"><div class="big">რეგისტრაცია წარმატებულია ✓</div><div class="muted">კეთილი იყოს მობრძანება!</div></div>
+          <div class="note" style="text-align:left;margin-top:8px;">ვერიფიკაცია სავალდებულო არ არის — მხოლოდ ჯგუფურ აქტივობებში შესაერთებლად დაგჭირდება (ნდობისთვის).</div>
+          <div class="btn solid block" style="margin-top:10px;">გაიარე ვერიფიკაცია</div>
+          <div class="btn block" style="margin-top:6px;">დახურვა</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F5 — ვერიფიკაცია ##################### -->
+<div class="statehdr">F5 · ვერიფიკაცია — 3 ნაბიჯი + შედეგი (ბევრი ადგილიდან gated)</div>
+<div class="statesub">ტელეფონი (ნომერი→SMS) · ცოცხალი სელფი · ID (წინა→უკანა). თითო ნაბიჯს ერთი indicator (ქვედა წერტილები); შედეგი: წარმატება / ვერ მოხერხდა.</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 1 — ტელეფონი</b> · Case 2 — ღილაკი „კოდის გაგზავნა" (ნათელი action).</div>
+    <div class="frame" id="v1">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i></i><i></i><b>ტელეფონი</b></div>
+        <div class="label">ტელეფონის ნომერი</div><div class="field">+995 5__ __ __ __</div>
+        <div class="muted" style="margin-top:7px;">4-ნიშნა კოდს მიიღებ SMS-ით ამ ნომერზე.</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">კოდის გაგზავნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 1.2 — SMS კოდი</b> — ნომრის შემდეგ ცალკე State; resend ლინკი.</div>
+    <div class="frame" id="v1-sms">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i></i><i></i><b>ტელეფონი</b></div>
+        <div class="muted">კოდი გაიგზავნა ნომერზე +995 5XX XX XX XX.</div>
+        <div class="label" style="margin-top:9px;">SMS კოდი</div>
+        <div class="r2" style="gap:6px;"><div class="field" style="flex:1;text-align:center;">_</div><div class="field" style="flex:1;text-align:center;">_</div><div class="field" style="flex:1;text-align:center;">_</div><div class="field" style="flex:1;text-align:center;">_</div></div>
+        <div class="muted" style="margin-top:7px;text-decoration:underline;">არ მოგივიდა? ხელახლა გაგზავნე</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">დადასტურება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 1 — შეცდომა</b> — არასწორი კოდი + ტაიმერი; დადასტურება გათიშულია.</div>
+    <div class="frame" id="v1-error">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i></i><i></i><b>ტელეფონი</b></div>
+        <div class="label">SMS კოდი</div>
+        <div class="r2" style="gap:8px;"><div class="field" style="flex:1;text-align:center;color:#1a1a1a;border:1.5px solid var(--ink);">3</div><div class="field" style="flex:1;text-align:center;color:#1a1a1a;border:1.5px solid var(--ink);">9</div><div class="field" style="flex:1;text-align:center;color:#1a1a1a;border:1.5px solid var(--ink);">1</div><div class="field" style="flex:1;text-align:center;color:#1a1a1a;border:1.5px solid var(--ink);">4</div></div>
+        <div class="note" style="border:1.5px solid var(--ink);margin-top:7px;color:#1a1a1a;">⚠ კოდი არ ემთხვევა. გადაამოწმე და სცადე ხელახლა.</div>
+        <div class="r2" style="justify-content:space-between;margin-top:9px;"><span class="muted">კოდი არ მოვიდა?</span><span class="muted" style="text-decoration:underline;">ხელახლა გაგზავნა (25წმ)</span></div>
+      </div>
+      <div class="sticky"><div class="btn block dis">დადასტურება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 2 — ცოცხალი სელფი</b> · Case 15 — ერთი primary (გადაიღე ფოტო); sticky outline.</div>
+    <div class="frame" id="v2">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i class="on"></i><i></i><b>ფოტო</b></div>
+        <div class="muted" style="margin-bottom:7px;">გადაიღე ცოცხალი სელფი — ეს ადასტურებს, რომ ნამდვილად შენ ხარ. იყავი კარგ განათებაზე.</div>
+        <div class="camera"><div class="livetag">ცოცხალი შემოწმება</div><div class="face"></div><div class="livedot"></div></div>
+        <div class="note" style="margin-top:8px;"><b>ნელა მიაბრუნე თავი მარჯვნივ</b></div>
+        <div class="btn solid block" style="margin-top:9px;">გადაიღე ფოტო</div>
+      </div>
+      <div class="sticky"><div class="btn block">გააგრძელე</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 2 — მოწმდება</b> — ჩატვირთვა სელფის გადამოწმებისას.</div>
+    <div class="frame" id="v2-processing">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i class="on"></i><i></i><b>ფოტო</b></div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:360px;gap:12px;"><div class="spinner" style="width:44px;height:44px;border-width:3px;"></div><div style="font-size:14px;font-weight:700;">მოწმდება…</div><div class="muted">ეს რამდენიმე წამს გაგრძელდება</div></div>
+      </div>
+      <div class="sticky"><div class="btn block dis">გააგრძელე</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 2 — შეცდომა</b> — ცოცხალი შემოწმება ვერ დადასტურდა.</div>
+    <div class="frame" id="v2-error">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i class="on"></i><i></i><b>ფოტო</b></div>
+        <div class="camera" style="border:1.5px solid var(--ink);"><div class="face"></div></div>
+        <div class="note" style="border:1.5px solid var(--ink);margin-top:9px;color:#1a1a1a;">⚠ ვერ დავადასტურეთ რომ ცოცხალი ხარ. სცადე უკეთეს განათებაში.</div>
+        <div class="btn solid block" style="margin-top:9px;">ხელახლა გადაღება</div>
+      </div>
+      <div class="sticky"><div class="btn block dis">გააგრძელე</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 3 — ID წინა მხარე</b> (არასავალდებულო).</div>
+    <div class="frame" id="v3">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i class="on"></i><i class="on"></i><b>ID</b></div>
+        <div class="note">ID არ არის სავალდებულო, მაგრამ ის მატებს ნდობას.</div>
+        <div class="label">ID — წინა მხარე</div><div class="ph" style="height:58px;">ატვირთე / გადაიღე</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გააგრძელე</div><div class="btn block" style="margin-top:6px;border-style:dashed;">გამოტოვება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ნაბიჯი 3.2 — ID უკანა მხარე</b> — წინა/უკანა ცალკე ნაბიჯად.</div>
+    <div class="frame" id="v3-back">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ვერიფიკაცია</div><div class="ic ghost"></div></div>
+        <div class="vdots"><i class="on"></i><i class="on"></i><i class="on"></i><b>ID</b></div>
+        <div class="note">წინა მხარე ✓ — ახლა გადაიღე უკანა მხარე.</div>
+        <div class="label">ID — უკანა მხარე</div><div class="ph" style="height:58px;">ატვირთე / გადაიღე</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">დასრულება</div><div class="btn block" style="margin-top:6px;border-style:dashed;">გამოტოვება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ვერიფიკაცია — წარმატება</b> · ნავ-gap — აბრუნებს იქ, სადაც გააჩერა (gated მოქმედება).</div>
+    <div class="frame" id="verify-success">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="statebox" style="margin-top:50px;"><div class="big">ვერიფიკაცია გავლილია ✓</div><div class="muted">ახლა შეგიძლია ჯგუფურ აქტივობებში შემოერთება და საკუთარის შექმნა.</div></div>
+        <div class="r2" style="justify-content:center;gap:5px;margin-top:10px;"><span class="badge">✓ ტელეფონი</span><span class="badge">✓ ფოტო</span><span class="badge">✓ ID</span></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">დაბრუნდი იქ, სადაც იყავი</div><div class="btn block" style="margin-top:6px;">აღმოჩენაზე გადასვლა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ვერიფიკაცია — ვერ მოხერხდა</b> · ნავ-gap — „დახმარება" → საზოგ. წესები/მხარდაჭერა.</div>
+    <div class="frame" id="verify-fail">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="statebox" style="margin-top:50px;border:1.5px solid var(--ink);"><div class="big">ვერიფიკაცია ვერ მოხერხდა</div><div class="muted">ფოტო ან კოდი ვერ დადასტურდა. სცადე ხელახლა — ან გამოტოვე ID და მოგვიანებით დაასრულე.</div></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">ხელახლა ცდა</div><div class="btn block" style="margin-top:6px;">დახმარება — საზოგადოების წესები</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F6 — შემოერთება → სტატუსი → day-of → შეფასება ##################### -->
+<div class="statehdr">F6 · შემოერთება → მოთხოვნის სტატუსი → day-of → შეფასება (Tekla-ს მთავარი flow)</div>
+<div class="statesub">წერილი → მოლოდინში/უარყოფილი/დადასტურებული → day-of (Share my plan · რუკა · ჩატი · SOS) → შეფასება (დამსწრის ვარიანტი).</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>შემოერთება — წერილი</b> — მოკლე წერილი. „მოთხოვნის გაგზავნა" → „მოლოდინში" (ნავ-edit შევსებული).</div>
+    <div class="frame modal" id="cover">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">შემოერთება</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="card"><div class="nm" style="font-size:11px;">ლაშქრობა მთაწმინდაზე</div><div class="meta">ხვალ · 10:00</div></div>
+          <div class="label">მოკლე წერილი ორგანიზატორს</div>
+          <div class="ta">მაგალითად: გამარჯობა! მინდა შემოგიერთდე…</div>
+          <div class="muted" style="margin-top:5px;">ორგანიზატორი ნახავს შენს პროფილს და წერილს.</div>
+        </div>
+        <div class="sticky"><div class="btn solid block">მოთხოვნის გაგზავნა</div><div class="muted" style="text-align:center;margin-top:4px;">გაგზავნის შემდეგ → „მოლოდინში"</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩემი აქტივობები · ვუერთდები</b> — გაგზავნილი მოთხოვნები სტატუს-ბეჯით. <b>tab „ვაორგანიზებ" → F7 (იგივე ეკრანი).</b> დაჭერა → შესაბ. სტატუსი.</div>
+    <div class="frame" id="c-myact">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">ჩემი აქტივობები</div></div>
+        <div class="tabs"><div class="on">ვუერთდები</div><div>ვაორგანიზებ</div></div>
+        <div class="card" style="margin-top:8px;"><div class="r2" style="justify-content:space-between;"><div class="bar m"></div><div class="r2" style="gap:4px;"><span class="badge">მოლოდინში</span><span class="muted">›</span></div></div><div class="meta">ლაშქრობა მთაწმინდაზე · ხვალ 10:00</div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="bar m"></div><div class="r2" style="gap:4px;"><span class="badge">დადასტურებული</span><span class="muted">›</span></div></div><div class="meta">ფრენბურთი ვაკეში · ოთხშაბათი 19:00</div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="bar s"></div><div class="r2" style="gap:4px;"><span class="badge">უარყოფილი</span><span class="muted">›</span></div></div><div class="meta">ღვინის დაგემოვნება · პარასკევი 20:00</div></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">+ შექმენი აქტივობა</div></div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div class="on"><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>სტატუსი — მოლოდინი</b> — „მოლოდინში" ბარათიდან/შეტყობინებიდან.</div>
+    <div class="frame" id="waiting">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">მოთხოვნის სტატუსი</div><div class="ic ghost"></div></div>
+        <div class="statebox"><div class="spinner"></div><div class="big">დასტურის მოლოდინში</div><div class="muted">ლაშქრობა მთაწმინდაზე</div></div>
+        <div class="btn block" style="margin-top:9px;">მოთხოვნის გაუქმება</div>
+        <div class="note" style="margin-top:7px;">ამას ასევე ნახავ განყოფილებაში „ჩემი აქტივობები".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>სტატუსი — უარყოფილი</b> — ნეიტრალური მიზეზი + ალტერნატივები (მთავარი). ჩიხის გარეშე.</div>
+    <div class="frame" id="rejected">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">მოთხოვნის სტატუსი</div><div class="ic ghost"></div></div>
+        <div class="statebox"><div class="big">ამ აქტივობაზე ვერ მოხვდი</div><div class="muted">ადგილები შესაძლოა შეივსო — ეს შენზე არ არის. სცადე ერთ-ერთი ალტერნატივა ქვემოთ.</div></div>
+        <div class="label">მსგავსი ლაშქრობები</div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="r2"><div class="ph" style="width:44px;height:34px;">სურათი</div><div><div class="bar m"></div><div class="meta">შაბათი · უფასო</div></div></div><div class="ic" aria-label="აქტივობის ნახვა">›</div></div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="r2"><div class="ph" style="width:44px;height:34px;">სურათი</div><div><div class="bar m"></div><div class="meta">კვირა · უფასო</div></div></div><div class="ic" aria-label="აქტივობის ნახვა">›</div></div></div>
+      </div>
+      <div class="sticky" style="border-top:none;"><div class="btn block">აღმოჩენაზე დაბრუნება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>სტატუსი — დადასტურდა</b> — „აქტივობის ნახვა" → day-of.</div>
+    <div class="frame" id="confirmed">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">მოთხოვნის სტატუსი</div><div class="ic ghost"></div></div>
+        <div class="statebox"><div class="big">მოთხოვნა დადასტურებულია ✓</div><div class="muted">ლაშქრობა მთაწმინდაზე</div></div>
+        <div class="btn solid block" style="margin-top:9px;">ჯგუფური ჩატის გახსნა</div>
+        <div class="btn block" style="margin-top:6px;">აქტივობის ნახვა</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობა — day-of (დადასტურებული წევრი)</b> — Share my plan + მისამართი/რუკა + ჩატი + SOS.</div>
+    <div class="frame" id="activity-joined">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="sos" role="button" aria-label="გადაუდებელი დახმარება — SOS">SOS</div></div>
+        <div class="statebox"><div class="big">✓ შენ მიდიხარ</div><div class="muted">ლაშქრობა მთაწმინდაზე · ხვალ · 10:00 · მთაწმინდა</div></div>
+        <div class="btn solid block" style="margin-top:9px;">Share my plan</div>
+        <div class="btn block" style="margin-top:6px;">მისამართი / რუკა</div>
+        <div class="btn block" style="margin-top:6px;">ჯგუფური ჩატის გახსნა</div>
+        <div class="note" style="margin-top:7px;">Share my plan სანდო კონტაქტს უგზავნის ინფორმაციას: სად ხარ, ვისთან და როდის.</div>
+        <div class="divider"></div>
+        <div class="r2" style="justify-content:space-between;"><div class="label" style="margin:0;">ვინ მიდის (12)</div><div class="muted" style="text-decoration:underline;">ნახე ყველა →</div></div>
+        <div class="avstack" style="margin-top:6px;"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avmore">+8</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ღონისძიება გაუქმდა</b> — ალტერნატივები (ჩიხის გარეშე).</div>
+    <div class="frame" id="cancelled">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ღონისძიება გაუქმდა</div><div class="ic ghost"></div></div>
+        <div class="statebox"><div class="big">ეს ღონისძიება გაუქმებულია</div><div class="muted">ღია მიკროფონის საღამო · გაუქმებულია ორგანიზატორის მიერ</div></div>
+        <div class="label">მსგავსი აქტივობები</div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="r2"><div class="ph" style="width:44px;height:34px;">სურათი</div><div><div class="bar m"></div><div class="meta">პარასკევი · უფასო</div></div></div><div class="ic" aria-label="აქტივობის ნახვა">›</div></div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="r2"><div class="ph" style="width:44px;height:34px;">სურათი</div><div><div class="bar m"></div><div class="meta">შაბათი · უფასო</div></div></div><div class="ic" aria-label="აქტივობის ნახვა">›</div></div></div>
+      </div>
+      <div class="sticky" style="border-top:none;"><div class="btn block">აღმოჩენაზე დაბრუნება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>შეფასება — დამსწრის ვარიანტი</b> · Case 3/5b — ორგ.+აქტივობა ვარსკვლავებით; წევრებზე მხოლოდ ერთი toggle „👍 კარგი კომპანიონი". <b>გამოუცხადებლობა აქ არ არის</b> (მხოლოდ ორგანიზატორი — F7 rate-host).</div>
+    <div class="frame modal" id="rate">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">როგორ ჩაიარა?</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="muted" style="text-align:center;">ლაშქრობა მთაწმინდაზე · ჯგუფი</div>
+          <div class="label">ორგანიზატორი — ნინო</div>
+          <div class="rate-stars" style="margin:6px 0;">★ ★ ★ ★ ☆</div>
+          <div class="label">კომენტარი ორგანიზატორზე (არასავალდებულო)</div><div class="ta">დაწერე… (გამოჩნდება მის პროფილზე)</div>
+          <div class="divider"></div>
+          <div class="label">აქტივობა — როგორი იყო?</div>
+          <div class="rate-stars" style="margin:6px 0;">★ ★ ★ ★ ☆</div>
+          <div class="divider"></div>
+          <div class="label">ჯგუფის წევრები (არასავალდებულო)</div><div class="muted">თუ გინდა, მონიშნე ვინ იყო კარგი კომპანიონი. გამოუცხადებლობას მხოლოდ ორგანიზატორი აღნიშნავს.</div>
+          <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">ანა</div></div><span class="chip sm">👍 კარგი კომპანიონი</span></div>
+          <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">გიორგი</div></div><span class="chip sm">👍 კარგი კომპანიონი</span></div>
+        </div>
+        <div class="sticky"><div class="btn solid block">შეფასების გაგზავნა</div><div class="muted" style="text-align:center;text-decoration:underline;margin-top:6px;">მოგვიანებით შევაფასებ</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F7 — ორგანიზება (შექმნა & მართვა) ##################### -->
+<div class="statehdr">F7 · ორგანიზება — შექმნა & მართვა (Nino, supply side)</div>
+<div class="statesub">ვაორგანიზებ tab → მართვა. ორი gate: ვერიფიკაცია (არავერიფიც.) და <b>close-out</b> (წინა აქტივობა ჯერ უნდა დაიხუროს). no-show მხოლოდ ორგანიზატორი აღნიშნავს (rate-host).</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩემი აქტივობები · ვაორგანიზებ</b> · Case 5c (soft nudge) — დაუხურავ აქტივობას „დასახურია" badge + შეხსენება; „+ შექმენი" აღარ იბლოკება (supply არ ჩერდება).</div>
+    <div class="frame" id="c-myact-host">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">ჩემი აქტივობები</div></div>
+        <div class="tabs"><div>ვუერთდები</div><div class="on">ვაორგანიზებ</div></div>
+        <div class="card" style="border:1.5px solid var(--ink);margin-top:8px;"><div class="r2" style="justify-content:space-between;"><div class="bar m"></div><span class="badge" style="border-color:var(--ink);font-weight:700;">დასახურია ›</span></div><div class="meta">ფრენბურთი ვაკეში · გასულ ოთხშაბათს · შეაფასე & მონიშნე ვინ მოვიდა</div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="bar m"></div><span class="badge">3 მოთხოვნა ›</span></div><div class="meta">იოგა ვაკეში · ხვალ · 4/6</div></div>
+        <div class="card"><div class="bar s"></div><div class="meta">ლაშქრობა · შაბათი · 2/4 · მოთხოვნები არ არის</div></div>
+        <div class="note" style="margin-top:8px;">📌 გახსოვს: „ფრენბურთი ვაკეში" ჯერ არ დაგიხურავს — შეაფასე მონაწილეები (badge ზემოთ). ახლის შექმნა მაინც შეგიძლია.</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">+ შექმენი აქტივობა</div></div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div class="on"><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შექმნა — დაკეტილია (ვერიფიკაცია)</b> — არავერიფიც. → „გაიარე ვერიფიკაცია". Back-ით გავა (C20: „მოგვიანებით" აღარ არის).</div>
+    <div class="frame" id="b-create-gate">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ახალი აქტივობა</div><div class="ic ghost"></div></div>
+        <div class="statebox" style="margin-top:40px;"><div class="big">აქტივობის შესაქმნელად ჯერ ვერიფიკაცია უნდა გაიარო</div><div class="muted">ვერიფიკაცია ნდობას აშენებს — ხალხი უფრო თამამად შემოგიერთდება.</div></div>
+        <div class="btn solid block" style="margin-top:12px;">გაიარე ვერიფიკაცია</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შექმნა — close-out შეხსენება</b> · Case 5c (soft nudge) — შეხსენება, არა ბლოკი: „დახურე ახლა" ან „მოგვიანებით — გააგრძელე შექმნა".</div>
+    <div class="frame" id="create-gate-closeout">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ახალი აქტივობა</div><div class="ic ghost"></div></div>
+        <div class="statebox" style="margin-top:40px;"><div class="big">გახსოვს — წინა აქტივობა ჯერ ღიაა</div><div class="muted">სანამ ახალს შექმნი, კარგი იქნება დახურო „ფრენბურთი ვაკეში · გასულ ოთხშაბათს" — შეაფასე მონაწილეები. დაგჭირდება ~1 წუთი.</div></div>
+        <div class="btn solid block" style="margin-top:12px;">დახურე ახლა</div>
+        <div class="btn block" style="margin-top:6px;">მოგვიანებით — შექმნა გავაგრძელო</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობის დახურვა — rate-host</b> · Case 5 NEW — ორგანიზატორის roster. <b>აქ ცხოვრობს „არ მოვიდა"</b> (3-state თითო წევრზე). გაგზავნა → აქტივობა დაიხურა, „+ შექმენი" განიბლოკა.</div>
+    <div class="frame" id="rate-host">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობის დახურვა</div><div class="ic ghost"></div></div>
+        <div class="muted" style="text-align:center;">ფრენბურთი ვაკეში · გასულ ოთხშაბათს</div>
+        <div class="label">აქტივობა — როგორ ჩაიარა? (არასავალდებულო)</div>
+        <div class="rate-stars" style="margin:6px 0;">★ ★ ★ ★ ☆</div>
+        <div class="divider"></div>
+        <div class="label">მონაწილეები</div><div class="muted">ყველა ნაგულისხმევად „მოვიდა"-დ ითვლება — გადართე მხოლოდ ის, ვინც <b>არ მოვიდა</b>. „კარგი კომპანიონი" — სურვილისამებრ, თუ მოვიდა.</div>
+        <div class="member" style="align-items:flex-start;padding:8px 0;"><span class="avatar"></span><div style="flex:1;"><div class="nm">ანა</div><span class="chip sm on" style="margin-top:4px;">👍 კარგი კომპანიონი</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><div class="muted" style="font-size:8px;">მოვიდა</div><div class="swt" aria-label="მოვიდა/არ მოვიდა"><i></i></div></div></div>
+        <div class="member" style="align-items:flex-start;padding:8px 0;"><span class="avatar"></span><div style="flex:1;"><div class="nm">გიორგი</div><div class="muted" style="font-size:8.5px;margin-top:4px;">არ მოვიდა — შეფასება გამოირთო</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><div class="muted" style="font-size:8px;">არ მოვიდა</div><div class="swt off" aria-label="მოვიდა/არ მოვიდა"><i></i></div></div></div>
+        <div class="member" style="align-items:flex-start;padding:8px 0;"><span class="avatar"></span><div style="flex:1;"><div class="nm">დათო</div><span class="chip sm" style="margin-top:4px;">👍 კარგი კომპანიონი</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><div class="muted" style="font-size:8px;">მოვიდა</div><div class="swt" aria-label="მოვიდა/არ მოვიდა"><i></i></div></div></div>
+      </div>
+      <div class="sticky"><div class="muted" style="font-size:8.5px;margin-bottom:6px;line-height:1.35;">⚠ „არ მოვიდა" ჩაეწერება მონიშნულ წევრებს და მათ პროფილზე გამოჩნდება. შესწორება 24 საათში შესაძლებელია.</div><div class="btn solid block">დახურვა და გაგზავნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>აქტივობის შექმნა</b> — მინიმალური ფორმა; „აღწერა" სავალდებულო. სექციებად დაჯგუფებული (D28).</div>
+    <div class="frame" id="create">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ახალი აქტივობა</div><div class="ic ghost"></div></div>
+        <div class="label">სათაური</div><div class="field">მაგალითად: ფრენბურთი ვაკეში</div>
+        <div class="label">თარიღი</div><div class="field">ოთხშაბათი · 19:00</div>
+        <div class="label">ადგილი</div><div class="field">ვაკე პარკი</div>
+        <div class="label">აღწერა</div><div class="ta">მაგალითად: მარტივი თამაში დამწყებებისთვისაც. ვიკრიბებით 19:00-ზე.</div>
+        <div class="divider"></div>
+        <div class="r2" style="gap:7px;"><div style="flex:1;"><div class="label" style="margin-top:0;">ადგილები</div><div class="field">6</div></div><div style="flex:1;"><div class="label" style="margin-top:0;">კატეგორია</div><div class="field">სპორტი ▾</div></div></div>
+        <div class="label">როგორ შემოგიერთდნენ</div><div class="chips"><span class="chip on">დასტურით</span><span class="chip">ავტომატურად</span></div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გამოქვეყნება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შექმნა — ვალიდაცია</b> — „აღწერა" სავალდებულო; „გამოქვეყნება" გათიშულია.</div>
+    <div class="frame" id="create-error">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ახალი აქტივობა</div><div class="ic ghost"></div></div>
+        <div class="label">სათაური</div><div class="field">ფრენბურთი ვაკეში</div>
+        <div class="label">თარიღი</div><div class="field">ოთხშაბათი · 19:00</div>
+        <div class="label">ადგილი</div><div class="field">ვაკე პარკი</div>
+        <div class="label">აღწერა</div><div class="ta" style="border:1.5px solid var(--ink);">დაწერე აღწერა…</div>
+        <div class="note" style="border:1.5px solid var(--ink);margin-top:7px;color:#1a1a1a;">⚠ აღწერა სავალდებულოა — დაამატე მოკლე აღწერა გამოქვეყნებამდე.</div>
+      </div>
+      <div class="sticky"><div class="btn block dis">გამოქვეყნება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>გამოქვეყნდა</b> · Case 6 — დაემატა ✕.</div>
+    <div class="frame modal" id="published">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="msheet">
+        <div class="scroll">
+          <div class="topbar"><div class="t">გამოქვეყნდა</div><div class="ic" aria-label="დახურვა">✕</div></div>
+          <div class="statebox" style="border:none;margin-top:10px;"><div class="big">აქტივობა გამოქვეყნებულია ✓</div><div class="muted">ფრენბურთი ვაკეში · ოთხშაბათი 19:00</div></div>
+          <div class="btn solid block" style="margin-top:10px;">გაზიარება</div>
+          <div class="btn block" style="margin-top:6px;">აქტივობის ნახვა</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>მოთხოვნების მართვა</b> — check/X icon-ღილაკები; გამოუცხადებლობის ისტორია. ნავ-gap: ქვემოთ ჩატის გახსნა.</div>
+    <div class="frame" id="manage">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">მოთხოვნების მართვა</div><div class="ic ghost"></div></div>
+        <div class="card" style="background:var(--fill2);border:none;margin-bottom:9px;"><div class="nm" style="font-size:11px;">ფრენბურთი ვაკეში</div><div class="meta">ოთხშაბათი · 19:00 · 4/6 ადგილი დაკავებული</div></div>
+        <div class="label" style="margin-top:0;">ახალი მოთხოვნები · 3</div>
+        <div class="card" style="padding:10px;">
+          <div class="r2"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:11px;">ანა</div><div class="mt">✓ ვერიფიცირებული · <span class="star">★4.8</span></div></div></div>
+          <div class="r2" style="gap:5px;margin-top:6px;flex-wrap:wrap;"><span class="badge">გამოუცხადებლობა: 0</span><span class="badge">12 შეხვედრა</span></div>
+          <div class="muted" style="margin-top:6px;font-style:italic;line-height:1.4;">„გამარჯობა! ლაშქრობა მიყვარს, მინდა შემოგიერთდე."</div>
+          <div class="r2" style="gap:7px;margin-top:9px;"><div class="btn block" style="flex:1;">✕ უარყოფა</div><div class="btn solid block" style="flex:1;">✓ დადასტურება</div></div>
+        </div>
+        <div class="card" style="padding:10px;">
+          <div class="r2"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:11px;">დათო</div><div class="mt">ახალი წევრი</div></div></div>
+          <div class="r2" style="gap:5px;margin-top:6px;flex-wrap:wrap;"><span class="badge" style="border-color:var(--ink);font-weight:700;">⚠ გამოუცხადებლობა: 2</span></div>
+          <div class="muted" style="margin-top:6px;font-style:italic;line-height:1.4;">„პირველად ვცდი, ძალიან მინდა მოვიდე."</div>
+          <div class="r2" style="gap:7px;margin-top:9px;"><div class="btn block" style="flex:1;">✕ უარყოფა</div><div class="btn solid block" style="flex:1;">✓ დადასტურება</div></div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn block">ჯგუფური ჩატის გახსნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>მართვა — დადასტურების შემდეგ</b> — დადასტურებული რიგი → „დააბრუნე" undo; მთვლელი 5/6.</div>
+    <div class="frame" id="manage-after">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">მოთხოვნების მართვა</div><div class="ic ghost"></div></div>
+        <div class="card" style="background:var(--fill2);border:none;margin-bottom:9px;"><div class="nm" style="font-size:11px;">ფრენბურთი ვაკეში</div><div class="meta">ოთხშაბათი · 19:00 · 5/6 ადგილი დაკავებული</div></div>
+        <div class="card" style="padding:10px;border:1.5px solid var(--ink);">
+          <div class="r2"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:11px;">ანა</div><div class="mt">✓ დადასტურდა · დაემატა ჯგუფს</div></div><div class="iconbtn ok">✓</div></div>
+          <div class="r2" style="justify-content:flex-end;margin-top:7px;"><div class="btn sm">↩ დააბრუნე</div></div>
+        </div>
+        <div class="label">ახალი მოთხოვნები · 2</div>
+        <div class="card" style="padding:10px;">
+          <div class="r2"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:11px;">დათო</div><div class="mt">ახალი წევრი</div></div></div>
+          <div class="r2" style="gap:5px;margin-top:6px;"><span class="badge" style="border-color:var(--ink);font-weight:700;">⚠ გამოუცხადებლობა: 2</span></div>
+          <div class="r2" style="gap:7px;margin-top:9px;"><div class="btn block" style="flex:1;">✕ უარყოფა</div><div class="btn solid block" style="flex:1;">✓ დადასტურება</div></div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn block">ჯგუფური ჩატის გახსნა</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F8 — ჩატები ##################### -->
+<div class="statehdr">F8 · ჩატები — სია, ჯგუფური ჩატი, დახურული</div>
+<div class="statesub">დადასტურებული წევრებისთვის; ღია 3 დღე ღონისძიების შემდეგ (locked #6). შენი მიწერილი = მარჯვნივ (bubble.me).</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩატების სია</b> — ჩატებით.</div>
+    <div class="frame" id="chats">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">ჩატები</div></div>
+        <div class="lrow"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:10px;">ლაშქრობა მთაწმინდაზე (4)</div><div class="muted">მე: ფუნიკულიორის ქვედა სადგურთან · 1 სთ წინ</div></div></div>
+        <div class="lrow"><span class="avatar"></span><div style="flex:1;"><div class="nm" style="font-size:10px;">ფრენბურთი (6)</div><div class="muted">დათო: ვის მოაქვს ბურთი? · 3 სთ წინ</div></div></div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div class="on"><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩატები — ცარიელი</b> — იგივე ეკრანის empty state (ყოფ. b-chats გაერთიანდა). ჩიხის გარეშე CTA.</div>
+    <div class="frame" id="chats-empty">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">ჩატები</div></div>
+        <div class="statebox" style="margin-top:50px;"><div class="big">ჯერ არცერთ ჯგუფურ ჩატში არ ხარ</div><div class="muted">ჯგუფურ აქტივობას რომ შეუერთდები, ჩატი აქ გამოჩნდება.</div></div>
+        <div class="btn solid block" style="margin-top:10px;">დაათვალიერე აღმოჩენა</div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div class="on"><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჯგუფური ჩატი</b> — შენი მიწერილი მარჯვნივ (bubble.me); SOS ზედა მარჯვნივ; ღია 3 დღე.</div>
+    <div class="frame" id="chat">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ჯგუფური ჩატი (4)</div><div class="sos" role="button" aria-label="გადაუდებელი დახმარება — SOS">SOS</div></div>
+        <div class="bubble">გამარჯობა! 9:00-ზე შევხვდეთ.</div>
+        <div class="bubble">სად შევიკრიბოთ?</div>
+        <div class="bubble me">ფუნიკულიორის ქვედა სადგურთან.</div>
+        <div class="muted" style="text-align:center;margin-top:6px;">ჩატი ღია რჩება ღონისძიებიდან 3 დღის განმავლობაში</div>
+      </div>
+      <div class="sticky"><div class="r2"><div class="field" style="flex:1;">დაწერე შეტყობინება</div><div class="btn sm solid" role="button" aria-label="გაგზავნა">↑</div></div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჯგუფური ჩატი — დაიხურა (3 დღის შემდეგ)</b> · locked #6 — read-only.</div>
+    <div class="frame" id="chat-closed">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">ჯგუფური ჩატი</div><div class="ic ghost"></div></div>
+        <div class="bubble">გმადლობთ ყველას, კარგი იყო!</div>
+        <div class="bubble me">+1, შევხვდეთ კიდევ.</div>
+        <div class="note" style="margin-top:8px;text-align:center;">ეს ჩატი დაიხურა ღონისძიებიდან 3 დღის შემდეგ. ისტორია ჩანს, ახალი წერა აღარ შეიძლება.</div>
+      </div>
+      <div class="sticky"><div class="lock">წერა დახურულია</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F9 — შეტყობინებები ##################### -->
+<div class="statehdr">F9 · შეტყობინებები</div>
+<div class="statesub">ტიპის აიქონები + დღის დაჯგუფება; უარყოფა/გაუქმება → „ალტერნატივები" რეალური action.</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შეტყობინებები — სრული</b> — ტიპის აიქონები, დღის სექციები, ალტერნატივები chip-ად.</div>
+    <div class="frame" id="notifications">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">შეტყობინებები</div></div>
+        <div class="label">დღეს</div>
+        <div class="lrow"><div class="ic" aria-label="დადასტურდა">✓</div><div style="flex:1;"><div class="nm" style="font-size:10px;">მოთხოვნა დადასტურდა</div><div class="muted">ლაშქრობა მთაწმინდაზე · 2 სთ წინ</div></div></div>
+        <div class="lrow"><div class="ic" aria-label="ახალი მოთხოვნა">⊕</div><div style="flex:1;"><div class="nm" style="font-size:10px;">ახალი მოთხოვნა შენს აქტივობაზე</div><div class="muted">დათო · ფრენბურთი · 3 სთ წინ</div></div></div>
+        <div class="lrow"><div class="ic" style="font-weight:700;" aria-label="უარყოფა">!</div><div style="flex:1;"><div class="nm" style="font-size:10px;">მოთხოვნა უარყოფილია</div><div class="muted">ღვინის დაგემოვნება · 4 სთ წინ</div><div class="r2" style="margin-top:3px;"><span class="chip">ნახე ალტერნატივები →</span></div></div></div>
+        <div class="lrow"><div class="ic" style="font-weight:700;" aria-label="გაუქმდა">⚠</div><div style="flex:1;"><div class="nm" style="font-size:10px;">ღონისძიება გაუქმდა</div><div class="muted">ღია მიკროფონის საღამო · 5 სთ წინ</div><div class="r2" style="margin-top:3px;"><span class="chip">ნახე ალტერნატივები →</span></div></div></div>
+        <div class="label">გუშინ</div>
+        <div class="lrow"><div class="ic" aria-label="ჩატი">✉</div><div style="flex:1;"><div class="nm" style="font-size:10px;">ახალი შეტყობინება ჯგუფში</div><div class="muted">ფრენბურთი</div></div></div>
+        <div class="lrow"><div class="ic" aria-label="შეფასება">★</div><div style="flex:1;"><div class="nm" style="font-size:10px;">შეაფასე გუშინდელი აქტივობა</div><div class="muted">ლაშქრობა მთაწმინდაზე</div><div class="r2" style="margin-top:3px;"><span class="chip">შეფასება →</span></div></div></div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div class="on"><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>შეტყობინებები — ადრეული (lite)</b> — იგივე ეკრანის early state (ყოფ. b-notifications): მისალმება + ვერიფიკაციის მინიშნება.</div>
+    <div class="frame" id="notifications-lite">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">შეტყობინებები</div></div>
+        <div class="lrow"><div class="ic" aria-label="მისალმება">👋</div><div style="flex:1;"><div class="nm" style="font-size:10px;">კეთილი იყოს მობრძანება!</div><div class="muted">დაიწყე აღმოჩენით · ახლახ</div></div></div>
+        <div class="lrow"><div class="ic" aria-label="ვერიფიკაცია">✦</div><div style="flex:1;"><div class="nm" style="font-size:10px;">გაიარე ვერიფიკაცია</div><div class="muted">ჯგუფურ აქტივობებში შესაერთებლად · 1 სთ წინ</div></div></div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div class="on"><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F10 — პროფილი & პარამეტრები ##################### -->
+<div class="statehdr">F10 · პროფილი & პარამეტრები</div>
+<div class="statesub">პროფილი (ვერიფიც./არავერიფ. გვერდიგვერდ); პარამეტრები; gear-იდან. „ანგარიშიდან გასვლა" → დადასტურება (ნავ-gap).</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩემი პროფილი — ვერიფიცირებული</b> — ბეჯები + ორმაგი ისტორია + ჩემი პირადი მონაწილეობა (სხვას არ უჩანს). gear → პარამეტრები.</div>
+    <div class="frame" id="profile">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">პროფილი</div><div class="r2" style="gap:6px;"><div class="ic" aria-label="პროფილის რედაქტირება">✎</div><div class="ic" aria-label="პარამეტრები">⚙</div></div></div>
+        <div style="text-align:center;padding:4px 0 2px;"><span class="avatar" style="width:58px;height:58px;display:inline-block;"></span><div class="nm" style="font-size:13px;margin-top:6px;">ნინო, 30</div><div class="muted">თბილისი · GEO/ENG</div></div>
+        <div class="r2" style="justify-content:center;gap:5px;margin:8px 0;"><span class="badge">✓ ტელეფონი</span><span class="badge">✓ ფოტო</span><span class="badge">✓ ID</span></div>
+        <div class="divider"></div>
+        <div class="label" style="margin-top:0;">რეპუტაცია</div>
+        <div class="r2" style="gap:7px;"><div class="card" style="flex:1;text-align:center;margin:0;padding:8px 4px;"><div style="font-size:14px;font-weight:700;">★ 4.9</div><div class="meta">წევრი · 18 შეხვედრა</div></div><div class="card" style="flex:1;text-align:center;margin:0;padding:8px 4px;"><div style="font-size:14px;font-weight:700;">★ 4.8</div><div class="meta">ორგანიზატ. · 12 აქტ.</div></div></div>
+        <div class="meta" style="margin-top:5px;text-align:center;">0 გამოუცხადებლობა · სანდო წევრი</div>
+        <div class="divider"></div>
+        <div class="r2" style="justify-content:space-between;"><div class="label" style="margin:0;">წინა აქტივობები</div><div class="muted" style="text-decoration:underline;">ნახე ყველა →</div></div>
+        <div class="tabs" style="margin-bottom:7px;"><div class="on">შევუერთდი</div><div>დავაორგანიზე</div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="bar m"></div><span class="star">★5</span></div><div class="meta">ლაშქრობა მთაწმინდაზე · ხვალ</div></div>
+        <div class="card"><div class="r2" style="justify-content:space-between;"><div class="bar s"></div><span class="star">★4.7</span></div><div class="meta">ფრენბურთი ვაკეში · გასულ კვირას</div></div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div class="on"><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>ჩემი პროფილი — არავერიფიცირებული</b> — თვალსაჩინო „გაიარე ვერიფიკაცია".</div>
+    <div class="frame" id="b-profile">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="t">პროფილი</div><div class="r2" style="gap:6px;"><div class="ic" aria-label="პროფილის რედაქტირება">✎</div><div class="ic" aria-label="პარამეტრები">⚙</div></div></div>
+        <div style="text-align:center;padding:4px 0 2px;"><span class="avatar" style="width:58px;height:58px;display:inline-block;"></span><div class="nm" style="font-size:13px;margin-top:6px;">სანდრო, 28</div><div class="muted">თბილისი · GEO/ENG</div></div>
+        <div class="r2" style="justify-content:center;gap:5px;margin:8px 0;"><span class="badge">ტელეფონი —</span><span class="badge">ფოტო —</span><span class="badge">ID —</span></div>
+        <div class="divider"></div>
+        <div class="statebox" style="text-align:left;"><div class="big">ანგარიში არ არის ვერიფიცირებული</div><div class="muted">საჭიროა მხოლოდ ჯგუფურ აქტივობებში შესაერთებლად. solo აღმოჩენისთვის — არა.</div></div>
+        <div class="btn solid block" style="margin-top:9px;">გაიარე ვერიფიკაცია</div>
+        <div class="divider"></div>
+        <div class="label" style="margin-top:0;">რეპუტაცია</div>
+        <div class="muted">ჯერ არ გაქვს შეფასებები — პირველი აქტივობის შემდეგ გამოჩნდება.</div>
+      </div>
+      <div class="tabbar"><div><span class="dot"></span>აღმოაჩინე</div><div><span class="dot"></span>ჩემი</div><div><span class="dot"></span>შეტყობინებები</div><div><span class="dot"></span>ჩატები</div><div class="on"><span class="dot"></span>პროფილი</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>პარამეტრები</b> — „ანგარიშიდან გასვლა" → დადასტურება.</div>
+    <div class="frame" id="settings">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">პარამეტრები</div><div class="ic ghost"></div></div>
+        <div class="r2" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;"><div style="font-size:10px;">ენა</div><div class="muted">ქართული ▾</div></div>
+        <div class="r2" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;"><div><div style="font-size:10px;">მხოლოდ ქალებისთვის</div><div class="muted" style="font-size:9px;">ჩანს მხოლოდ ქალის ანგარიშზე</div></div><div class="swt off"><i></i></div></div>
+        <div class="r2" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;"><div style="font-size:10px;">შეტყობინებები</div><div class="swt"><i></i></div></div>
+        <div class="r2" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;"><div style="font-size:10px;">საზოგადოების წესები</div><div class="muted">›</div></div>
+        <div class="r2" style="justify-content:space-between;padding:9px 0;"><div style="font-size:10px;">ანგარიშიდან გასვლა</div><div class="muted">›</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>ანგარიშიდან გასვლა — დადასტურება</b> · ნავ-gap NEW — ადრე confirm/landing არ ჰქონდა. გასვლა → ანონიმური აღმოჩენა.</div>
+    <div class="frame modal" id="signout-confirm">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">ანგარიშიდან გასვლა</div><div class="ic ghost"></div></div>
+        <div style="text-align:center;margin-top:30px;">
+          <div style="font-size:15px;font-weight:700;margin-bottom:8px;">გახვიდე ანგარიშიდან?</div>
+          <div class="muted" style="line-height:1.45;padding:0 6px;">აღმოჩენა კვლავ ხელმისაწვდომი იქნება შესვლის გარეშე. შენი ჯგუფები და ჩატები შენახული რჩება.</div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გასვლა</div><div class="btn block" style="margin-top:7px;">გაუქმება</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ##################### F11 — უსაფრთხოება / SOS · Share my plan ##################### -->
+<div class="statehdr">F11 · უსაფრთხოება — SOS · Share my plan · დაბლოკვა</div>
+<div class="statesub">cross-cutting T&S ფენა. SOS: დადასტურება → გააქტიურდა. Share my plan: კონტაქტი → გაიგზავნა (toast). დაბლოკვა: დესტრუქციული დადასტურება.</div>
+<div class="row">
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>SOS — დადასტურება</b> — ჩატიდან/day-of-დან. მინიმალური, ერთი დიდი action.</div>
+    <div class="frame modal" id="sos-confirm">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">გადაუდებელი დახმარება</div><div class="ic ghost"></div></div>
+        <div style="text-align:center;margin-top:34px;">
+          <div style="width:56px;height:56px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:.5px;margin:0 auto 12px;">SOS</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:8px;">გადაუდებელი დახმარება?</div>
+          <div class="muted" style="line-height:1.45;padding:0 6px;">SOS დარეკავს 112-ზე და ჯგუფურ ჩატში გააგზავნის შენს ადგილმდებარეობას.</div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn solid block" style="padding:13px;font-size:13px;">დარეკე 112-ს და შეატყობინე ჯგუფს</div><div class="btn block" style="margin-top:7px;">გაუქმება</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>SOS — გააქტიურდა</b> — 112-ზე დარეკვა + მდებარეობა გაიგზავნა. „ცრუ განგაში" → უბრუნდება ჩატს/day-of-ს.</div>
+    <div class="frame modal" id="sos-active">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">SOS გააქტიურდა</div><div class="ic ghost"></div></div>
+        <div style="text-align:center;margin-top:26px;">
+          <div style="width:54px;height:54px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin:0 auto 12px;">SOS</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:11px;">ხდება დარეკვა 112-ზე…</div>
+        </div>
+        <div class="card"><div class="r2" style="gap:8px;"><div class="iconbtn ok">✓</div><div class="meta">მდებარეობა გაეგზავნა ჯგუფურ ჩატს</div></div></div>
+        <div class="card"><div class="r2" style="gap:8px;"><div class="spinner" style="width:18px;height:18px;margin:0;"></div><div class="meta">112-თან დაკავშირება…</div></div></div>
+      </div>
+      <div class="sticky"><div class="btn block">გაუქმება — ცრუ განგაში</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>SOS — გაგზავნა ვერ მოხერხდა</b> · punch-list — ნაკლული fail-state. ლოკაცია ვერ გაიგზავნა → პირდაპირ დარეკვა / ხელახლა (ჩიხის გარეშე).</div>
+    <div class="frame modal" id="sos-fail">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">SOS</div><div class="ic ghost"></div></div>
+        <div style="text-align:center;margin-top:26px;">
+          <div style="width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin:0 auto 12px;">!</div>
+          <div style="font-size:15px;font-weight:700;margin-bottom:9px;">მდებარეობა ვერ გაიგზავნა</div>
+          <div class="muted" style="line-height:1.45;padding:0 6px;">ინტერნეტი სუსტია. 112-ზე დარეკვა მაინც შეგიძლია პირდაპირ.</div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn solid block" style="padding:13px;font-size:13px;">დარეკე 112-ს პირდაპირ</div><div class="btn block" style="margin-top:7px;">ხელახლა ცადე გაგზავნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>Share my plan — კონტაქტის არჩევა</b> — T&S layer-4. day-of-დან.</div>
+    <div class="frame modal" id="share-plan">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">Share my plan</div><div class="ic ghost"></div></div>
+        <div class="muted">აირჩიე სანდო კონტაქტი — გავუგზავნით სად ხარ, ვისთან და როდის.</div>
+        <div class="card" style="margin-top:8px;"><div class="nm" style="font-size:11px;">ლაშქრობა მთაწმინდაზე</div><div class="meta">ხვალ · 10:00 · მთაწმინდა · 12 მონაწილე</div></div>
+        <div class="label">სანდო კონტაქტი</div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">დედა</div><div class="mt">+995 555 …</div></div><div class="swt off"><i></i></div></div>
+        <div class="member"><span class="avatar"></span><div style="flex:1;"><div class="nm">ნათია — და</div><div class="mt">+995 599 …</div></div><div class="swt off"><i></i></div></div>
+        <div class="muted" style="text-decoration:underline;margin-top:6px;">+ ახალი კონტაქტის დამატება</div>
+      </div>
+      <div class="sticky"><div class="btn solid block">გაგზავნა</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="pg">PAGE</span> <b>Share my plan — გაიგზავნა (toast)</b> — წარმატების უკუკავშირი day-of-ზე.</div>
+    <div class="frame" id="share-plan-sent">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="უკან">‹</div><div class="t">აქტივობა</div><div class="sos" role="button" aria-label="გადაუდებელი დახმარება — SOS">SOS</div></div>
+        <div class="statebox"><div class="big">✓ შენ მიდიხარ</div><div class="muted">ლაშქრობა მთაწმინდაზე · ხვალ · 10:00</div></div>
+        <div class="btn solid block" style="margin-top:9px;">Share my plan</div>
+        <div class="btn block" style="margin-top:6px;">მისამართი / რუკა</div>
+        <div class="btn block" style="margin-top:6px;">ჯგუფური ჩატის გახსნა</div>
+      </div>
+      <div class="toast">✓ გეგმა გაეგზავნა: დედა</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap"><span class="md">MODAL</span> <b>დაბლოკვა — დადასტურება</b> — დესტრუქციული; გასაჩივრება/დაბლოკვის ფურცლიდან.</div>
+    <div class="frame modal" id="block-confirm">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scroll">
+        <div class="topbar"><div class="ic" aria-label="დახურვა">✕</div><div class="t">დაბლოკვა</div><div class="ic ghost"></div></div>
+        <div style="text-align:center;margin-top:28px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 11px;">⊘</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:8px;">დაბლოკო ანა?</div>
+          <div class="muted" style="line-height:1.45;padding:0 6px;">ის ვეღარ დაგინახავს და ვეღარ მოგწერს. ამის შეცვლა მოგვიანებით პარამეტრებიდან შეგიძლია.</div>
+        </div>
+      </div>
+      <div class="sticky"><div class="btn solid block">დაბლოკვა</div><div class="btn block" style="margin-top:7px;">გაუქმება</div></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
