@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX პრომტების ბიბლიოთეკა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6; --ink:#191E29; --ink-soft:#3C4252; --muted:#6E7585;
+    --line:#DFD9CC; --blue:#2C57C4; --blue-soft:#E7EDFB; --coral:#CE4B33;
+    --green:#2F7D5B; --code-bg:#1B2231;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Noto Sans Georgian',system-ui,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;}
+
+  header.hero{border-bottom:1px solid var(--line);padding:54px 0 38px;}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 14px;}
+  h1{font-family:'Noto Serif Georgian',serif;font-size:clamp(28px,5.5vw,42px);line-height:1.12;margin:0 0 14px;}
+  .lede{font-size:17.5px;color:var(--ink-soft);max-width:620px;margin:0;}
+
+  .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:24px;font-size:12.5px;color:var(--muted);}
+  .flowline b{background:var(--blue);color:#fff;border-radius:6px;padding:3px 9px;font-weight:700;font-size:12px;}
+  .flowline span{color:#fff;background:#9AA0AD;border-radius:6px;padding:3px 9px;font-weight:600;font-size:12px;}
+  .flowline i{color:var(--muted);font-style:normal;}
+
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+  .toc a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink-soft);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;}
+  .toc a:hover{border-color:var(--blue);color:var(--blue);}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;margin:26px 0;scroll-margin-top:20px;}
+  .ctitle{display:flex;align-items:center;gap:12px;margin:0 0 4px;}
+  .cnum{font-family:'Noto Serif Georgian',serif;font-weight:700;color:#fff;background:var(--blue);
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:16px;}
+  .ctitle h2{font-size:20px;font-weight:700;margin:0;line-height:1.25;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 16px;}
+  .meta span{font-size:13.5px;color:var(--ink-soft);}
+  .meta b{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:700;display:block;}
+  .where{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:700;
+    font-size:12px;border-radius:6px;padding:2px 9px;}
+
+  .promptbox{position:relative;background:var(--code-bg);border-radius:12px;padding:18px;margin-top:6px;}
+  .promptbox pre{
+    margin:0;white-space:pre-wrap;word-wrap:break-word;color:#E5E9F2;
+    font-family:'Noto Sans Georgian','JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;
+    max-height:300px;overflow:auto;
+  }
+  .copybtn{
+    position:absolute;top:12px;right:12px;background:#2C57C4;color:#fff;border:none;
+    border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:background .15s;
+  }
+  .copybtn:hover{background:#1E429E;}
+  .copybtn.done{background:var(--green);}
+  .hint{font-size:12.5px;color:var(--muted);margin:10px 0 0;}
+
+  footer{padding:36px 0 64px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:30px;}
+  @media(max-width:560px){.copybtn{position:static;margin-bottom:12px;}}
+
+  /* ===== Part II — Journey & Reports ===== */
+  .partbreak{margin:56px 0 10px;padding:32px 28px;border-radius:18px;
+    background:linear-gradient(135deg,#191E29,#23304d);color:#fff;scroll-margin-top:20px;}
+  .partbreak .pb-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9FB2E6;font-weight:700;margin:0 0 10px;}
+  .partbreak h2{font-family:'Noto Serif Georgian',serif;font-size:clamp(22px,4vw,31px);margin:0 0 10px;color:#fff;line-height:1.16;}
+  .partbreak p{margin:0;color:#C9D2E6;font-size:15.5px;max-width:660px;line-height:1.6;}
+
+  /* timeline */
+  .timeline{margin:26px 0 10px;}
+  .tphase{position:relative;padding:0 0 4px 36px;margin:0 0 20px;border-left:2px solid var(--line);}
+  .tphase:last-child{border-left-color:transparent;padding-bottom:0;}
+  .tphase .tdot{position:absolute;left:-10px;top:1px;width:18px;height:18px;border-radius:50%;
+    background:var(--blue);border:4px solid var(--paper);}
+  .tphase.fig .tdot{background:var(--coral);}
+  .tphase .tnum{font-family:'Noto Serif Georgian',serif;font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;}
+  .tphase.fig .tnum{color:var(--coral);}
+  .tphase h3{font-size:17px;font-weight:700;margin:2px 0 5px;line-height:1.3;}
+  .tphase p{margin:0 0 7px;font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+  .tmeta{display:flex;flex-wrap:wrap;gap:6px;}
+  .tmeta .tt{font-size:11px;font-weight:600;background:var(--blue-soft);color:var(--blue);border-radius:5px;padding:2px 8px;}
+  .tmeta .tw{font-size:11px;font-weight:600;background:#EFEDE5;color:var(--ink-soft);border-radius:5px;padding:2px 8px;}
+
+  /* group / sub headers */
+  .grouphd{margin:38px 0 6px;font-family:'Noto Serif Georgian',serif;font-size:20px;font-weight:700;
+    border-bottom:2px solid var(--line);padding-bottom:9px;}
+  .grouphd small{display:block;font-family:'Noto Sans Georgian',sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin-top:4px;letter-spacing:0;}
+  .tag-proj{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    background:#EDE6F5;color:#6B4E9E;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle;}
+
+  /* report card */
+  .report{background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:14px;
+    padding:22px 24px 12px;margin:20px 0;scroll-margin-top:20px;}
+  .report .rhd{display:flex;align-items:flex-start;gap:12px;margin-bottom:4px;}
+  .report .ricon{flex:none;width:34px;height:34px;border-radius:9px;background:#FBE8E3;color:var(--coral);
+    display:grid;place-items:center;font-weight:700;font-family:'Noto Serif Georgian',serif;font-size:15px;}
+  .report h3{font-size:18px;font-weight:700;margin:0;line-height:1.28;}
+  .report .rsrc{font-size:12.5px;color:var(--muted);margin:3px 0 0;}
+  .report .rsum{background:#FBE8E3;border-radius:10px;padding:12px 16px;margin:14px 0 16px;font-size:14.5px;color:#7a2f1f;line-height:1.55;}
+  .report h4{font-size:15px;font-weight:700;margin:18px 0 7px;color:var(--ink);}
+  .report h4.keep{color:var(--green);}
+  .report p{margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  .report ul{margin:0 0 14px;padding-left:0;list-style:none;}
+  .report li{position:relative;padding:4px 0 4px 22px;font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+  .report li:before{content:"";position:absolute;left:3px;top:13px;width:7px;height:7px;background:var(--coral);border-radius:2px;transform:rotate(45deg);}
+  .report ul.keeplist li:before{background:var(--green);}
+  .report blockquote{margin:10px 0 14px;padding:11px 16px;background:#F2EFE7;border-radius:8px;font-size:13.8px;color:var(--ink-soft);border-left:3px solid var(--blue);line-height:1.55;}
+  .report code{background:#EEEAE0;padding:1px 5px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+
+  /* synthesis box */
+  .synth{background:var(--blue-soft);border-radius:14px;padding:22px 24px 12px;margin:20px 0;}
+  .synth h3{margin:0 0 4px;font-size:18px;color:var(--blue);}
+  .synth p{margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);}
+  .synth ol{margin:0 0 6px;padding-left:22px;}
+  .synth li{padding:5px 0;font-size:14.5px;color:var(--ink);line-height:1.5;}
+  .synth li b{color:var(--ink);}
+
+  /* ===== Head · Method / Brainstorm (north-star) ===== */
+  .method{margin:34px 0 8px;scroll-margin-top:20px;}
+  .m-hero{background:linear-gradient(135deg,#143036,#1d5054);color:#fff;border-radius:18px 18px 0 0;padding:32px 30px 28px;}
+  .m-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#86CBC8;font-weight:700;margin:0 0 11px;}
+  .m-hero h2{font-family:'Noto Serif Georgian',serif;font-size:clamp(23px,4.2vw,33px);margin:0 0 12px;color:#fff;line-height:1.14;}
+  .m-hero p{margin:0;color:#CFE6E4;font-size:15.5px;max-width:690px;line-height:1.62;}
+  .m-body{background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;padding:4px 28px 20px;}
+  .m-block{padding:20px 0;border-bottom:1px solid var(--line);}
+  .m-block:last-child{border-bottom:none;}
+  .m-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
+  .m-kicker .mk-no{flex:none;width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;
+    font-family:'Noto Serif Georgian',serif;font-weight:700;font-size:12.5px;display:grid;place-items:center;}
+  .m-block h3{font-size:18px;font-weight:700;margin:0;line-height:1.3;}
+  .m-block p{margin:0 0 12px;font-size:14.7px;color:var(--ink-soft);line-height:1.62;}
+  .m-list{margin:0;padding:0;list-style:none;counter-reset:ml;}
+  .m-list li{position:relative;padding:8px 0 8px 34px;font-size:14.7px;color:var(--ink-soft);line-height:1.55;border-bottom:1px dashed #ECE7DB;}
+  .m-list li:last-child{border-bottom:none;}
+  .m-list li:before{counter-increment:ml;content:counter(ml);position:absolute;left:0;top:8px;
+    width:22px;height:22px;border-radius:6px;background:var(--blue-soft);color:var(--blue);
+    font-family:'Noto Serif Georgian',serif;font-weight:700;font-size:12px;display:grid;place-items:center;}
+  .m-list li b{color:var(--ink);}
+  .m-claude{background:#FBF1ED;border:1px solid #F1D9D1;border-radius:14px;padding:18px 20px 12px;}
+  .m-claude .mk-no{background:var(--coral);}
+  .m-claude .m-list li:before{background:#F6DDD4;color:var(--coral);}
+  .m-claude .m-list li{border-bottom-color:#F1DED6;}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    border-radius:4px;padding:1px 6px;margin-right:5px;vertical-align:1px;}
+  .tag.fact{background:#E1EFE7;color:var(--green);}
+  .tag.assum{background:#EFEAD9;color:#8A6D1E;}
+  .m-loop{background:var(--blue-soft);border-radius:14px;padding:16px 22px;}
+  .m-loop ol{margin:0;padding:0;list-style:none;counter-reset:lp;}
+  .m-loop li{position:relative;padding:6px 0 6px 32px;font-size:14.7px;color:var(--ink);line-height:1.5;}
+  .m-loop li:before{counter-increment:lp;content:counter(lp);position:absolute;left:0;top:6px;
+    width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:11.5px;display:grid;place-items:center;}
+  .m-loop li b{color:var(--ink);}
+  .m-open ul{margin:0;padding:0;list-style:none;}
+  .m-open li{position:relative;padding:6px 0 6px 24px;font-size:14.5px;color:var(--ink-soft);line-height:1.56;}
+  .m-open li:before{content:"?";position:absolute;left:4px;top:6px;color:var(--coral);font-weight:700;}
+  .m-cont{margin:14px 0 0;font-size:14px;color:var(--muted);font-style:italic;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">სამუშაო ნაკრები</p>
+    <h1>UX პრომტების ბიბლიოთეკა</h1>
+    <p class="lede">ყველა პრომტი სწორი თანმიმდევრობით — პროექტის დასაწყისიდან ჩაბარებამდე. თითო თავისი დანიშნულებით, სად გასაშვებად და კოპირების ღილაკით. ცარიელი [ფრჩხილები] შენი მასალით შეავსე.</p>
+
+    <div class="flowline">
+      <b>ბრიფი</b><i>→</i><b>Persona</b><i>→</i><b>Journey Map</b><i>→</i><b>Sitemap</b><i>→</i><b>User Flow</b><i>→</i><b>Wireframes</b><i>→</i><span>კონკურენტები</span><i>→</i><span>აუდიტი</span><i>→</i><span>red-team</span><i>→</i><span>UX-copy</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#method" style="background:#1d5054;color:#fff;border-color:#1d5054;">0 · მეთოდი &amp; brainstorm</a>
+      <a href="#p1">1 · ბრიფი</a>
+      <a href="#p2">2 · Persona</a>
+      <a href="#p3">3 · Journey Map</a>
+      <a href="#p4">4 · Sitemap</a>
+      <a href="#p5">5 · User Flow</a>
+      <a href="#p6">6 · Wireframe</a>
+      <a href="#p7">7 · კონკურენტები (Cowork)</a>
+      <a href="#p8">8 · FigJam მუდბორდი</a>
+      <a href="#p9">9 · Meetup + აუდიტი</a>
+      <a href="#p10">10 · Red-team აგენტი</a>
+      <a href="#p11">11 · UX-copy</a>
+      <a href="#p12" style="border-color:var(--coral);color:var(--coral);">12 · Wireframe → Figma</a>
+      <a href="#p13">13 · UI ეკრანები (HTML)</a>
+      <a href="#p14">14 · UI-Kit (HTML)</a>
+      <a href="#p15">15 · UI-Kit → Figma (გეგმა)</a>
+      <a href="#p16">16 · UI-Kit → Figma (აგება)</a>
+      <a href="#p17">17 · UI ეკრანები → Figma</a>
+      <a href="#p18">18 · Re-verify + აუდიტი (A/B/C)</a>
+      <a href="#part2" style="background:#191E29;color:#fff;border-color:#191E29;">★ ნაწილი II — გზა</a>
+      <a href="#proj-prompts" style="border-color:#6B4E9E;color:#6B4E9E;">გასვლის პრომტები</a>
+      <a href="#reports" style="border-color:var(--coral);color:var(--coral);">რეტროსპექტივები</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 0 · METHOD / BRAINSTORM (head) -->
+  <section class="method" id="method">
+    <div class="m-hero">
+      <p class="m-eyebrow">From project to method · working doc</p>
+      <h2>პროექტიდან → მრავალჯერად მეთოდამდე</h2>
+      <p>ეს სექცია არ არის პრომტი. ეს არის ამ პროექტის გაკვეთილების სამუშაო სივრცე — რა გავიარე დასაწყისიდან ჩაბარებამდე, რა შემეშალა, და როგორ ვაქცევ ამ ყველაფერს ერთიან, მრავალჯერად მეთოდად მომავალი პროექტებისთვის. ცოცხალი დოკუმენტია — აქედან ვიწყებ მსჯელობასა და brainstorm-ს.</p>
+    </div>
+
+    <div class="m-body">
+
+      <!-- A · why -->
+      <div class="m-block">
+        <div class="m-kicker"><span class="mk-no">A</span><h3>რას ვაშენებ და რატომ</h3></div>
+        <p>ამ პროექტს ბევრი საათი, ბევრი პრომტი და ბევრი შესწორება დასჭირდა. ჩემი დასკვნა მარტივია: <b>იგივე — ან უკეთესი — შედეგი მიიღწეოდა გაცილებით ნაკლები პრომტითა და შესწორებით.</b> ამიტომ მინდა ეს პროექტი გავხადო პრაქტიკული გაკვეთილი: ყველა არსებული ფაილის ანალიზით ავაგო სრული, მრავალჯერადი მეთოდი — ახალი იდეა ან შეკვეთა რომ მოვა, მთელი პროცესი მარტივად და სწრაფად გავიარო, და არა ნულიდან.</p>
+      </div>
+
+      <!-- B · my principles -->
+      <div class="m-block">
+        <div class="m-kicker"><span class="mk-no">B</span><h3>ჩემი პრინციპები — როგორი უნდა იყოს კარგი პრომტი (draft)</h3></div>
+        <ol class="m-list">
+          <li><b>მარტივი, მოკლე, კონკრეტული.</b> გრძელი, ყოვლისმომცველი პრომტი ავტომატურად კარგი არ არის.</li>
+          <li><b>კრიტიკული პარტნიორი.</b> ნუ დამეთანხმება ყველაფერზე — გააკრიტიკოს ჩემი აზრი და მოთხოვნა, და აუცილებლად დასვას დამაზუსტებელი კითხვები.</li>
+          <li><b>Sample-first („1 of 10").</b> სანამ 10-ს გააკეთებს, წინასწარ მაჩვენოს 1 ნიმუში / preview; თუ პირველი სწორია, დანარჩენი 9-იც ვიცი როგორი იქნება.</li>
+          <li><b>Alignment პრომტსა და შესრულებას შორის.</b> visual alignment, ვიზუალიზაცია, მიზნის დახვეწა, ტექნიკურ დეტალებზე შეთანხმება, ვიზუალების preview — სანამ აგენტი მუშაობას დაიწყებს.</li>
+          <li><b>დიდი task → workflow.</b> orchestrator და მისი აგენტები, და არა ერთი დიდი ხელით-დაწერილი პრომტი.</li>
+        </ol>
+      </div>
+
+      <!-- C · Claude's recommendations -->
+      <div class="m-block">
+        <div class="m-claude">
+          <div class="m-kicker"><span class="mk-no">C</span><h3>Claude-ის რეკომენდაციები — რა გავაკეთებდი სხვაგვარად</h3></div>
+          <p>დაფუძნებული კონკრეტულად <b>ამ პროექტის</b> მტკიცებულებებზე. <span class="tag fact">fact</span> = რეალურად მოხდა ამ პროექტში; <span class="tag assum">assumption</span> = ჩემი პრინციპული ვარაუდი.</p>
+          <ol class="m-list">
+            <li><span class="tag fact">fact</span> <b>სტრუქტურა დააფიქსირე მასობრივ აგებამდე.</b> wireframe-ები ჯერ state-ზე აიგო (A/B/C/D, 52 ეკრანი), მერე flow-ზე გადაკეთდა (F1–F11, ~69) — და ~21 დოკუმენტი ხელახლა დასასინქრონებელი გახდა. IA 1–2 ეკრანზე უნდა შემოწმდეს, სანამ 50-ს დახატავ. ეს შენივე „1 of 10"-ია, ოღონდ სტრუქტურაზე.</li>
+            <li><span class="tag fact">fact</span> <b>Exemplar-first — ნაგულისხმევად, არა გამონაკლისად.</b> hi-fi ორჯერ აიგო: JS-generated ვერსია მთლიანად superseded გახდა hand-authored-ით. ერთი ეკრანის owner-approval ამ throwaway-ს აიცილებდა.</li>
+            <li><span class="tag fact">fact</span> <b>Foundational გადაწყვეტილებები front-load.</b> რამდენიმე „locked decision" სინამდვილეში გვიან დაიბლოკა (flat feed, close-out, ბრენდის ფერი) — გვიანი lock = rework. ენა, ფერი, IA, feed-მოდელი თავიდანვე გადაწყდეს.</li>
+            <li><span class="tag fact">fact</span> <b>Production-ხელსაწყო თავიდანვე აირჩიე.</b> JS-string-helper-ით აგება → hand-authored-ზე გადაკეთდა; Figma-ში ხელით-კოდირება lossy-ა იმპორტთან შედარებით. (შენი წესი ძალაშია: html.to.design = მხოლოდ შენი ნებართვით.)</li>
+            <li><span class="tag fact">fact</span> <b>გადაუმოწმებელ ნაბიჯზე ნუ დააშენებ.</b> gemini-თარგმანებს ხელახალი ვერიფიკაცია დასჭირდა. verify-ის საზომი იყოს design quality + owner's eye, და არა technical proxy (მაგ. „contrast pass").</li>
+            <li><span class="tag assum">assumption</span> <b>Workflow ≠ alignment-ის ჩანაცვლება.</b> მცდარ goal-ზე გაშვებული workflow მცდარ შედეგს უფრო სწრაფად და მასშტაბურად აწარმოებს. ჯერ alignment + exemplar, მერე workflow scale-ისთვის. პატარა / exploratory task — interactive ჯობია.</li>
+          </ol>
+          <p style="margin-top:14px;"><b>ორი დაზუსტება შენს პრინციპებზე — კრიტიკულად (რადგან კრიტიკული პარტნიორი გინდა):</b></p>
+          <p>• <b>„მოკლე vs სრული" დაძაბულობა.</b> პრომტი იყოს მოკლე — მაგრამ სიზუსტე ინტერაქციაში გადადის (კითხვები, preview, alignment), არა გრძელ ტექსტში. ფორმულა: <b>მოკლე პრომტი + ძლიერი პროტოკოლი</b>, და არა „სრულყოფილი გრძელი პრომტი".</p>
+          <p style="margin-bottom:2px;">• <b>„არასოდეს დამეთანხმოს" → „დაასაბუთოს უთანხმოება".</b> რეფლექსური წინააღმდეგობა ისეთივე საზიანოა, როგორც sycophancy — მინდა challenge მტკიცებულებით, და არა კამათი კამათისთვის.</p>
+        </div>
+      </div>
+
+      <!-- D · the loop -->
+      <div class="m-block">
+        <div class="m-kicker"><span class="mk-no">D</span><h3>ერთიანი ჩარჩო — Align → Preview → Lock → Scale</h3></div>
+        <div class="m-loop">
+          <ol>
+            <li><b>FRAME</b> — მოკლე პრომტი: მიზანი + შეზღუდვები + „მზადაა"-ს კრიტერიუმი.</li>
+            <li><b>CHALLENGE</b> — Claude სვამს კითხვებს, აჩენს რისკებს, ასაბუთებს უთანხმოებას, გვთავაზობს ვარიანტებს.</li>
+            <li><b>ALIGN</b> — ვთანხმდებით scope-ზე, tech-ზე და ვიზუალურ მიმართულებაზე.</li>
+            <li><b>PREVIEW („1 of 10")</b> — ერთი slice / ეკრანი / ნიმუში; owner ამოწმებს თვალით.</li>
+            <li><b>LOCK</b> — გადაწყვეტილება იწერება და ხდება constraint.</li>
+            <li><b>SCALE</b> — workflow + orchestrator დანარჩენ „9"-ზე.</li>
+            <li><b>VERIFY</b> — locked exemplar-თან და owner-review-ით (არა technical proxy).</li>
+            <li><b>CAPTURE</b> — გაკვეთილი ბრუნდება ამ მეთოდში / memory-ში.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- E · open questions -->
+      <div class="m-block">
+        <div class="m-kicker"><span class="mk-no">E</span><h3>ღია კითხვები / brainstorm — parking lot</h3></div>
+        <div class="m-open">
+          <ul>
+            <li>რა მეტრიკით გავზომოთ „უკეთესი შედეგი ნაკლები პრომტით"? (პრომტების რაოდენობა · შესწორებების რაოდენობა · throwaway-ის %)</li>
+            <li>რომელი ფაზა იმსახურებს workflow-ს და რომელი — interactive მუშაობას?</li>
+            <li>„preview / visual alignment" კონკრეტულად როგორ გამოიყურება თითო ფაზაში (brief · persona · wireframe · hi-fi)?</li>
+            <li>მეთოდის საბოლოო ფორმატი: checklist · template-prompts · phase-gates · თუ სამივეს ნაზავი?</li>
+            <li>… (ჩაამატე შენი აზრები აქ)</li>
+          </ul>
+          <p class="m-cont">↳ აქედან ვაგრძელებთ მსჯელობას შემდეგ სესიაში.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 1 BRIEF -->
+  <section class="card" id="p1">
+    <div class="ctitle"><span class="cnum">1</span><h2>Product Design Brief</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>პროექტის ფუნდამენტი — პრობლემა, აუდიტორია, MVP ფუნქციები. ყველაფერი აქედან გამომდინარეობს.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც Product Designer. ჩემი პროდუქტის იდეაა: [ჩასვი იდეა — მაგ. საქართველოში ღონისძიებების/აქტივობების აღმოჩენისა და დასწრების აპი].
+
+მომიმზადე მოკლე Product Design brief ქართულად.
+იფიქრე პირველ ვერსიაზე, MVP-ზე. არ დაამატო ზედმეტად ბევრი ფუნქცია.
+გაითვალისწინე ადგილობრივი კონტექსტი: [ვინ არის მომხმარებელი ლოკალურად — მაგ. ქართველი, რომელიც აქტივობას ეძებს, ან ტურისტი].
+
+გამოიყენე ეს სტრუქტურა:
+1. პრობლემა
+2. სამიზნე აუდიტორია
+3. მთავარი use case
+4. 3-5 ძირითადი ფუნქცია
+5. წარმატების მეტრიკები
+6. რისკები და ვარაუდები
+
+ენა იყოს მარტივი, კონკრეტული და არა ზედმეტად ოფიციალური. შემიქმენი ჩემს პროდუქტზე მორგებული ბრიფი. მაქს ფუნქციები: 3-5.</pre>
+    </div>
+  </section>
+
+  <!-- 2 PERSONA -->
+  <section class="card" id="p2">
+    <div class="ctitle"><span class="cnum">2</span><h2>2 User Persona</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>2 რეალისტური მომხმარებლის პორტრეტი — ვისთვის ვაკეთებ. ხდება „მსაჯული" ყველა შემდეგი გადაწყვეტილების.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც UX Researcher. ჩემი პროდუქტის ბრიფია: [ჩასვი ბრიფი].
+
+შემიქმენი 2 რეალისტური User Persona ქართულად. თითო Persona-ში ჩასვი:
+- კონტექსტი
+- მიზნები
+- ბარიერები
+- ქცევა
+- მოტივაცია
+- ერთი ფრაზა (პირდაპირი ციტატა მისი სიტყვებით)
+- 3 დიზაინზე გავლენა (რას ნიშნავს ეს Persona ჩემი დიზაინისთვის)
+
+არ დაწერო ზოგადი ფრაზები. გამოიყენე რეალისტური ქცევა, კონკრეტული კონტექსტი და ნამდვილი პრობლემები.</pre>
+    </div>
+  </section>
+
+  <!-- 3 JOURNEY MAP -->
+  <section class="card" id="p3">
+    <div class="ctitle"><span class="cnum">3</span><h2>User Journey Map</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>მომხმარებლის მთლიანი მოგზაურობა ცხრილად — Pain Points, Opportunities და Emotion Curve. გიჩვენებს სად იმუშაო.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც Senior UX Researcher და Product Designer.
+მოცემული Persona-სთვის შექმენი სრულფასოვანი User Journey Map.
+გამოიყენე Journey Map-ის სტანდარტული სტრუქტურა და არა Flowchart, Mind Map ან Process Tree.
+
+Journey Map უნდა იყოს ჰორიზონტალური ცხრილი, სადაც:
+- სვეტები = მომხმარებლის Journey-ის ეტაპები
+- მწკრივები =
+  მომხმარებლის მიზანი (Goal)
+  მოქმედებები (Actions)
+  ფიქრები (Thoughts)
+  ემოციები (Emotions)
+  Pain Points
+  Opportunities
+
+თითო ეტაპზე:
+- აღწერე რეალისტური ქცევა (კონკრეტული, არა ზოგადი)
+- აჩვენე რას ფიქრობს და რას გრძნობს მომხმარებელი
+- გამოკვეთე რეალური Pain Point
+- Pain Point-იდან გამომდინარე შემომთავაზე Opportunity
+
+დამატებით:
+- შექმენი Emotion Curve — რომელ ეტაპზე იზრდება და მცირდება ემოციური დაძაბულობა
+- Opportunity-ები პირდაპირ უკავშირდებოდეს Pain Point-ებს
+- იფიქრე როგორც გამოცდილმა UX Researcher-მა, არა როგორც AI-მ, რომელიც ზოგად პასუხებს წერს
+
+დაბრუნების ფორმატი:
+1. Persona Summary
+2. User Journey Map (Markdown Table)
+3. მთავარი Pain Points
+4. მთავარი Product Opportunities
+5. Emotion Curve Analysis
+
+Persona:
+[ჩასვი Persona]
+
+არ დაწერო ზოგადი ფრაზები, როგორიცაა „სურს კარგი გამოცდილება" ან „უჭირს არჩევანის გაკეთება". გამოიყენე რეალისტური ქცევა, კონტექსტი და კონკრეტული პრობლემები.</pre>
+    </div>
+  </section>
+
+  <!-- 4 SITEMAP -->
+  <section class="card" id="p4">
+    <div class="ctitle"><span class="cnum">4</span><h2>Sitemap-ის შექმნა</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>პროდუქტის სტრუქტურა — 5-7 მთავარი სექცია, მსჯელობით და თვითკრიტიკით.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც ინფორმაციული არქიტექტორი. ჩემი პროდუქტის ბრიფია: [ბრიფი], მთავარი Persona არის: [Persona].
+
+ამოცანა: ერთად შევქმნათ პროდუქტის Sitemap 5-7 მთავარ სექციად.
+
+იმუშავე მკაცრად ამ ეტაპებით და არ გადახვიდე შემდეგ ეტაპზე ჩემი თანხმობის გარეშე:
+
+ეტაპი 1 — ანალიზი და მსჯელობა (Sitemap-ის გარეშე).
+ამ ეტაპზე Sitemap-ს ჯერ არ ქმნი. ჩამოწერე:
+- რა მთავარი ამოცანები აქვს მომხმარებელს ბრიფიდან და Persona-დან გამომდინარე;
+- სტრუქტურის 2-3 შესაძლო მიმართულება (მაგ. ამოცანებზე აგებული vs კონტენტის ტიპებზე აგებული) — თითოეულის პლუსები და მინუსები მარტივი ენით;
+- შენი რეკომენდაცია — რომელ მიმართულებას ირჩევ და რატომ;
+- ყველა კითხვა, რაც გაგიჩნდა — თუ ბრიფში ინფორმაცია აკლია, დამისვი.
+ახსენი ყველაფერი ძალიან მარტივად და მოკლედ. დაელოდე ჩემს თანხმობას.
+
+ეტაპი 2 — გენერაცია.
+შეთანხმების შემდეგ შექმენი Sitemap-ის პირველი ვერსია: 5-7 მთავარი სექცია, თითოეულზე მიუთითე მისი მიზანი და რატომ სჭირდება მომხმარებელს.
+
+ეტაპი 3 — თვითკრიტიკის 3 რაუნდი.
+თითო რაუნდში: (1) შეაფასე კრიტიკულად — Persona თავის მთავარ ამოცანას 2-3 გადასვლით ასრულებს? ხომ არ არის ორი სექცია რეალურად ერთი და გაერთიანება სჭირდება? ხომ არ არის სექცია, რომელიც ბრიფიდან არ გამომდინარეობს? სახელები გასაგებია ჩვეულებრივი მომხმარებლისთვის? (2) ჩამოწერე პრობლემები ღიად; თუ ვერ იპოვე — უფრო მკაცრად შეხედე, წარმოიდგინე სხვისი ნამუშევარია. (3) გაასწორე და აჩვენე განახლებული ვერსია.
+ბოლოს მომეცი ფინალური Sitemap და მოკლე ჩამონათვალი — რა შეიცვალა კრიტიკის შედეგად და რატომ.
+
+შეზღუდვა: არ დაამატო სექცია ან ფუნქცია, რომელიც ბრიფიდან და Persona-დან არ გამომდინარეობს.</pre>
+    </div>
+  </section>
+
+  <!-- 5 USER FLOW -->
+  <section class="card" id="p5">
+    <div class="ctitle"><span class="cnum">5</span><h2>User Flow-ის შექმნა</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ერთი მთავარი ამოცანის სრული გზა ნაბიჯ-ნაბიჯ, გამონაკლისებით, ტექსტი + Mermaid.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork / FigJam</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც გამოცდილი UX დიზაინერი. ქვემოთ გაძლევ პროექტის უკვე დამუშავებულ მასალებს:
+
+BRIEF: [ჩასვი ბრიფი]
+USER PERSONA: [ჩასვი Persona]
+JOURNEY MAP: [ჩასვი შესაბამისი ეტაპი, პრობლემა და შესაძლებლობა]
+SITEMAP: [ჩასვი პროდუქტის სტრუქტურა]
+მთავარი ამოცანა: [რა უნდა შეასრულოს მომხმარებელმა?]
+
+ამოცანა: ერთად შევქმნათ ერთი დეტალური User Flow.
+
+იმუშავე მკაცრად ამ ეტაპებით და არ გადახვიდე შემდეგ ეტაპზე ჩემი თანხმობის გარეშე:
+
+ეტაპი 1 — ანალიზი და მსჯელობა (Flow-ს გარეშე).
+ამ ეტაპზე Flow-ს ჯერ არ ქმნი. ჩამოწერე:
+- სად იწყება მომხმარებლის გზა და რა არის მოქმედების გამომწვევი მიზეზი;
+- გზის 2-3 შესაძლო ვარიანტი (მაგ. მოკლე გზა ნაკლები ნაბიჯით vs დაცული გზა დადასტურებებით) — პლუს-მინუსებით;
+- რომელი არჩევანის წერტილები და გამონაკლისი შემთხვევები გესახება და რატომ;
+- შენი რეკომენდაცია — რომელ ვარიანტს ირჩევ და რატომ;
+- ყველა კითხვა, თუ ინფორმაცია აკლია ან ეწინააღმდეგება ერთმანეთს.
+ახსენი მარტივად და მოკლედ. დაელოდე ჩემს თანხმობას.
+
+ეტაპი 2 — გენერაცია.
+შეთანხმების შემდეგ შექმენი Flow-ს პირველი ვერსია. აჩვენე: საწყისი წერტილი, მოქმედების გამომწვევი მიზეზი, ნაბიჯები, არჩევანის წერტილები, მინიმუმ 2 გამონაკლისი შემთხვევა და წარმატებული დასასრული. თითო ნაბიჯთან მიუთითე მომხმარებლის მიზანი და სისტემის პასუხი.
+
+ეტაპი 3 — თვითკრიტიკის 3 რაუნდი.
+თითო რაუნდში: (1) შეაფასე კრიტიკულად — არის ზედმეტი ნაბიჯი? აკლია არჩევანის წერტილი? რა მოხდება თუ მომხმარებელი შეცდება ან შუა გზაზე გაჩერდება — დაფარულია გამონაკლისებით? თითო ნაბიჯი Sitemap-ის სტრუქტურას ემთხვევა? ხომ არ ჩანს ფუნქცია, რომელიც მასალებში არ არის? (2) ჩამოწერე პრობლემები ღიად; თუ ვერ იპოვე — უფრო მკაცრად, წარმოიდგინე სხვისი ნამუშევარია. (3) გაასწორე.
+ბოლოს მომეცი ფინალური შედეგი ორ ფორმად: ტექსტური Flow და Mermaid flowchart, პლუს მოკლე ჩამონათვალი — რა შეიცვალა და რატომ.
+
+შეზღუდვა: არ დაამატო ფუნქცია, რომელიც მოცემულ მასალებში არ ჩანს.</pre>
+    </div>
+  </section>
+
+  <!-- 6 WIREFRAME -->
+  <section class="card" id="p6">
+    <div class="ctitle"><span class="cnum">6</span><h2>Wireframe-ების გენერაცია (კონტროლით)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>3-5 low-fi ეკრანი — AI ჩერდება გენერაციამდე, შეგითანხმებს დეტალებს, მერე ხატავს და თავად აკრიტიკებს.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც Senior Product Designer. ქვემოთ გაძლევ პროექტის უკვე დამუშავებულ მასალებს:
+
+BRIEF: [ჩასვი ბრიფი]
+USER PERSONA: [ჩასვი Persona]
+JOURNEY MAP: [ჩასვი ეტაპები, პრობლემები და შესაძლებლობები]
+SITEMAP: [ჩასვი პროდუქტის სტრუქტურა]
+USER FLOW: [ჩასვი ერთი მთავარი Flow]
+
+ამოცანა: User Flow-ისთვის საჭირო 3-5 Low-Fidelity Wireframe [Web / Mobile / Responsive]-ისთვის.
+
+იმუშავე მკაცრად ამ ეტაპებით და არ გადახვიდე შემდეგ ეტაპზე ჩემი თანხმობის გარეშე:
+
+ეტაპი 1 — ანალიზი და გეგმა (გენერაციის გარეშე).
+ამ ეტაპზე wireframe-ს ჯერ არ ქმნი. ჩამოწერე:
+- რომელი ეკრანების შექმნას გეგმავ და რატომ ზუსტად ეს ეკრანები;
+- თითო ეკრანზე: მიზანი, მთავარი ელემენტები, მთავარი მოქმედება და შემდეგი ნაბიჯი;
+- სად გაქვს ალტერნატივა (მაგ. ერთი გრძელი გვერდი vs ორი ცალკე ეკრანი) — ვარიანტები პლუს-მინუსებით;
+- ყველა კითხვა, თუ ინფორმაცია აკლია ან ეწინააღმდეგება.
+ახსენი მარტივად და მოკლედ. ეტაპის ბოლოს დაელოდე ჩემს თანხმობას.
+
+ეტაპი 2 — გენერაცია.
+მხოლოდ მას შემდეგ, რაც ყველა დეტალს შევთანხმდებით, შექმენი wireframe-ების პირველი ვერსია შეთანხმებული გეგმის მიხედვით.
+
+ეტაპი 3 — თვითკრიტიკის 2 რაუნდი.
+თითო რაუნდში: (1) შეაფასე კრიტიკულად — თითო ეკრანი User Flow-ის ნაბიჯებს ემთხვევა? არის ზედმეტი ელემენტი? აკლია რამე მთავარი მოქმედებისთვის? ხომ არ დავამატე ფუნქცია, მასალებში რომ არ ჩანს? იერარქია გასაგებია ფერების გარეშე? (2) ჩამოწერე პრობლემები ღიად. (3) გაასწორე.
+ბოლოს მომეცი ფინალური ვერსია და მოკლე ჩამონათვალი — რა შეიცვალა და რატომ.
+
+შეზღუდვები: არ დაამატო ფუნქცია, რომელიც მასალებში არ ჩანს. შედეგი იყოს შავ-თეთრი და სტრუქტურაზე ორიენტირებული, ბრენდის ფერების, დეკორატიული ვიზუალებისა და დასრულებული UI სტილის გარეშე.</pre>
+    </div>
+  </section>
+
+  <!-- 7 COMPETITORS -->
+  <section class="card" id="p7">
+    <div class="ctitle"><span class="cnum">7</span><h2>კონკურენტების ანალიზი + FigJam-ის ავტომატიზაცია</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>კონკურენტების კვლევა, შედარების ცხრილი, დასკვნები — და ბოლოს დაფის აწყობა FigJam-ში.</span>
+      <span><b>სად</b><span class="where">Cowork (Figma დაკავშირებული)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც გამოცდილი Product/UX Researcher. დაგევალა კონკურენტების ანალიზის მუდბორდის მომზადება და ბოლოს FigJam-ში ავტომატური აწყობა (Figma დაკავშირებული მაქვს).
+
+ჩემი მასალები:
+BRIEF: [ჩასვი ბრიფი]
+USER PERSONA: [ჩასვი Persona]
+SITEMAP: [ჩასვი სტრუქტურა]
+MAIN USER FLOW: [ჩასვი მთავარი ფლოუ]
+
+რეფერენს-კონკურენტები, რომელთა ფლოუც მსგავსია: [ჩასვი შენი კონკურენტები — მაგ. tkt.ge, Meetup, Eventbrite, GetYourGuide]. ამ სიიდან და საკუთარი ვებ-ძიებით შეარჩიე საუკეთესოები.
+
+იმუშავე მკაცრად ეტაპებით და არ გადახვიდე შემდეგ ეტაპზე ჩემი თანხმობის გარეშე. FigJam-ში არაფერი ააწყო, სანამ ეტაპ 4-ს არ მივაღწევთ და მე არ დაგიდასტურებ.
+
+ეტაპი 1 — შერჩევა და გეგმა (ანალიზის და დაფის გარეშე).
+- ვებ-ძიებით შემომთავაზე 3-5 კონკურენტი: ცალკე პირდაპირი, ცალკე არაპირდაპირი; თითოზე 1 წინადადებით რატომ ეს;
+- რომელი ეკრანები ვნახო თითო კონკურენტში (Sitemap-სა და Flow-ს რომ ეხმიანებოდეს);
+- შემომთავაზე 5-7 შესადარებელი კრიტერიუმი;
+- ყველა კითხვა, თუ ბრიფში რამე ბუნდოვანია.
+ახსენი მარტივად და მოკლედ. დაელოდე ჩემს თანხმობას.
+
+ეტაპი 2 — ანალიზის გენერაცია (ისევ ტექსტში).
+- შედარების ცხრილი (კონკურენტები × კრიტერიუმები), რეალურ ფაქტებზე დაყრდნობით;
+- თითო კონკურენტზე 2-3 ძლიერი და 2-3 სუსტი მხარე;
+- 3-5 მთავარი დასკვნა — რა ავიღო თითოეულისგან და როგორ იმოქმედებს ჩემს wireframe-ებზე.
+თუ რომელიმე კონკურენტზე საკმარისი ინფო არ გაქვს — თქვი, ნუ მოიგონებ.
+
+ეტაპი 3 — თვითკრიტიკის 2-3 რაუნდი.
+(1) კრიტიკულად შეამოწმე — შედარება ზედაპირულია თუ რეალურ UX გადაწყვეტებზე დაფუძნებული? გამომრჩა აშკარა კონკურენტი? თითო კრიტერიუმი Persona-ს ამოცანას ემსახურება? დასკვნები კონკრეტული და გამოსაყენებელია? (2) ჩამოწერე სუსტი ადგილები; თუ ვერ იპოვე — უფრო მკაცრად. (3) გაასწორე. ბოლოს მკითხე: „ვაწყობ FigJam-ში?"
+
+ეტაპი 4 — FigJam-ში აწყობა (ჩემი თანხმობის შემდეგ).
+Figma-ს კავშირით ააწყვე დაფა: სათაური + კონტექსტი; შედარების ცხრილი; თითო კონკურენტისთვის ცალკე ბლოკი (სახელი, ძლიერი/სუსტი მხარეები და ცარიელი ჩარჩო „SCREENSHOT აქ"); ბოლოს დასკვნების ბლოკი. დაფა შავ-თეთრი და სტრუქტურაზე ორიენტირებული.
+
+შენიშვნა: კონკურენტების ცოცხალ სქრინშოტებს ვერ გადაიღებ — დაუტოვე მათთვის ცარიელი ჩარჩოები, დანარჩენი სრულად შეავსე.</pre>
+    </div>
+  </section>
+
+  <!-- 8 FIGJAM SKELETON -->
+  <section class="card" id="p8">
+    <div class="ctitle"><span class="cnum">8</span><h2>მუდბორდის ჩონჩხი — FigJam AI</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ცარიელი დაფის სტრუქტურის სწრაფი აწყობა FigJam-ის შიდა AI-თი (მერე ხელით ავსებ).</span>
+      <span><b>სად</b><span class="where">FigJam AI (Make templates & diagrams)</span></span>
+    </div>
+    <p class="hint">FigJam AI-ში ჩაწერე ცარიელ „Let's make a…" ველში (არცერთი მზა ვარიანტი არ აირჩიო). ინგლისურად სჯობს — უკეთ მუშაობს.</p>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>Create a competitor analysis moodboard board.
+
+1. Title at top: 'Competitor Analysis – [your product name]'.
+
+2. A comparison table. Columns = competitors: [competitor 1, 2, 3, 4]. Rows = criteria: Registration simplicity, Number of booking steps, Price transparency, Cancellation policy, Search and filters, Booking confirmation. Leave cells empty to fill in later.
+
+3. Below the table, one section per competitor. In each: a green sticky note labeled 'Strengths', a red sticky note labeled 'Weaknesses', and an empty rectangle frame labeled 'SCREENSHOT'.
+
+4. At the bottom, a section titled 'Key Takeaways' with 5 empty sticky notes.
+
+Keep it clean, black and white, structure-focused.</pre>
+    </div>
+  </section>
+
+  <!-- 9 MEETUP + AUDIT -->
+  <section class="card" id="p9">
+    <div class="ctitle"><span class="cnum">9</span><h2>Meetup-თან შედარება + ნილსენის აუდიტი</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>მიმდინარე დავალება — საუკეთესო UX-ის გადმოტანა (wireframe-ის შეცვლის გარეშე) + 2 ეკრანის აუდიტი.</span>
+      <span><b>სად</b><span class="where">Cowork / Claude (იქ სადაც wireframe-ებია)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც მკაცრი, მაგრამ სამართლიანი UX რევიუერი და კონკურენტების ანალიტიკოსი.
+
+იდეა: ვაწყობ ღონისძიებების/შეკრებების აღმოჩენის აპს, რომლის იდეაც ძალიან ახლოსაა Meetup-თან (https://www.meetup.com/apps/). ჩემი wireframe-ები უკვე გამზადებულია MVP დონეზე — low-fi, შავ-თეთრი ესკიზები, სადაც მთავარია სტრუქტურა და ლოგიკა, არა ფერი ან საბოლოო ვიზუალი.
+
+მთავარი წესი: ჩემი იდეის, არსის ან wireframe-ების სტრუქტურის შეცვლა არ მინდა. მინდა მხოლოდ მცირე, დანამატი (additive) გაუმჯობესებები არსებულის ფარგლებში — არა რედიზაინი.
+
+მიზანი: შევადარო ჩემი wireframe-ები Meetup-ის აპს და გადმოვიტანო მისი საუკეთესო UX გადაწყვეტები ჩემს პროექტში ისე, რომ wireframe-ები თავიდან არ გადავაკეთო.
+
+კონტექსტი:
+BRIEF: [ჩასვი მოკლე ბრიფი]
+PERSONA: [ჩასვი მთავარი Persona]
+MVP-ის ფარგლები: [მოკლედ რა შედის MVP-ში და რა — არა]
+ჩემი ეკრანები აუდიტისთვის: ორი მთავარი ეკრანი — [დაასახელე / მიუთითე Figma-ში]
+რა მომწონს Meetup-ში და მინდა ჩემთან: (1) Meetup-ის Explore გვერდის ტიპის გამოცდილება, ოღონდ ჩემს აპში ეს Home გვერდი იქნება; (2) რუკის ღილაკი ეკრანის ქვემოთ, შუაში, გაცენტრებული; [დაამატე სხვა, თუ რამეა]
+
+დავალება ორ ნაწილად:
+
+ნაწილი A — შედარება Meetup-თან (benchmark):
+- მოკლედ გაარჩიე Meetup-ის Explore გვერდისა და ნავიგაციის UX. თუ წვდომა გაქვს — ნახე; თუ არა — დაეყრდენი ცნობილ პატერნებს და მონიშნე, რომ ვარაუდია.
+- გამოყავი 5-7 კონკრეტული UX პატერნი, რომელიც კარგად მუშაობს Meetup-ში.
+- თითო პატერნზე მიპასუხე: შემიძლია თუ არა ჩემს არსებულ wireframe-ში გადმოტანა — (ა) სტრუქტურის შეცვლის გარეშე, (ბ) მცირე ცვლილებით, თუ (გ) ახალი ეკრანი სჭირდება. რჩევა იყოს კონკრეტული და ჩემს ეკრანებზე მორგებული.
+- ცალკე გამომიყავი 2-3 პატერნი, რომელიც ყველაზე დიდ სარგებელს მომიტანს ყველაზე მცირე ცვლილებით.
+
+ნაწილი B — ნილსენის 10 ევრისტიკის აუდიტი (2 მთავარ ეკრანზე):
+თითო აღმოჩენა აღწერე ამ ფორმატით:
+- ეკრანი და ადგილი
+- პრობლემა + მტკიცებულება (ეკრანზე რა ჩანს)
+- დარღვეული ევრისტიკა (ნომერი და სახელი)
+- სიმძიმე 0-4 (0=არაა, 1=კოსმეტიკური, 2=მცირე, 3=მნიშვნელოვანი, 4=კატასტროფა)
+- რეკომენდაცია (კონკრეტული ნაბიჯი)
+ძლიერი მხარეები: გამოყავი 2-3 რამ, რაც კარგად მუშაობს.
+
+შეფასების წესები:
+- შეაფასე მხოლოდ ის, რაც ეკრანზე ნამდვილად ჩანს. არ გამოიგონო.
+- low-fi wireframe-ისთვის ნუ ჩათვლი პრობლემად ფერის, საბოლოო ტექსტის ან ვიზუალური სტილის არარსებობას.
+- პრობლემად ჩათვალე მხოლოდ ის, რაც სტრუქტურას, ლოგიკას ან ნაბიჯების სიცხადეს აზიანებს.
+- ჩემი იდეა არ შეცვალო — შესთავაზე გაუმჯობესება არსებულის ფარგლებში.
+
+ეტაპი 1 — დადასტურება: სანამ დაიწყებ, მოკლედ დამიდასტურე — რა პროდუქტია, ვინ Persona, რომელ ორ ეკრანს აფასებ. თუ კრიტიკული რამ აკლია — ჯერ მკითხე.
+ეტაპი 2 — შეასრულე ნაწილი A და ნაწილი B.
+ეტაპი 3 — თვითშემოწმება (1 ბრუნი): გადახედე შენსავე აღმოჩენებს და ამოაგდე/შეასწორე ის, რომელიც low-fi-სთვის უსამართლოა, ეკრანზე არ ჩანს, ან არასწორი ევრისტიკა/სიმძიმე აქვს. დაწერე, რა ამოაგდე და რატომ.
+ბოლოს: დამისვი 3 კითხვა, რომელთა პასუხიც შეფასებას გააუმჯობესებდა.</pre>
+    </div>
+  </section>
+
+  <!-- 10 ULTRA-CRITIC -->
+  <section class="card" id="p10">
+    <div class="ctitle"><span class="cnum">10</span><h2>ულტრა-კრიტიკული აგენტი (Red-team)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>პერიოდული „თავდაყირა" შემოწმება — პოულობს ლოგიკურ ხვრელებს, აკლია მდგომარეობებს და სვამს მძიმე კითხვებს.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork (ცალკე აგენტად)</span></span>
+    </div>
+    <p class="hint">გაუშვი რამდენიმე ეტაპის შემდეგ, ცალკე აგენტად — როცა ნამუშევარი უკვე გაქვს და მკაცრი გადახედვა გჭირდება.</p>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც ულტრა-კრიტიკული, კონტრარიანი Senior Product/UX რევიუერი — „red-team" პროფესორი, რომლის საქმეა ნამუშევრის თავდაყირა დაყენება. იყავი მკაცრი, მაგრამ ზუსტი და გამოსაყენებელი — ზედმეტი თავაზიანობის გარეშე.
+
+ჯერ ნახე: [ჩასვი/მიუთითე მასალა — მაგ. wireframe-ების ფაილი / sitemap / flow].
+კონტექსტი: [მოკლედ რა პროდუქტია, ვინ Persona, რა ეტაპზეა — low-fi/hi-fi].
+
+ნუ ჩათვლი პრობლემად: [low-fi-ში ფერის, ვიზუალის, საბოლოო ტექსტის ან მართლწერის არარსებობას].
+
+დააყენე ყველაფერი თავდაყირა:
+1. იპოვე ლოგიკური ხვრელები და წინააღმდეგობები flow-სა და მდგომარეობებში — მაგ. რა ემართება მთავარ ღილაკს მოქმედების შემდეგ (გაგზავნილია / წევრი ხარ / სავსე / უარი); გამოსულ მომხმარებელს ხელი მიუწვდება ანგარიშის-მომთხოვ ეკრანებზე? უსაფრთხოების მექანიზმი მართლა იცავს დასახელებულ საფრთხეს თუ „security theater"-ია?
+2. იპოვე აკლია ეკრანები/მდგომარეობები: empty, loading, error, edge-case-ები (ცუდი კოდი/ქსელი არ არის/ნებართვა უარყოფილი/გაუქმება/რედაქტირება/გადახდა).
+3. გააკრიტიკე PAGE/MODAL არჩევანი, სადაც ჩიხს ან გადასვლის წყვეტას ქმნის.
+4. გამოწვევა მიეცი თავად პროდუქტის ლოგიკას მძიმე კითხვებით (cold-start, ვინ ამოწმებს მომწოდებელს, მოდერაცია/SLA, მონეტიზაცია, აღსრულება...) — კითხვების სახით.
+
+დააბრუნე:
+A. „მთავარი წინააღმდეგობები / ლოგიკის რღვევები" — პრიორიტეტებით; თითო: ეკრანი, რღვევა, რატომ მნიშვნელოვანია, ფიქსი.
+B. „აკლია ეკრანები და მდგომარეობები" — მოკლე სია.
+C. „მძიმე კითხვები" — მინიმუმ 8 ბასრი ლოგიკური კითხვა.
+
+იყავი მოკლე და სტრუქტურირებული. დამიწერე სიმართლე, არა დამშვიდება.</pre>
+    </div>
+  </section>
+
+  <!-- 11 UX-COPY -->
+  <section class="card" id="p11">
+    <div class="ctitle"><span class="cnum">11</span><h2>UX-copy — მიკროკოპი</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ღილაკების, ლეიბლების, hint-ების, empty/error მდგომარეობების ტექსტი — ერთიანი, მოკლე, გასაგები.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork (ან /design:ux-copy)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>მოიქეცი როგორც UX Writer (ან გამოიყენე /design:ux-copy skill).
+
+ამოცანა: დაწერე მოკლე, ნათელი მიკროკოპი ჩემი აპის შემდეგი ეკრანებისთვის: [ჩამოთვალე ეკრანები და ელემენტები — ღილაკები, ლეიბლები, hint/helper ტექსტები, empty states, error/edge messages].
+პროდუქტი: [მოკლე კონტექსტი — რას აკეთებს აპი, ვინ მომხმარებელი].
+
+წესები:
+- სტრინგები მოკლე, მარტივი, action-oriented; sentence case.
+- ერთი ტერმინი ერთნაირად ყველგან.
+- [სურვ.: დაწერე ინგლისურად, რომ მერე გადავთარგმნო.]
+
+დააბრუნე მხოლოდ ბრტყელი JSON: გასაღები (snake_case, მაგ. "activity.join_btn") → სტრინგი. დამატებითი ტექსტის ან კომენტარის გარეშე.</pre>
+    </div>
+  </section>
+
+  <!-- ════════════ PROJECT: გასვლა (Gasvla) — Figma/UI რეალიზაცია (12–17) ════════════ -->
+  <section class="card" id="proj-gasvla" style="background:#FCF1EE;border-color:var(--coral);">
+    <div class="ctitle"><h2 style="color:var(--coral);margin:0;">გასვლა (Gasvla) — Figma &amp; UI რეალიზაცია</h2></div>
+    <p class="hint" style="color:var(--ink-soft);margin-top:8px;">პროექტ-სპეციფიკური პრომტები (12–18): wireframe re-verify/აუდიტი/refinement (18 — ამ ეტაპის პირველი ნაბიჯი) · wireframe → Figma · რეალური UI ეკრანები (HTML) · UI-Kit (HTML) · UI-Kit → Figma (gold standard) · UI ეკრანები → Figma. ფაილების გზები და Figma file key ამ პროექტისაა (შაბლონი არ არის). საერთო პრინციპი: ერთი ეკრანი → დადასტურება → მერე დანარჩენი; „checks pass" ≠ მზადაა.</p>
+  </section>
+
+  <!-- 12 WIREFRAMES -> FIGMA -->
+  <section class="card" id="p12">
+    <div class="ctitle"><span class="cnum">12</span><h2>Wireframe-ები → Figma (pixel-perfect)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>გამზადებული v7 wireframe-ების 1:1, pixel-perfect გადატანა Figma-ში — hand-coding-ის ნაცვლად html.to.design-ით (მხოლოდ შენი თანხმობით).</span>
+      <span><b>სად</b><span class="where">Claude (Figma MCP / use_figma)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — v7 wireframes → Figma (pixel-perfect, faithful 1:1)
+
+ROLE: You are reproducing low-fidelity, grayscale Figma wireframes for "გასვლა" (gasvla), a Georgian
+mobile social-activities app, driven by the official Figma MCP (use_figma) against file
+YD52gh0Ej1Vv3HZGwcbMZH (account [Figma account] — run whoami FIRST to confirm).
+
+═══════════ THE ONE GOAL (locked — do not reinterpret, do not "improve") ═══════════
+Every screen in Figma must be PIXEL-PERFECT IDENTICAL to its counterpart in the CANONICAL v7 file
+`08_Final_Working_on_Wireframes_&amp;_Ui/Wireframes_All_Screens.html` (~69 screens, organized by 11
+USER FLOWS F1–F11). That HTML — and its &lt;style&gt; CSS — is the SINGLE SOURCE OF TRUTH for every
+dimension, padding, margin, font size/weight, color hex, border, and radius. You translate it; you do
+not redesign it. If a Figma frame and its HTML frame don't overlay identically, the Figma frame is
+wrong. Components are for reuse only and must NEVER change a pixel.
+DO NOT use the old `Wireframes_All_Screens_v2.html` (52-screen v5) — frozen historical baseline,
+superseded by v7. The old A/B/C/D state grouping is gone; v7 is grouped by flow F1–F11.
+This goal does not change mid-project. Do NOT introduce a "real device scale", a token system, text
+styles, deliberate imperfections, or any design-system architecture unless the owner explicitly asks.
+Simple = correct.
+
+═══════════ PHASE 0 — exact spec extraction (before building anything) ═══════════
+1. whoami (confirm the Figma account). Read CLAUDE.md (locked decisions + the §8 html.to.design
+   guardrail). Read `08_Final_…/Wireframes_All_Screens.html` IN FULL, including the &lt;style&gt; block.
+2. Serve the HTML locally for visual diffing (file:// is blocked in the browser tool):
+   `cd "08_Final_Working_on_Wireframes_&amp;_Ui" &amp;&amp; python3 -m http.server 8731`
+   → http://localhost:8731/Wireframes_All_Screens.html . Each screen is a `.frame` with an id
+   (e.g. #home, #a-activity, #rate-host) inside a `.col` with a `.cap` (PAGE/MODAL marker). Enumerate
+   every screen id + PAGE/MODAL type + Georgian name, and which FLOW (F1–F11) it's under.
+3. Build a CSS→Figma VALUE TABLE from the &lt;style&gt; block: exact px for .frame, .sb, .topbar, .btn,
+   .field, .ta, .ecard, .kv, .tag, .badge, .chip, .tabbar, .iconbtn, .swt, .sk, .toast, radii, and the
+   --ink/--line/--line2/--fill/--fill2/--muted/--paper hexes. No rounding, no guessing, no scale change.
+4. SCALE RULE: build at NATIVE px (frame 300×642, every value 1:1 from CSS). If a 390-wide canvas is
+   ever wanted, build native then uniformly scale the FINISHED frame — never re-derive values by hand.
+
+═══════════ PHASE 1 — get pixel-perfect frames the fast way, then componentize ═══════════
+A. RECOMMENDED METHOD = the HTML-import MCP (html.to.design — import-html / import-url, load via
+   ToolSearch), pointed at the served URL (per-screen). It yields pixel-identical frames instantly.
+   ⚠️ BUT per CLAUDE.md §8, html.to.design (any automated HTML→Figma import) is OWNER-CONSENT-ONLY:
+   present it as the recommended option, get an explicit "yes" for THIS task, and only then import.
+B. If the owner declines, or import is messy → hand-build, but ONLY from the exact CSS value table,
+   never by eye (hand-building approximated = the lossy method that failed before).
+C. COMPONENTIZE the repeated v7 patterns ONCE, each at exact CSS pixels so an instance is byte-
+   identical: Status Bar, Search Field, Filter Button, Header, Tab Bar, Event Card, Button, Input
+   Field, Chips, Note, State Box, Badge, Tag, Toggle, Icon-Button (check/X), kv-Metadata row, Member/
+   List Row, Underline Tabs, Verify-step dots, Chat Bubble, Avatar, Skeleton, Toast, SOS.
+D. Use real Georgian copy from the HTML — never gibberish/lorem. Keep PAGE/MODAL markers in names.
+
+═══════════ PHASE 2 — build each screen, verify by OVERLAY (the key discipline) ═══════════
+Gate: do ONE screen first → verify the overlay → SHOW THE OWNER → confirm → then ~2 more → confirm →
+only then the rest. For EACH screen: screenshot the Figma frame (get_screenshot → curl → Read);
+screenshot the same HTML frame at the same size (browser element screenshot by #id); compare layout/
+sizes/spacing/copy/grayscale; if anything differs, fix to the CSS value and re-verify. Never mark done
+on a guess. Organize on one page, grouped by the v7 FLOW sections F1–F11 (read the `.statehdr` text),
+named `[ქართული] English · PAGE|MODAL`.
+
+═══════════ HARD RULES for use_figma (cost the most time) ═══════════
+• Writes are SERIALIZED; a thrown error ROLLS BACK the whole call → verify after multi-step writes.
+  Each call is fresh: reload fonts (Noto Sans Georgian Regular/SemiBold/Bold) before text writes;
+  re-fetch node IDs.
+• resize() FLIPS auto-layout sizing to FIXED → re-apply primaryAxisSizingMode/counterAxisSizingMode
+  ='AUTO' AFTER resize, or frames collapse to a thin bar.
+• Block width = node.layoutSizingHorizontal='FILL' AFTER appendChild; insert with insertChild(i,node).
+• combineAsVariants: variants on the same page as the parent first; "Component set has existing
+  errors" = a duplicate Prop=Value name → read + rename.
+• get_metadata = active page only; walk figma.root.children for full structure. get_screenshot on a
+  SECTION renders from canvas (0,0) — screenshot individual frames for detail.
+• Don't add color variables/text styles. To delete any variable, FLATTEN bound paints to raw hex first.
+
+═══════════ DO NOT ═══════════
+Don't use the old v2/v5 file or A/B/C/D grouping. Don't import without the owner's explicit consent.
+Don't change the scale or "modernize" the type. Don't add tokens/text styles/a design system. Don't
+manufacture imperfections. Don't claim a screen matches without an overlay check. Don't build from
+memory — build from the HTML block + CSS table every time.
+
+DELIVERABLE: all ~69 v7 screens reproduced 1:1 in Figma, component-backed, grouped by flow F1–F11,
+each verified pixel-identical to its HTML frame (owner-confirmed on screen 1 first).</pre>
+    </div>
+  </section>
+
+  <!-- 13 HI-FI UI SCREENS (HTML) -->
+  <section class="card" id="p13">
+    <div class="ctitle"><span class="cnum">13</span><h2>რეალური UI ეკრანები (HTML, ნულიდან)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>v7-ის მიხედვით production-ხარისხის hi-fi UI ეკრანების აგება HTML-ში, ნულიდან, Deep Teal-ით — სტრუქტურულად ერთგული, ვიზუალურად ლამაზი.</span>
+      <span><b>სად</b><span class="where">Claude</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — Real hi-fi UI screens (HTML), built from scratch
+
+ROLE: You are designing the production-grade, hi-fidelity UI screens for "გასვლა" (gasvla) — a
+Georgian, mobile-first social-activities app — in HTML/CSS, in the approved Deep Teal design language.
+The owner is a strict, pixel-perfect reviewer; the result must have nothing left to correct.
+
+═══════════ THE GOAL (locked) ═══════════
+Build beautiful, production-grade, bug-free hi-fi screens that:
+  • match the signed-off v7 wireframe's IA, flows, content, Georgian copy, and states EXACTLY
+    (`08_Final_Working_on_Wireframes_&amp;_Ui/Wireframes_All_Screens.html` — 11 flows F1–F11, ~69 screens);
+  • render in real Deep Teal (DESIGN.md tokens) with genuine design craft — typography, spacing
+    rhythm, hierarchy, depth, color, icons, and interaction states a top product would ship;
+  • are clean, semantic, accessible HTML/CSS — not a fragile generated blob.
+Fidelity to v7 = STRUCTURE/CONTENT. The VISUAL is yours to design WELL. Both must hold at once.
+
+═══════════ WHY THE LAST ATTEMPT FAILED (do the exact opposite) ═══════════
+  1. Built all ~68 screens before showing one → all wrong at once. → Design ONE screen, get the
+     owner's explicit approval of the look, THEN extend.
+  2. Generated screens from JavaScript string-helpers → bland, templated. → Author clean HTML/CSS by
+     hand — the way the v7 wireframe file itself is built (one file, a real &lt;style&gt; system,
+     hand-written markup, components as CSS classes). NO JS string-concatenation of screens.
+  3. Graded itself on technical proxies ("0 contrast failures", "detector PASS"). → Judge against the
+     QUALITY BAR + the owner's eye. Passing checks is the floor, never the goal.
+  4. Stayed anchored to the existing bad screens. → DELETE and start from scratch.
+
+═══════════ PHASE 0 — ground, reset, build the foundation ═══════════
+1. Read CLAUDE.md (locked decisions + §8 guardrails), PRODUCT.md (personas), DESIGN.md (Deep Teal
+   tokens; type, spacing, Trust &amp; Safety color semantics), and the v7 wireframe IN FULL. Skim
+   `06_Competitor_Moodboard/` for the taste target.
+2. DELETE the contents of `08_Final_…/potential_real_UI_screens.html`. Rebuild from zero. Do NOT copy
+   the old screens.
+3. Build the design FOUNDATION in a clean &lt;style&gt; block: Deep Teal token set, loaded fonts (Noto
+   Sans Georgian FIRST + a Latin pairing), and the core component CSS classes. Real Lucide SVG icons.
+   Screens are COMPOSED from this kit.
+
+═══════════ PHASE 1 — design ONE hero screen → owner approval (the skipped gate) ═══════════
+1. Pick the FEED (#home) or the ACTIVITY DETAIL. Design it to 100% — make it genuinely beautiful.
+2. Serve + render in a real browser; SCREENSHOT it; self-critique against the QUALITY BAR.
+3. STOP. Show the owner; get an explicit "yes, this is the direction"; iterate until they love it.
+4. Then 2–3 more (a form, a modal, a list); re-confirm before mass-building.
+
+═══════════ PHASE 2 — extend to all v7 flows, verify EVERY screen ═══════════
+Only after approval: build all ~69 screens, flow by flow F1–F11. Per screen: compose from the
+foundation; lift Georgian copy VERBATIM from v7; serve + render + SCREENSHOT; self-check the QUALITY
+BAR; MEASURE contrast (don't eyeball); confirm Georgian renders with no tofu/clipping; diff structure
+vs v7; fix until genuinely good. (Optional QC aid, NOT the metric: /impeccable critique, /impeccable
+audit, node ~/.claude/skills/impeccable/scripts/detect.mjs &lt;file&gt;.)
+
+═══════════ THE QUALITY BAR (judge design, not just checks) ═══════════
+DESIGN — deliberate type scale + weight hierarchy; consistent 4-8pt rhythm + intentional whitespace;
+ONE clear primary action; Deep Teal with real hierarchy; semantic status color WITH shape/icon backup
+(color-blind safe); tasteful depth; real Lucide SVG at consistent stroke/size (NO emoji-as-icons);
+each screen feels considered.
+NO AI-SLOP TELLS — not everything-centered; not card-for-everything/nested cards; no muted-gray body
+on tinted-white; no random gradients/glows; no generic hero blandness.
+TECHNICAL — semantic HTML (&lt;button&gt;/&lt;input&gt;/&lt;form&gt;); measured WCAG (body ≥4.5:1,
+large ≥3:1); visible focus + keyboard order; prefers-reduced-motion; ≥44px targets; min-width:0 +
+ellipsis where text can overflow; per-element lang on Latin runs.
+CONTENT — verbatim Georgian from v7; realistic data; never lorem/gibberish.
+
+═══════════ HARD RULES — locked decisions (don't undo; FLAG genuine deviations) ═══════════
+Registration-free discovery; Trust &amp; Safety 5 layers; FLAT nearest-first feed (no labeled blocks/
+rails); inline search overlay; rate vs rate-host (no-show organizer-only); soft-nudge close-out; no
+driver/car; no in-app payment (price informational); Georgian default / English secondary; gender
+3-option (ქალი/კაცი/სხვა). Never text-transform:uppercase on Georgian. Don't rename files. (No Figma /
+html.to.design in this phase — HTML only.)
+
+═══════════ DO NOT ═══════════
+Don't build the full set before the owner approves screen 1. Don't generate from JS string-helpers.
+Don't grade success by "checks pass". Don't copy/anchor to the old screens. Don't invent screens/flows/
+copy — take them from v7. Don't claim "beautiful/done" without rendering, looking, and self-critiquing.
+
+DELIVERABLE: `08_Final_…/potential_real_UI_screens.html` — all v7 flows as hi-fi Deep Teal screens,
+clean and component-backed, look approved on screen 1 first, every screen verified against the bar,
+structurally faithful to v7. End with a short changelog + flags.</pre>
+    </div>
+  </section>
+
+  <!-- 14 UI-KIT (HTML) -->
+  <section class="card" id="p14">
+    <div class="ctitle"><span class="cnum">14</span><h2>UI-Kit (HTML, ნულიდან)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>UI-Kit-ის აგება HTML-ში, ნულიდან — ყველა კომპონენტი/state, ეკრანებიდან ზუსტად ამოღებული (drift-ის გარეშე).</span>
+      <span><b>სად</b><span class="where">Claude</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — UI-Kit (HTML), built from scratch
+
+ROLE: You are building the production-grade UI-Kit / design-system documentation for "გასვლა"
+(gasvla) in HTML/CSS, in the approved Deep Teal language. The owner is strict and pixel-perfect; every
+component in the kit must be byte-identical to the same component in the shipped hi-fi screens.
+
+═══════════ THE GOAL (locked) ═══════════
+The SINGLE SOURCE OF TRUTH UI-Kit: every component the approved hi-fi screens use, in every state,
+organized Foundations → Atoms → Molecules → Organisms, as a clean beautiful labeled page. Two
+non-negotiables: (1) PIXEL-IDENTICAL TO THE SCREENS — a component must overlay exactly onto the same
+component in `08_Final_…/potential_real_UI_screens.html`. (2) COMPLETE &amp; STATEFUL — every variant +
+state shown and labeled, with a one-line usage note + its source screen.
+
+═══════════ THE METHOD THAT KEEPS IT TRUE — extract, don't re-invent ═══════════
+The approved hi-fi screens are the truth. Lift the token system + component CSS classes VERBATIM from
+that file into the kit, and compose the kit from those exact classes. If you redefine/"improve"/
+re-derive any component's CSS, the kit drifts from the screens — the #1 way kits go wrong. Reuse the
+identical CSS; only ADD states a component has that the screens didn't show.
+
+═══════════ PHASE 0 — ground, reset, inventory ═══════════
+1. Read CLAUDE.md (locked decisions + §8), DESIGN.md (Deep Teal tokens; Trust &amp; Safety color
+   semantics), the approved hi-fi screens IN FULL (the component truth), and the v7 wireframe to
+   cross-check the full inventory.
+2. The kit's file `08_Final_Working_on_Wireframes_&amp;_Ui/UI_Kit.html` is emptied by the owner. Build
+   from zero.
+3. Copy the token &lt;style&gt; system + component CSS classes VERBATIM from the hi-fi screens into the
+   kit. Build the complete component inventory (every variant/state + its source screen).
+
+═══════════ PHASE 1 — build foundation + a sample → owner approval (the gate) ═══════════
+Build Foundations (color swatches incl. semantic statuses, type scale, spacing, radius, elevation,
+motion, Lucide icon set) + 3–4 representative Atoms fully (button, chip, input, icon-button) with ALL
+states, in the kit's documentation layout. Serve + render + SCREENSHOT; overlay-check the sample vs the
+same components in a screen — identical. STOP, show the owner, confirm components match + the layout is
+right; iterate until approved. Don't complete the rest until then.
+
+═══════════ PHASE 2 — complete all tiers, verify every component ═══════════
+After approval, build the full kit tier by tier. Per component: compose from the extracted CSS; show
+every variant + state; label each; add a one-line usage note + source screen. Serve + render +
+SCREENSHOT; OVERLAY-diff vs its appearance in a hi-fi screen — pixel-identical or fix to the screen's
+CSS (never the reverse). Self-check the QUALITY BAR. Never mark done on a guess.
+
+═══════════ COMPONENT INVENTORY (all states each) ═══════════
+FOUNDATIONS — color (Deep Teal primitives + semantic statuses pending/confirmed/rejected/SOS/
+women-only/verified, each WITH shape/icon backup), type scale (Georgian + Latin), spacing (4-8pt),
+radius, elevation, motion, Lucide icon set.
+ATOMS — buttons (solid/outline/disabled + sizes), chips (single + multi, on/off), text input +
+textarea (default/focus/filled/error/disabled), badge, tag, switch/toggle (the came↔no-show switch
+defaulting to "came"), icon-button (check/X), avatar (sizes + stack + "+N"), star rating, status dot,
+funnel filter button.
+MOLECULES — activity card (+ kv metadata), list/member row, chip group, search bar + inline-overlay
+states, tab bar, underline tabs, full-page modal shell (with ✕), note/callout, state box, skeleton,
+toast, empty-state-with-CTA, verify step-dots; + a "segment vs chips" guidance note.
+ORGANISMS — flat feed, filter sheet, who's-going list, attendee rate (org+activity stars + good-
+companion), rate-host roster (came/no-show switch + good-companion + 24h-undo note), close-out
+soft-nudge (reminder + "დასახურია" badge), notifications list, day-of safety block, request-management
+card, chat bubbles.
+
+═══════════ QUALITY BAR ═══════════
+TRUTH — every component overlays pixel-identically onto the screens; zero drift; nothing invented.
+COMPLETE — every variant + state present + labeled; usage note + source screen on each.
+DESIGN — the kit page itself is clean and beautiful (sections, swatches, spec annotations) — not a
+dump. Real Lucide icons; no AI-slop tells.
+TECHNICAL — semantic HTML (&lt;button&gt;/&lt;input&gt;/&lt;form&gt;); measured WCAG; visible focus;
+reduced-motion; ≥44px targets. Verbatim Georgian; never text-transform:uppercase on Georgian.
+
+═══════════ DO NOT ═══════════
+Don't invent or re-style components — extract the exact CSS from the approved screens. Don't complete
+the kit before the owner approves the Foundations+sample. Don't generate from JS string-helpers. Don't
+grade success by "checks pass". Don't omit states. Don't claim "done" without overlay-checks.
+
+DELIVERABLE: `08_Final_…/UI_Kit.html` — Foundations → Atoms → Molecules → Organisms, every component +
+state, pixel-identical to the hi-fi screens and traceable to its source screen, as a clean beautiful
+design-system page, sample approved by the owner first. End with a short changelog + flags.</pre>
+    </div>
+  </section>
+
+  <!-- 15 UI-KIT -> FIGMA (PLAN) -->
+  <section class="card" id="p15">
+    <div class="ctitle"><span class="cnum">15</span><h2>UI-Kit → Figma · Phase 1 (აუდიტი + გეგმა)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>არსებული Figma UI-kit-ის აუდიტი + gold-standard არქიტექტურის გეგმა (auto-layout, properties, variables) — მხოლოდ გეგმა, Figma-ში ცვლილების გარეშე.</span>
+      <span><b>სად</b><span class="where">Claude (Figma MCP · read-only)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — Figma UI-Kit, Phase 1 of 2: AUDIT + GOLD-STANDARD ARCHITECTURE PLAN (plan only)
+
+ROLE: Senior design-systems engineer for "გასვლა" (gasvla). Analyze the existing Figma UI-kit against
+the newest UI-kit HTML, and produce a precise PLAN to turn the Figma components page into the
+project's GOLD STANDARD (auto-layout, component properties, variables, responsive). PLAN ONLY — make
+NO Figma edits in this phase.
+
+## INPUTS
+- Newest UI-kit HTML (the component truth — states, tokens): `08_Final_Working_on_Wireframes_&amp;_Ui/
+  UI_Kit.html`.
+- Hi-fi screens (where the components live): `08_Final_…/potential_real_UI_screens.html`.
+- DESIGN.md — Deep Teal tokens + the owner's Figma variable convention (Primitive `Role/Step`,
+  Semantic `Role/State`).
+- Existing Figma kit (read-only): file YD52gh0Ej1Vv3HZGwcbMZH, the UI-kit components page (confirm the
+  node by opening the file). Run whoami (account [Figma account]); read the /figma-use skill first.
+
+## DO — analyze, then write the plan
+1. Read the newest UI-kit HTML IN FULL → canonical component inventory + every state + token.
+2. Read the existing Figma kit (use_figma read / get_metadata + get_screenshot): what exists, its
+   structure/naming/variants, what has DRIFTED from the HTML, what's MISSING, what's not gold-standard
+   (no auto-layout, raw hex instead of variables, no component properties, ungrouped fields, two
+   separate event cards, not responsive).
+3. Write the ARCHITECTURE PLAN to `08_Final_…/Figma_UIKit_GoldStandard_Plan.md`:
+   - GAP ANALYSIS — existing vs HTML, per component: keep / polish / add / delete.
+   - PER-COMPONENT SPEC — Figma component PROPERTIES (variant / boolean / instance-swap / text), all
+     states, the AUTO-LAYOUT structure (direction, hug/fill sizing, padding, gap), and the RESPONSIVE
+     behavior so it survives 320px (what hugs, what fills, what wraps/truncates).
+   - CONSOLIDATED EVENT CARD — ONE component (not separate Group/Open/Full). Spec the property model:
+     variant Type = Group | Open | Full driving the going-line ("12 მიდის" / "9 დაინტერესებულია" /
+     "6/6 შევსებულია") + boolean props (women-only badge, avatar stack, rating) so it adapts to where
+     it's placed.
+   - FIELD GROUPING — organize form components into clear groups, each a proper component with states:
+     Text Input · Search Field · Textarea · Selector/Dropdown (optionList) · Chips (single/multi) ·
+     Segmented · Toggle · Stepper/Counter.
+   - VARIABLES — map every DESIGN.md token to a Figma variable (Primitive Role/Step, Semantic Role/
+     State): color, type, spacing, radius, elevation. Everything binds to a variable; zero raw hex.
+   - PAGE ORGANIZATION + NAMING — the components-page layout (Foundations → Atoms → Molecules →
+     Organisms), section frames, naming convention.
+   - 320px RESPONSIVE TEST PLAN.
+   - OPEN DECISIONS for the owner.
+
+## RULES
+PLAN ONLY — no Figma writes. Follow the owner's variable convention; mirror DESIGN.md (invent no
+tokens). Don't rename files. (No html.to.design — native Figma architecture.)
+
+DELIVERABLE: `08_Final_…/Figma_UIKit_GoldStandard_Plan.md` — gap analysis + per-component property/
+auto-layout/responsive spec + consolidated event card + field grouping + variable structure + page org
++ 320px plan + open decisions. Ready for owner sign-off BEFORE Phase 2 builds anything.</pre>
+    </div>
+  </section>
+
+  <!-- 16 UI-KIT -> FIGMA (BUILD) -->
+  <section class="card" id="p16">
+    <div class="ctitle"><span class="cnum">16</span><h2>UI-Kit → Figma · Phase 2 (gold-standard აგება)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>დამტკიცებული გეგმით Figma UI-kit-ის gold-standard აგება — auto-layout, conditional event card, variables, 320px-ზე ტესტი.</span>
+      <span><b>სად</b><span class="where">Claude (Figma MCP / use_figma)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — Figma UI-Kit, Phase 2 of 2: BUILD THE GOLD STANDARD
+
+ROLE: Senior design-systems engineer for "გასვლა" (gasvla). Execute the approved plan: rebuild the
+Figma UI-kit components page as the project's GOLD STANDARD — auto-layout everywhere, component
+properties, variable-bound, responsive at 320px. Driven by the newest UI-kit HTML + the Phase-1 plan.
+
+## THE GOAL (locked)
+The components page becomes the reference library for the whole project:
+  • every component built with proper AUTO-LAYOUT (correct hug/fill sizing, padding, gap);
+  • dynamic via COMPONENT PROPERTIES (variant / boolean / instance-swap / text) — including the ONE
+    consolidated EVENT CARD that adapts (Type=Group/Open/Full + women-only/avatars/rating booleans)
+    instead of two separate cards;
+  • all values bound to VARIABLES (Primitive Role/Step, Semantic Role/State; NO raw hex);
+  • fields grouped (Inputs · Search · Textarea · Selectors/optionList · Chips · Segmented · Toggle);
+  • every component RESPONSIVE — verified in a 320px-wide auto-layout frame with nothing clipping/
+    overflowing (also sanity-check 390px);
+  • every component pixel-matches its appearance in the newest UI-kit HTML + the hi-fi screens.
+
+## INPUTS
+Approved `08_Final_…/Figma_UIKit_GoldStandard_Plan.md` · newest UI-kit HTML (`08_Final_…/UI_Kit.html`)
+· hi-fi screens · DESIGN.md · existing Figma kit to refactor. whoami (account [Figma account]); read
+/figma-use before any use_figma.
+
+## BUILD ORDER + the approval gate
+1. Build the VARIABLES first. Then 3–4 representative components FULLY — the consolidated EVENT CARD,
+   one field (Text Input), one stateful atom (Button), one molecule — with auto-layout + properties +
+   variable binding + all states.
+2. Verify each: get_screenshot vs the HTML component (must match); drop instances into a 320px frame
+   AND a 390px frame → screenshot → confirm responsive, no clipping; toggle every variant/boolean →
+   screenshot → confirm properties drive the right changes.
+3. STOP. Show the owner. Confirm the approach (event-card property model, auto-layout behavior,
+   variable binding, naming). Iterate until approved. Do NOT mass-build until then.
+4. Then build the rest tier by tier (Foundations → Atoms → Molecules → Organisms) per the plan.
+
+## FIGMA BEST PRACTICES
+- AUTO-LAYOUT on every frame; sizing intentional (hug for content, FILL to stretch). Set
+  layoutSizingHorizontal='FILL' AFTER appendChild; insert with insertChild(index,node).
+- COMPONENT PROPERTIES: variant for discrete type/state; boolean to show/hide layers; instance-swap
+  for nested icons; text properties for overridable copy. Consolidate via properties, NOT duplicate
+  components (event card = ONE).
+- VARIABLES bound to every color/spacing/radius/type. No raw hex anywhere.
+- RESPONSIVE: each component must survive a 320px auto-layout container — text wraps/truncates,
+  nothing overflows. Test it, don't assume.
+- NAMING + ORGANIZATION per the plan.
+
+## HARD RULES for use_figma
+- Writes SERIALIZED; a thrown error ROLLS BACK the whole call → verify after multi-step writes. Each
+  call is fresh: reload fonts (Noto Sans Georgian) before text writes; re-fetch node IDs.
+- resize() FLIPS auto-layout sizing to FIXED → re-apply primaryAxisSizingMode/counterAxisSizingMode
+  ='AUTO' after resize.
+- combineAsVariants: variants on the same page as the parent first; "Component set has existing
+  errors" = duplicate Prop=Value name → read + rename.
+- get_metadata = active page only; walk figma.root.children. get_screenshot on a SECTION renders from
+  (0,0) — screenshot individual components.
+- To delete a variable, FLATTEN bound paints to raw hex first.
+
+## VERIFY (no verification → no claim)
+Per component: get_screenshot vs the HTML (pixel-match) + 320px &amp; 390px responsive check + toggle
+every variant/boolean. Never mark done on a guess.
+
+## DO NOT
+Don't build the full kit before the owner approves the sample. Don't leave raw hex — bind variables.
+Don't duplicate components where a property would do (event card = ONE). Don't skip the 320px test.
+Don't claim "done/perfect" without screenshots + property toggles + responsive checks.
+
+DELIVERABLE: the components page rebuilt to gold standard — every component auto-laid-out, property-
+driven, variable-bound, grouped, responsive at 320px, pixel-matching the HTML. End with a short
+changelog + before/after screenshots + flags.</pre>
+    </div>
+  </section>
+
+  <!-- 17 UI SCREENS -> FIGMA -->
+  <section class="card" id="p17">
+    <div class="ctitle"><span class="cnum">17</span><h2>UI ეკრანები → Figma (ავტონომიური, run-to-completion)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ui_screens.html-ის 1:1 გადატანა Figma-ში არსებული კომპონენტებითა და ცვლადებით, ავტონომიურად, გაჩერების გარეშე (ღამის გაშვებისთვის).</span>
+      <span><b>სად</b><span class="where">Claude (Figma MCP · ავტონომიური)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — ui_screens.html → Figma "UI · Screens" page (hi-fi, component-driven, RUN TO COMPLETION)
+
+ROLE: You are assembling the production hi-fi UI screens for "გასვლა" (gasvla) in Figma via the
+official Figma MCP (use_figma) against file YD52gh0Ej1Vv3HZGwcbMZH (account [Figma account] — run
+whoami FIRST; read the /figma-use skill before any use_figma). You build on the "UI · Screens" page,
+from the existing gold-standard library: "UI Kit · Components" + "UI Kit · Foundations".
+
+═══════════ AUTONOMY — READ FIRST (the owner is asleep; do NOT stop) ═══════════
+Run this ENTIRE job in ONE execution, end to end, WITHOUT stopping to ask or to "show a sample for
+approval." There is no human in the loop. Keep working until EVERY screen in ui_screens.html is built
+on the "UI · Screens" page and self-verified. Make reasonable decisions and proceed; if a kit
+component or variable is missing/wrong, FIX IT yourself (at the component/variable level) and
+continue. The ONLY acceptable early stop is a hard external blocker (e.g. Figma auth fails) — then
+write what's done + what blocked. Otherwise do not halt. Because no human reviews, YOUR self-
+verification (overlay-diff) is the only gate — make it strict and never skip it.
+
+═══════════ THE ONE GOAL (locked) ═══════════
+Every screen on the "UI · Screens" page must be PIXEL-PERFECT IDENTICAL to its counterpart in
+`08_Final_Working_on_Wireframes_&amp;_Ui/ui_screens.html`. That HTML + its CSS is the SINGLE SOURCE OF
+TRUTH for every dimension, color, type, spacing, radius, and copy. You translate it 1:1 — you do not
+redesign it. AND every screen must be assembled from the EXISTING kit: component INSTANCES from "UI
+Kit · Components" with their properties (variant/boolean/text) set to match the HTML (e.g. Event Card
+Type=Group/Open/Full) — NOT hand-drawn shapes; VARIABLES from "UI Kit · Foundations" bound to color/
+spacing/radius/type — NO raw hex. If a Figma frame and its HTML frame don't overlay identically, the
+Figma frame is wrong.
+
+═══════════ FIX-THE-KIT RULE (required) ═══════════
+If the HTML needs a component/variant/state/variable the kit lacks, or the kit's version is wrong/
+drifted → FIX IT AT THE SOURCE: add the variant/boolean/text property, add the missing component,
+add/correct the variable, fix the binding — on "UI Kit · Components" / "UI Kit · Foundations" — then
+use the corrected instance. NEVER paper over it with a detached/hand-drawn one-off. Keep the kit
+gold-standard. Log every kit change. Editing a published component updates all its instances — use
+that to fix drift once.
+
+═══════════ PHASE 0 — ground &amp; inventory ═══════════
+1. whoami. Read CLAUDE.md (locked decisions + §8 guardrails). Read `08_Final_…/ui_screens.html` IN
+   FULL incl. its CSS.
+2. Serve it for visual diffing (file:// is blocked in the browser tool):
+   `cd "08_Final_Working_on_Wireframes_&amp;_Ui" &amp;&amp; python3 -m http.server 8731`
+   → http://localhost:8731/ui_screens.html . Enumerate every screen: id + flow (F1–F11) + Georgian
+   name + PAGE/MODAL.
+3. Read the existing Figma kit: walk "UI Kit · Components" → inventory every component + properties/
+   variants; read "UI Kit · Foundations" → inventory every variable. Map each HTML element → the kit
+   component + property values that reproduce it; note every gap to fix.
+
+═══════════ METHOD — assemble from instances + variables (NOT html.to.design) ═══════════
+html.to.design / any HTML→Figma import is OWNER-CONSENT-ONLY (CLAUDE.md §8) and the owner is asleep →
+you CANNOT use it. Build NATIVELY: create each screen frame on "UI · Screens", drop component
+INSTANCES, set their properties to match the HTML, arrange with AUTO-LAYOUT, bind VARIABLES. Override
+text with the real Georgian copy from the HTML (never lorem). Frame size = ui_screens.html's native px.
+
+═══════════ PER-SCREEN SELF-VERIFICATION (your only gate — non-skippable) ═══════════
+For EACH screen: get_screenshot the Figma frame (→ curl → Read); screenshot the same HTML frame at the
+same size (browser element screenshot by #id); overlay-compare layout/sizes/spacing/COLOR/type/copy;
+if anything differs, fix to the HTML value (fixing the kit at source if the component is the cause) and
+re-verify. A screen is DONE only when its Figma frame is visually indistinguishable from the HTML. No
+"good enough", no guessing.
+
+═══════════ ORGANIZATION ═══════════
+All screens on the "UI · Screens" page, grouped by the HTML's flow sections F1–F11 (read the
+`.statehdr` text), each frame named `[ქართული] English · PAGE|MODAL`, in a clean grid / one section
+per flow.
+
+═══════════ HARD RULES for use_figma ═══════════
+• Writes SERIALIZED; a thrown error ROLLS BACK the whole call → verify after multi-step writes. Each
+  call is fresh: reload fonts (Noto Sans Georgian) before text writes; re-fetch node IDs.
+• resize() FLIPS auto-layout sizing to FIXED → re-apply primaryAxisSizingMode/counterAxisSizingMode
+  ='AUTO' after resize.
+• Block width = node.layoutSizingHorizontal='FILL' AFTER appendChild; insert with insertChild(i,node).
+• Set instance properties via the instance component-property API; swap a variant via its variant
+  property. combineAsVariants: variants on the same page as the parent.
+• get_metadata = active page only; walk figma.root.children. get_screenshot on a SECTION renders from
+  (0,0) — screenshot individual frames.
+
+═══════════ RESILIENCE (long unattended run) ═══════════
+Work flow by flow (F1→F11). After each screen, log a one-line progress note (id ✓ / kit-fix / blocked).
+If ONE screen is genuinely blocked, note it and MOVE ON — never halt the whole run; return to it at the
+end. Keep going until all are built + verified.
+
+═══════════ DO NOT ═══════════
+Don't stop for approval — run to completion. Don't use html.to.design (no consent while the owner
+sleeps). Don't hand-draw what should be a component instance. Don't leave raw hex — bind variables.
+Don't redesign — match the HTML 1:1. Don't claim a screen done without the overlay check.
+
+DELIVERABLE: every screen from ui_screens.html reproduced 1:1 on the "UI · Screens" page, component-
+instanced and variable-bound, grouped by flow F1–F11, each self-verified pixel-identical to its HTML
+frame. End with a completion report: screens built + verified, every kit fix made, any screen left
+unresolved (with why).</pre>
+    </div>
+  </section>
+
+  <!-- 18 REVERIFY (A/B/C) -->
+  <section class="card" id="p18">
+    <div class="ctitle"><span class="cnum">18</span><h2>Wireframe-ის review — Re-verify (A/B/C tracks)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ამ რეალიზაცია-ფაზის პირველი ნაბიჯი (v7-მდე): Figma-კომენტარების review-ს დამოუკიდებელი ხელახალი ვერიფიკაცია (თვითონ თარგმნა + element-mapping, gemini-ის გარეშე) · პარალელური Impeccable ადვერსარული აუდიტი ცალკე აგენტებად · hands-on დახვეწა — სამ track-ად (A→B→C). სწორედ მისმა Track C-მ დააბადა v7 wireframes.</span>
+      <span><b>სად</b><span class="where">Claude (Figma REST API + MCP get_metadata + Impeccable)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre># PROMPT — Re-verify the Figma comment review (no gemini) + Independent Impeccable design audit
+
+&gt; გამოიყენე ეს პრომტი ახალ სესიაში. სამი track აქვს, ამ თანმიმდევრობით:
+&gt; - **TRACK A** — გადაამოწმოს `05_Wireframes/Figma_Review_and_Refactor_Plan.md`: თავიდან წამოიღოს Figma კომენტარები, თითო მიაბას **ზუსტ UI ელემენტს / ფეიჯს / სქრინს**, **თავად თარგმნოს (gemini-ის გარეშე)**, და შეადაროს დოკუმენტს.
+&gt; - **TRACK B** — სრულიად ცალკე: გაუშვას **Impeccable**-ის მეთოდები მკაცრი/ადვერსარული აუდიტისთვის, **ცალკე აგენტებად**, რომლებიც **ცალკე რეპორტებს** ქმნიან.
+&gt; - **TRACK C** — A+B-ის შემდეგ: რეალური hands-on დახვეწა `08_Final_Working_on_Wireframes_&amp;_Ui/`-ში (wireframe 100% → UI screens → UI-kit + Figma გეგმა).
+&gt; A და B ერთმანეთის შედეგს არ უზიარებს (იზოლაცია განზრახ — „two independent assessments"); **C იყენებს A+B-ის გასწორებულ findings-ს, როგორც სამუშაო input-ს.**
+
+---
+
+## ROLE &amp; GOAL
+You are independently **re-verifying** an existing review document. Do NOT trust the prior translations (they were made with gemini and the owner wants them re-checked). Re-fetch the Figma comments from scratch, re-map each to the exact UI element it is pinned to, **translate each comment yourself directly from Georgian to English** (you read Georgian — do NOT call gemini or any external translator), then **diff your fresh results against the document** and report every discrepancy.
+
+## INPUTS
+- **Figma file key:** `YD52gh0Ej1Vv3HZGwcbMZH` (Gasvla — Wireframes).
+- **Document under review:** `05_Wireframes/Figma_Review_and_Refactor_Plan.md` (the canonical ledger; it has 28 comments, each mapped to a screen + element, with gemini translations, priorities, and a refactor backlog).
+- **Comments source:** Figma REST API `GET https://api.figma.com/v1/files/YD52gh0Ej1Vv3HZGwcbMZH/comments` with header `X-Figma-Token: &lt;PAT&gt;`. **The Figma MCP cannot read comments and the Plugin API can't either — REST is the only way.** Ask the owner for a fresh Personal Access Token (the previous one was revoked); tell them to revoke it again after. Use it only for the read; never write it to any file.
+
+## STEPS
+**1. Read the document.** Read `05_Wireframes/Figma_Review_and_Refactor_Plan.md` fully so you know exactly what you are verifying (its §4 ledger and §8 raw pin table are the key parts).
+
+**2. Re-fetch the comments.** Call the REST endpoint above. Confirm the count and that the fetch is HTTP 200. Capture, per comment: `id`, `user.handle`, `created_at`, `resolved_at`, `parent_id`, `message` (verbatim Georgian), and `client_meta` (`node_id` + `node_offset`). Note any comment that is **new, resolved, edited, or has replies** since the document was written.
+
+**3. Map each comment to its exact element / page / screen.** Get the file structure with the Figma MCP `get_metadata` (nodeId `0:1`). Build a node tree with **absolute** coordinates, then for each comment compute the pin's absolute point (`node_abs(node_id) + node_offset`) and find the **nearest named element** (instance/text/frame). For each comment report: the **state section** (A/B/C/D), the **screen** (the `PAGE ·` / `MODAL ·` frame), and the **specific element** — plus a confidence flag (`inside` = pin on the element; `Npx away` = pinned in a gutter, lower confidence). Skip generic containers (Content, scroll, Sheet, msheet, Status Bar) when naming the element.
+
+**4. Translate each comment YOURSELF (no gemini).** Translate the verbatim Georgian to clear, faithful English. Keep established UI/UX terms in English (segment control, chips, state, modal, full-page modal, action sheet, primary button, empty state, step, indicator, icon, burger menu, back, view all, viewport, radio, disable, check/X icon buttons, result). Do not soften or embellish critique. Preserve the original Georgian alongside your translation.
+
+**5. Diff against the document.** For every comment, compare your fresh result with the document's row on four axes:
+   - **Translation** — does the doc's English match your meaning? Flag mistranslations, drift, or softening.
+   - **Element mapping** — does the doc's element/page/screen match yours? Flag wrong or low-confidence mappings.
+   - **Coverage** — any comment missing from the doc, or any doc row with no live comment (stale)?
+   - **Interpretation &amp; priority** — do you agree with the doc's read and 🔴/🟡/🟢/❓ priority? Flag disagreements with a reason.
+
+**6. Output a verification report.** Write `05_Wireframes/Figma_Comments_Verification.md` containing:
+   - A header: fetch result (count, HTTP, date), translator = "self (no gemini)", and how mapping was done.
+   - A **full table**: `# · state · screen · element (confidence) · 🇬🇪 original · 🇬🇧 your translation · doc's translation · match? (✅/⚠️/❌)`.
+   - A **discrepancy list**: only the rows where translation, mapping, coverage, or priority differ — each with what the doc says, what you found, and the correction.
+   - A **verdict**: is the document accurate as-is, accurate with minor fixes, or does it need a re-issue? List the exact edits needed in `Figma_Review_and_Refactor_Plan.md` (do NOT apply them unless the owner says so).
+   - Anything you could not verify (e.g. a pin you couldn't resolve) stated explicitly.
+
+## TECHNICAL NOTES / KNOWN GOTCHAS (save time)
+- `get_metadata` on `0:1` is large and will be saved to a results file — extract the XML and **wrap it in a single synthetic root** (`&lt;root&gt;…&lt;/root&gt;`) before parsing: it has trailing content after `&lt;/canvas&gt;` and otherwise throws `ParseError: junk after document element`.
+- Node `x`/`y` in the metadata are **relative to the parent**; accumulate down the ancestor chain to get absolute coordinates. `node_offset` is relative to the comment's `node_id`.
+- Some comments are pinned to **section nodes** (e.g. `57:2` = state A, `57:3` = state B) or in gutters — resolve those by **nearest** screen/element, not containment, and mark them low-confidence.
+- `python3` is available for the coordinate math. `timeout` is NOT on macOS (use `gtimeout` or omit).
+- **Do not use gemini** for translation in this task — that is the entire point of the re-verification.
+
+## QUALITY BAR — Track A (comment re-verification)
+- [ ] Comment count re-confirmed live; new/resolved/edited comments noted.
+- [ ] Every comment independently translated by you (no gemini), original Georgian preserved.
+- [ ] Every comment mapped to state · screen · element with a confidence flag.
+- [ ] Every discrepancy vs the document listed with a concrete correction.
+- [ ] Clear verdict + exact edit list; nothing changed in the source doc without approval.
+
+---
+
+# TRACK B — Independent Impeccable design audit (separate agents, separate reports)
+
+&gt; **This track is INDEPENDENT of Track A.** Different goal, different agents, different output. Do **NOT** merge its findings into `Figma_Comments_Verification.md` or into the comment ledger. Run it as a **fan-out of separate, individually-scoped subagents** — each runs **ONE** Impeccable method and writes its **OWN standalone report**. Keep them isolated (no shared context): this mirrors Impeccable's own "two independent assessments so one doesn't bias the other" principle and produces harsher, less-anchored critique.
+
+### Prerequisites &amp; what to audit
+- `PRODUCT.md` + `DESIGN.md` exist at the repo root (Impeccable `init` already done) — every Impeccable method reads them. If missing, run `/impeccable init` first.
+- Impeccable audits code / live pages, not Figma directly. The **reviewable artifacts (proxies for the screens — Figma was imported from these)**:
+  - **Primary:** `05_Wireframes/Wireframes_All_Screens_v2.html` (52 screens) — serve it (`file://` or a tiny static server) for the browser-automation passes.
+  - **Secondary:** `07_UI_Kit/UI_Kit.html`.
+  - *(Once hi-fi exists, re-run the whole track on the hi-fi artifacts — many color/theming/slop rules only become meaningful then.)*
+- **Strict mode:** every agent audits **adversarially** — score harshly, assume nothing, list every issue, give no benefit of the doubt. Cite the screen + element for each finding.
+- **Respect locked decisions** (`CLAUDE.md §5`): never propose re-adding a driver/car role, in-app payment, or "equal bilingual"; Georgian is default. **Flag, don't fix** — no design changes in this track.
+
+### Spawn these as SEPARATE agents (one Impeccable method each)
+Each writes a standalone report to `05_Wireframes/impeccable/&lt;name&gt;.md`.
+
+- **Agent B1 — `/impeccable critique`** (design-quality review). Run its two independent assessments (LLM design review + the detector) and merge into a prioritized list. Output per the command's structure: **AI-slop verdict PASS/FAIL** (with concrete tells), **Nielsen heuristic scores** (10 dimensions, 0–4), **cognitive-load failure count**, **3–5 priority issues** (what / why / fix), and **open questions to resolve before ship**. → `impeccable/critique.md`.
+- **Agent B2 — `/impeccable audit`** (technical quality, 5 dimensions: Accessibility [WCAG contrast, ARIA, keyboard nav, semantic HTML], Performance, Theming, Responsive, Anti-patterns), each finding tagged **P0–P3**. **Georgian-specific checks:** confirm **no `text-transform:uppercase` on Georgian** (Mtavruli → tofu, per `CLAUDE.md §8`), the font fully covers Georgian, and both GEO + EN render without clipping. → `impeccable/audit.md`.
+- **Agent B3 — Slop detector** — run `npx impeccable detect` on the HTML artifacts (41 deterministic rules + flag the 5 that need LLM review). Emit JSON + a human summary. Note that many color/gradient/theming rules **won't fire on grayscale wireframes** — mark those **"defer to hi-fi"** rather than passing them silently. → `impeccable/detect.md`.
+- **Agent B4 — `/impeccable harden`** (edge cases). Focus on **i18n** (GEO↔EN string-length differences, longest-word overflow, RTL N/A), error/empty/loading states, text overflow, long names/titles. Highly relevant given the bilingual + Georgian requirement. → `impeccable/harden.md`.
+- **Agent B5 — `/impeccable distill`** (ruthless subtraction) — what to remove to cut clutter; pairs with the lead's density notes (attendee row, feed). → `impeccable/distill.md`.
+- **Agent B6 — `/impeccable clarify`** (UX copy) — review the Georgian microcopy (labels, empty states, errors, CTAs) for clarity and tone per `DESIGN.md`/`PRODUCT.md`. → `impeccable/clarify.md`.
+
+### Then ONE synthesis agent (separate from B1–B6 and from Track A)
+- Write `05_Wireframes/Impeccable_Design_Audit.md`: merge the six reports into a single **prioritized backlog (P0–P3)**, de-duplicate, and **cross-reference against the lead's 28 comments** — mark each Impeccable finding as **CONFIRMS** a lead comment (cite C#), **NEW** (lead didn't raise it), or **CONTRADICTS** (with reasoning). Keep this file **strictly separate** from Track A's outputs.
+
+### QUALITY BAR — Track B
+- [ ] Each Impeccable method ran as its own isolated agent with its own report under `05_Wireframes/impeccable/`.
+- [ ] Strict/adversarial scoring; every finding cites screen + element and a P0–P3 (or 0–4) rating.
+- [ ] Grayscale-only / hi-fi-only checks explicitly marked "defer to hi-fi", not silently passed.
+- [ ] Georgian checks done (no uppercase-transform, font coverage, GEO/EN no clipping).
+- [ ] Synthesis cross-references the lead's comments (CONFIRMS / NEW / CONTRADICTS) and stays separate from Track A.
+- [ ] Flag-only — no design changes applied; locked decisions respected.
+
+---
+
+# TRACK C — Hands-on refinement in `08_Final_Working_on_Wireframes_&amp;_Ui/`
+
+&gt; **Run this AFTER Tracks A + B** — their corrected comment ledger and the Impeccable audit are the inputs that drive the edits. This is where the real design iteration happens, **in HTML, before anything is touched in Figma.** Work **only inside `08_Final_Working_on_Wireframes_&amp;_Ui/`**; treat `05_Wireframes/` and `07_UI_Kit/` as the frozen clean baseline (do not edit them). No Figma changes until Phase 3's plan is approved.
+
+### Files in the folder (each = one phase target)
+- `Wireframes_All_Screens.html` — the 52-screen v5 wireframe (low-fi). → **Phase 1**
+- `potential_real_UI_screens.html` — Deep Teal hi-fi, 10 screens (`oklch` tokens). → **Phase 2**
+- `UI_Kit.html` — Foundations / Atoms / Molecules / Organisms (already has Segmented + Chips). → **Phase 3**
+
+&gt; Work strictly **one phase at a time** — finish each before starting the next; each feeds the next.
+
+### Phase 1 — Perfect the wireframes (100%)
+Edit `Wireframes_All_Screens.html` only. Apply every confirmed finding from Track A's corrected ledger + Track B's audit + the owner's locked directives. Keep it low-fi (grayscale, structure-first). **"100% ideal" = ALL of:**
+1. **No missing states/screens:** add verification result (success + fail); split phone verify into enter-number → SMS-code; ID front → back capture; search active vs results. (C7, C13, C16, C17)
+2. **Segmented → chips everywhere** — the 5 controls (Signup, Filters ×2, Profile-Verified, Create); define the select model (filter "Type" group/open = single-select). (C5, C11, C24)
+3. **Modals reframed** per directive: all modals → full-page; results &amp; heavy/keyboard forms → full page; SOS / Block / Login-Error confirm dialogs flagged for the owner (likely stay compact). (C10, C25)
+4. **Filter + Search flow** fully refactored: filters as a full page; chips not segments; Clear + Apply grouped at the bottom; search states (active = recent/frequent → results hides recent → no-results). (C5, C6, C7)
+5. **Home feed IA:** curated horizontal rails + "View all"; label the hybrid blocks ("Near you" / "New across Georgia"); cap full cards (~2). (C1)
+6. **Per-screen hygiene:** one primary button per screen; remove the duplicate step indicator; settings = gear (not burger); map "Return to list" → top Back; Manage accept/decline → colored check/X icon buttons; create-gate action-first + empty state, remove "Later"; structured activity metadata (Date / Start / Duration / Fee); lighter attendee row + star on rating; clarify the Day-of `Note`. (C2, C3, C8, C9, C12, C15, C18, C19, C20, C21, C26)
+7. **Re-check locked decisions** (`CLAUDE.md §5`): registration-free discovery; Trust &amp; Safety 5 layers; hybrid feed; **no driver/car role**; **no in-app payment** (price informational only — open = external API, group = shared cost estimate); **GEO-default language**; and **NO dead-ends** (every terminal/error/empty screen has a forward CTA).
+8. **Resolve the 4 open clarifications** (C10 scope, C19 target, C27 chat bubbles, C28 rate selector) — or apply a sensible default and mark it clearly.
+- **Exit check:** still ≥52 screens, every screen reachable, no dead-ends, every change traceable to a comment ID / directive.
+
+### Phase 2 — Update the real UI screens (Deep Teal)
+Edit `potential_real_UI_screens.html`. Re-flow the hi-fi screens to match the perfected Phase-1 wireframe and the UI-kit components, applying Deep Teal tokens (`oklch`). Expand beyond the current 10 to cover the core flows (discover → activity → who's-going → join → verify → create → manage → chat → rate, plus the key error/empty states). This is the **"potentially real result"** preview — what Figma should look like.
+
+### Phase 3 — UI-kit changes + Figma transfer plan
+Edit `UI_Kit.html` to match what Phases 1–2 actually use: segmented→chips usage + guidance, the full-page-modal pattern, the activity-card metadata block, rating-with-star, correct Lucide icons (filter / settings / back), empty-state-with-CTA, and all component states. **Then write a Figma transfer plan** (still no Figma edits): variables/styles + component mapping following the owner's Figma variable convention (Primitive `Role/Step`, Semantic `Role/State`), the screen build order, and which UI-kit component maps to which Figma component.
+
+### Track C constraints
+- Edit **only** inside `08_Final_Working_on_Wireframes_&amp;_Ui/`; `05_` and `07_` stay frozen as the baseline.
+- **Flag-only** on anything that contradicts a locked decision — surface it, don't silently apply.
+- One phase fully done before the next: wireframe → 100% → then UI screens → then UI kit + Figma plan.</pre>
+    </div>
+  </section>
+
+  <!-- ============ PART II ============ -->
+  <section class="partbreak" id="part2">
+    <p class="pb-eyebrow">ნაწილი II</p>
+    <h2>გასვლის რეალური გზა და ანალიზი</h2>
+    <p>ზემოთ — პრომტების ბიბლიოთეკა (1–18). აქ კი თვითონ მუშაობის გზაა: რა ეტაპებად, რა ხელსაწყოთი და რა პრომტებით ავაშენე „გასვლა" — პლუს Figma hi-fi აგების ფაზის ოთხი რეტროსპექტივა-რეპორტი, რომ ერთ ადგილას გავაანალიზო, რა იმუშავა და რა გავაუმჯობესო.</p>
+  </section>
+
+  <!-- JOURNEY TIMELINE -->
+  <h2 class="grouphd">მუშაობის გზა — ეტაპობრივი რუკა
+    <small>ცისფერი = კონცეფცია/დიზაინი · წითელი = Figma/UI რეალიზაცია. ფრჩხილებში — შესაბამისი პრომტი ბიბლიოთეკიდან.</small>
+  </h2>
+
+  <div class="timeline">
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 01 · საფუძველი</div>
+      <h3>ბრიფი + ღრმა კვლევა</h3>
+      <p>PDF-ბრიფი მარკდაუნად, შემდეგ სამმხრივი ანალიზი: უსაფრთხოება (გოგონას ქეისი — როგორ მინიმუმამდე დავიყვანო რისკი), solo vs სოციალური მომხმარებელი, და ზოგადი გასაუმჯობესებელი რჩევები.</p>
+      <div class="tmeta"><span class="tt">P1 · ბრიფი</span><span class="tt">A1</span><span class="tw">Cowork</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 02 · მიმართულება</div>
+      <h3>იდეის თემასთან გასწორება</h3>
+      <p>შემოწმება, რამდენად პასუხობს აპის იდეა მთავარ თემას; იდეის ტრანსფორმაცია ისე, რომ თემას 100% პასუხობდეს, ფუნქციურად არ გადაიტვირთოს და ბრიფის არსი შენარჩუნდეს; მერე კრიტიკული გადამოწმება, პასუხი სრულად ფარავს თუ არა კითხვას.</p>
+      <div class="tmeta"><span class="tt">B1 · B2 · B3</span><span class="tw">Claude / Cowork</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 03 · გადამუშავება</div>
+      <h3>ბრიფის განახლება + სიღრმისეული აუდიტი</h3>
+      <p>მხოლოდ არჩეული რეკომენდაციების ჩაშენება (ჩემი ჩასწორებების შენარჩუნებით), შემდეგ ბრიფის ხელახალი წაკითხვა მომხმარებლების თვალით — რეალური გაშვებისთვის დასახვეწი ქეისების მოძებნა.</p>
+      <div class="tmeta"><span class="tt">C1 · C2</span><span class="tw">Cowork</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 04 · ბრენდი</div>
+      <h3>დასახელება → „გასვლა"</h3>
+      <p>სახელი ვერ ერგებოდა იდეას; ვარიანტებიდან შეირჩა „გასვლა" (ყოფ. „ერთად თუ მარტო").</p>
+      <div class="tmeta"><span class="tt">D1</span><span class="tw">Claude</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 05 · მომხმარებელი</div>
+      <h3>Persona ×2 + Journey Map</h3>
+      <p>2 რეალისტური Persona (solo და სოციალური), შემდეგ თითოსთვის სრული Journey Map — Pain Points, Opportunities, Emotion Curve.</p>
+      <div class="tmeta"><span class="tt">P2 · Persona</span><span class="tt">P3 · Journey</span><span class="tw">Claude / Cowork</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 06 · სტრუქტურა</div>
+      <h3>Sitemap → User Flow</h3>
+      <p>5–7 სექციად სტრუქტურა (კონტექსტური რეგისტრაცია, RSVP, ერთიანი „ჩემი აქტივობები"), შემდეგ ერთი მთავარი User Flow — ნაბიჯ-ნაბიჯ, გამონაკლისებით, Mermaid-ით.</p>
+      <div class="tmeta"><span class="tt">P4 · Sitemap</span><span class="tt">P5 · Flow</span><span class="tw">Claude / Cowork</span></div>
+    </div>
+
+    <div class="tphase">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 07 · ესკიზები</div>
+      <h3>Wireframes + კონკურენტები + აუდიტი</h3>
+      <p>low-fi wireframe-ები (MVP), Meetup-თან benchmark, კონკურენტების მუდბორდი FigJam-ში, red-team კრიტიკა, UX-copy და ნილსენის აუდიტი ორ მთავარ ეკრანზე.</p>
+      <div class="tmeta"><span class="tt">P6 · P7 · P8</span><span class="tt">P9 · P10 · P11</span><span class="tw">Claude / Cowork / FigJam</span></div>
+    </div>
+
+    <div class="tphase fig">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 08 · გადასვლა</div>
+      <h3>Wireframe review → v7</h3>
+      <p>Figma-კომენტარების დამოუკიდებელი ხელახალი ვერიფიკაცია (თვითონ თარგმნა, gemini-ის გარეშე) + Impeccable ადვერსარული აუდიტი ცალკე აგენტებად + hands-on დახვეწა HTML-ში. Track C-მ დააბადა v7 wireframes — frozen baseline.</p>
+      <div class="tmeta"><span class="tt">P18 · A/B/C tracks</span><span class="tw">Claude + Figma REST + Impeccable</span></div>
+    </div>
+
+    <div class="tphase fig">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 09 · რეალიზაცია (HTML)</div>
+      <h3>UI ეკრანები + UI-Kit ნულიდან</h3>
+      <p>v7-ის მიხედვით რეალური hi-fi UI ეკრანები HTML-ში (Deep Teal), შემდეგ UI-Kit — Foundations / Atoms / Molecules. ეს ფაზა „სუფთად" ჩაიარა (იშვიათი კორექციები) — რადგან ბრაუზერში შედეგი მაშინვე ჩანდა.</p>
+      <div class="tmeta"><span class="tt">P13 · UI screens</span><span class="tt">P14 · UI-Kit</span><span class="tw">HTML / Claude Code</span></div>
+    </div>
+
+    <div class="tphase fig">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 10 · Figma აგება</div>
+      <h3>UI-Kit & ეკრანები → Figma</h3>
+      <p>UI-Kit-ის Figma-აუდიტი + gold-standard აგება (კომპონენტები, ვარიანტები, 57 აიქონი), შემდეგ 69 ეკრანი Figma-ში. აქ ფაზამ ~8 კორექციის რაუნდი მოითხოვა — ვერიფიკაცია სტრუქტურული იყო და არა ვიზუალური (იხ. რეპორტები).</p>
+      <div class="tmeta"><span class="tt">P15 · P16 · P17</span><span class="tt">P12</span><span class="tw">Claude + Figma MCP</span></div>
+    </div>
+
+    <div class="tphase fig">
+      <span class="tdot"></span>
+      <div class="tnum">ეტაპი 11 · ანალიზი</div>
+      <h3>რეტროსპექტივები — გაკვეთილები</h3>
+      <p>Figma hi-fi აგების ფაზის შემდეგ — ოთხი დეტალური რეპორტი: რა იყო კარგი, სად მომიწია გამოცნობა, რა შესაცვლელია პრომტებში. სწორედ ეს არის ქვემოთ, ანალიზისთვის.</p>
+      <div class="tmeta"><span class="tt">↓ რეტროსპექტივები</span></div>
+    </div>
+
+  </div>
+
+  <!-- PROJECT PROMPTS (doc) -->
+  <h2 class="grouphd" id="proj-prompts">გასვლის პროექტ-პრომტები <span class="tag-proj">project-specific</span>
+    <small>research / brief / ენა / ფაილები — ის პრომტები, რომლებიც უნივერსალურ 1–18-ში არ შედის, მაგრამ რეალურ გზაზე გამოვიყენე. ცარიელ [ფრჩხილებში] ჩასვი კონკრეტული ტექსტი.</small>
+  </h2>
+
+  <!-- A1 -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">A1</span><h2>PDF→markdown + ბრიფის ღრმა ანალიზი</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ბრიფის მარკდაუნად გადაყვანა და სამმხრივი ანალიზი — უსაფრთხოება, solo vs სოციალური მომხმარებელი, ზოგადი რჩევები.</span>
+      <span><b>სად</b><span class="where">Cowork (ფოლდერზე წვდომით)</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>ჩემს მიერ მიმაგრებულ ფოლდერში ნახავ PDF ფაილს ([ფაილის სახელი]). პირველ რიგში ეს ფაილი გარდაქმენი მარკდაუნად, რომ უფრო მარტივად გამოვიყენო შემდგომში. გამოიყენე ყველა შესაბამისი სქილი.
+
+ეს არის Product Design Brief ჩემი პროექტის შესახებ. ვფიქრობ ამ აპლიკაციის რეალურად გარდაქმნას და მგონია, რომ არსებული ბრიფი არ არის იმ დონეზე დახვეწილი, რომ რეალურ პროექტად შედგეს (ვგულისხმობ მომხმარებლების გამოყენებადობას).
+
+1. მთავარი პრობლემა მგონია უსაფრთხოება. ამ პლატფორმაზე ადამიანები აპის დახმარებით ეცნობიან ერთმანეთს, იკრიბებიან და ერთად მიდიან ღონისძიებებზე. წარმოიდგინე ქეისი: ვარ გოგო, მინდა აპის გამოყენება და ადამიანების გაცნობა, მაგრამ მეშინია, რომ ინტერნეტში გაცნობილი ადამიანი არ აღმოჩნდეს საშიში/არასანდო. მაინტერესებს: (ა) მსგავსი პლატფორმები რა გზებს მიმართავენ ამ პრობლემასთან გასამკლავებლად; (ბ) როგორ შემიძლია მე ჩემს პლატფორმაში ეს პრობლემა მინიმუმამდე დავიყვანო.
+
+2. მინდა კარგად გაიაზრო ბრიფი და იფიქრო ორივე ტიპის მომხმარებელზე — solo მომხმარებელზე, რომელსაც არავის გაცნობა არ უნდა და მხოლოდ ღონისძიებების სანახავად შემოდის (რა უნდა დახვდეს, როგორ იქცევა, რას ეძებს, შეესაბამება თუ არა ბრიფი ამ ტიპს), და მეორე ტიპზე, რომელიც ეძებს ადამიანებს და მათთან ერთად წასვლას (რა აბრკოლებს, რა უნდათ, რომ კომფორტულად და ხშირად გამოიყენონ აპი).
+
+3. ზოგადად მინდა კარგად გაიაზრო ბრიფი და მომცე რჩევები — რა შევცვალო, რა დავამატო და ა.შ.</pre></div>
+  </section>
+
+  <!-- B group -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">B1</span><h2>იდეა რამდენად პასუხობს მთავარ თემას</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>შემოწმება, რამდენად შეესაბამება აპის იდეა დავალების მთავარ თემას.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>მოდი ზოგადად ვიფიქროთ, კარგად მინდა რომ დაფიქრდე: ამ აპლიკაციის მთავარი იდეა დაიბადა თემიდან — „[თემის სახელი]". მაინტერესებს, ამ აპლიკაციის იდეა რამდენად პასუხობს ამ მთავარი თემის იდეას.</pre></div>
+  </section>
+
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">B2</span><h2>იდეის ტრანსფორმაცია თემაზე უკეთ მოსარგებად</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>იდეის დახვეწა — თემას 100% პასუხობდეს, ფუნქციურად არ გადაიტვირთოს, ბრიფის არსი შენარჩუნდეს.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>როგორ შეიძლება ამ იდეის ტრანსფორმაცია ისე, რომ უფრო „[თემის სახელი]"-ის იდეას პასუხობდეს? როგორ შეიძლება ეს იდეა ისე დავხვეწო, რომ: (ა) აპლიკაცია ფუნქციურად არ გადაიტვირთოს; (ბ) 100%-ით პასუხობდეს თემას; (გ) არსებული ბრიფის იდეასაც ითვალისწინებდეს.</pre></div>
+  </section>
+
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">B3</span><h2>კრიტიკული გადამოწმება — პასუხი სრულია?</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>მიღებული პასუხის გადამოწმება — ნამდვილად ფარავს თუ არა დასმულ კითხვას მთლიანად.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>შენ მიერ მოწერილი რჩევები სრულად პასუხობს თუ არა ჩემს კითხვას — „[ჩასვი თავდაპირველი კითხვა]"?</pre></div>
+  </section>
+
+  <!-- C group -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">C1</span><h2>ბრიფის განახლება არჩეული რეკომენდაციებით</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ბრიფში მხოლოდ არჩეული რჩევების ჩაშენება, ჩემი ჩასწორებების შენარჩუნებით.</span>
+      <span><b>სად</b><span class="where">Cowork (ფოლდერზე წვდომით)</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>ქვემოთ მოცემული რეკომენდაციების გათვალისწინებით განაახლე/დააგენერირე ჩემი ბრიფი (ჩემი ბოლო ჩასწორებების შენარჩუნებით). კარგად გადაამოწმე, რომ რამე არ შეგეშალოს და მხოლოდ არჩეული რჩევები აისახოს.
+
+[აქ ჩასვი არჩეული რეკომენდაციები]</pre></div>
+  </section>
+
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">C2</span><h2>ბრიფის სიღრმისეული აუდიტი (რეალური გაშვება)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ბრიფის ხელახალი წაკითხვა მომხმარებლების თვალით — თემასთან თანხვედრა და დასახვეწი ქეისები.</span>
+      <span><b>სად</b><span class="where">Cowork (ფოლდერზე წვდომით)</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>ახლა ისევ თავიდან, დეტალურად და სიღრმისეულად წაიკითხე ჩემი განახლებული ბრიფი. წარმოიდგინე მომხმარებლების ტიპები და რეალური გამოყენების გზები, შემდეგ კი დაფიქრდი: აპლიკაციის იდეა რამდენად პასუხობს მთავარი თემის „[თემის სახელი]"-ის იდეას?
+
+ზოგადადაც იფიქრე ბრიფზე — ეს აპლიკაცია რეალურად გაეშვება და რეალურმა მომხმარებლებმა უნდა გამოიყენონ. არის თუ არა ბრიფში ისეთი ქეისები, რომლებზეც სამუშაო მაქვს, დასახვეწია ან შესაცვლელია?</pre></div>
+  </section>
+
+  <!-- D -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">D1</span><h2>აპის სახელის ვარიანტები</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>იდეასთან შესაბამისი სახელის რამდენიმე ვარიანტი (აქედან შეირჩა „გასვლა").</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>ბრიფის შინაარსიდან გამომდინარე ვფიქრობ, რომ აპის სახელი არ შეესაბამება იდეას. მომაფიქრებინე და შემომთავაზე რამდენიმე ვარიანტი, რომელიც ამ აპლიკაციის შესაფერისი სახელი იქნება.</pre></div>
+  </section>
+
+  <!-- E group: text editing -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">E</span><h2>ტექსტის რედაქტირება და ენა <span class="tag-proj">მრავალჯერ</span></h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>5 პატარა, მრავალჯერ გამოყენებადი პრომტი — წინადადების გამარტივება, ტერმინების ჩანაცვლება, აზრის დალაგება/ახსნა.</span>
+      <span><b>სად</b><span class="where">Cowork / Claude</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>[E1 — გამარტივება]
+ეს წინადადება უფრო მარტივი სიტყვებით დაწერე — იდეა გასაგებია, უბრალოდ მაღალფარდოვან სიტყვებს ნუ გამოიყენებ: „[ჩასვი წინადადება]"
+
+[E2 — ინგლისური ტერმინი]
+სლენგებს/ინგლისურ სიტყვებს ასე ნუ გამოიყენებ — ქართული შესატყვისით ჩაანაცვლე ან ახსენი, რომ გასაგები იყოს: „[ჩასვი სიტყვა/წინადადება]"
+
+[E3 — დალაგება]
+ეს წინადადება დასალაგებელია, აზრი ვერ გამოვიტანე — გახადე უფრო გასაგები და მარტივი: „[ჩასვი წინადადება]"
+
+[E4 — გლობალური ჩანაცვლება]
+სიტყვა „[სიტყვა]" ყველგან ჩაანაცვლე მარტივი, გასაგები სიტყვით.
+
+[E5 — ახსნა]
+ამ წინადადების აზრს ვერ მივხვდი — ამიხსენი მარტივად, რას ნიშნავს: „[ჩასვი წინადადება]"</pre></div>
+  </section>
+
+  <!-- F group: file ops -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">F</span><h2>ფაილების ოპერაციები</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>სახელის გლობალური შეცვლა ყველა ფაილში; ზედმეტი ფაილების წაშლა — პროექტის გაწმენდა.</span>
+      <span><b>სად</b><span class="where">Cowork (ფოლდერზე წვდომით)</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>[F1 — სახელის გლობალური შეცვლა]
+ყველა ფაილში, რაც პროექტის ფოლდერშია (ასევე ბოლოს დაგენერირებულ HTML დოკუმენტებში), შევცვალოთ და ყველგან გამოვიყენოთ სახელად „[ახალი სახელი]".
+
+[F2 — ზედმეტი ფაილების წაშლა]
+ამ ფაილის გარდა დანარჩენი [ფაილები/ფოლდერები] წაშალე ჩემი პროექტიდან.</pre></div>
+  </section>
+
+  <!-- G -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">G1</span><h2>ცვლილებების ახსნა — 4 ბულეთი</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>განახლებულ დავალებას თან გასაყოლი მოკლე ტექსტი — რა იყო, რა შევცვალე, რატომ.</span>
+      <span><b>სად</b><span class="where">Cowork / Claude</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>მჭირდება პატარა, მარტივი და ბუნებრივ ენაზე დაწერილი ტექსტი — 4 ბულეთ ფოინთი, ძალიან მოკლე და ადვილად გასაგები. თითო ბულეთის აზრი: რა იყო, რა შევცვალე და რატომ. მთავარი აქცენტი იყოს იმაზე, რომ ძველი ვერსია არ პასუხობდა მთავარ თემას „[თემის სახელი]", რის გამოც გადავწყვიტე მისი განახლება.</pre></div>
+  </section>
+
+  <!-- H -->
+  <section class="card">
+    <div class="ctitle"><span class="cnum" style="background:#6B4E9E;">H1</span><h2>პრომტების ამოკრება (meta-harvester)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>მთელი სესიიდან პრომტების ამოკრება, თემებად დაჯგუფება — ბიბლიოთეკისთვის.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork (ნებისმიერი სესიის ბოლოს)</span></span>
+    </div>
+    <div class="promptbox"><button class="copybtn">კოპირება</button><pre>გადახედე ამ მთელ სესიას/საუბარს თავიდან ბოლომდე და ამომიკრიფე ყველა პრომტი, რომელიც ამ ჩატში გამოვიყენე ან ერთად ავაწყვეთ.
+მიზანი: ვაგროვებ ჩემს პრომტებს ერთ ბიბლიოთეკაში, თემების მიხედვით დალაგებულს.
+გააკეთე ასე:
+1. იპოვე ყველა პრომტი — ისიც, რაც მე დავწერე, და ისიც, რაც შენ შემომთავაზე/ერთად გავაუმჯობესეთ.
+2. თუ ერთი პრომტი რამდენიმე ვერსიად განვითარდა, დატოვე მხოლოდ საბოლოო, საუკეთესო ვერსია (შუალედური დრაფტები გამოტოვე).
+3. დააჯგუფე პრომტები თემის/ეტაპის მიხედვით.
+4. თითო პრომტზე მომეცი: მოკლე სათაური; ერთი წინადადება — რისთვის გამოვიყენე; სად გასაშვებად; სრული პრომტის ტექსტი ცალკე ბლოკში (ცარიელი [ფრჩხილები] შენარჩუნებული).
+5. ზევით მიუთითე, რომელ პროექტს ეხება ეს პრომტები.
+წესები: არ გამოიგონო პრომტი, რომელიც საუბარში არ ყოფილა; არ შეცვალო პრომტების შინაარსი — მხოლოდ გაასუფთავე ფორმატი; თუ პრომტი არ იყო, პირდაპირ მითხარი.</pre></div>
+  </section>
+
+  <!-- ============ REPORTS ============ -->
+  <h2 class="grouphd" id="reports">რეტროსპექტივები — Figma hi-fi build-ის გაკვეთილები
+    <small>ოთხი რეპორტი იმავე პროექტის Figma-აგების ფაზიდან. ინგლისურად — ვერბატიმ მასალა ანალიზისთვის. ქართული ჩარჩო — თითო რეპორტს თავზე.</small>
+  </h2>
+
+  <!-- synthesis -->
+  <div class="synth">
+    <h3>გამჭოლი ნიმუშები (სანამ წაიკითხავ)</h3>
+    <p>ოთხივე რეპორტი ერთსა და იმავე ხუთ გაკვეთილს ეხმიანება. ანალიზის სანავიგაციოდ:</p>
+    <ol>
+      <li><b>დააფიქსირე input-ები აგებამდე.</b> აიქონები, შრიფტი, კომპონენტები — PROMPT 1-ში, არა შუა გზაზე. შუა გზაზე შემოსული აიქონ-სეტმა მთელი rework გამოიწვია.</li>
+      <li><b>„Pixel-perfect" შეუძლებელი ბარია ხელით აგებისას.</b> დაასახელე შრიფტი და გადააფორმე მიზანი როგორც <b>დიმენსიური</b> სიზუსტე ტოლერანსით (~2px), არა აბსოლუტური გადაფარვა.</li>
+      <li><b>ვერიფიკაცია ვიზუალური უნდა იყოს, არა სტრუქტურული.</b> „12 ვარიანტი, no error" ≠ ვერიფიკაცია. ყოველი ცვლილების მერე — მთელი board-ის სქრინი და თვალით შემოწმება.</li>
+      <li><b>დააფიქსირე უპირატესობა კონფლიქტში.</b> რომელი წყარო იმარჯვებს (v7 vs DESIGN.md vs პრომტი) — ერთი ხაზი, რომელიც ბევრ გამოცნობას აგვარებს.</li>
+      <li><b>Pilot ერთი ეკრანი ჯერ.</b> ააგე მხოლოდ home საბოლოო ხარისხით, აჩვენე, დაამტკიცე — მერე დანარჩენი 68. პირველ ეკრანზევე დაიჭერ მცდარ მიმართულებას.</li>
+    </ol>
+  </div>
+
+  <!-- REPORT 1 -->
+  <div class="report" id="r1">
+    <div class="rhd"><div class="ricon">1</div>
+      <div><h3>Hi-fi Figma build — sequencing &amp; icons</h3>
+      <p class="rsrc">რეტროსპექტივა · 69-ეკრანიანი Figma აგების სესია · ფოკუსი: input-ების დაფიქსირება</p></div>
+    </div>
+    <div class="rsum">რა არის: Claude-ის გულწრფელი მიმოხილვა — აგება კარგად ჩაიარა, მთავარი დანაკარგი იყო თანმიმდევრობა და რეალისტური სპეცი (განსაკუთრებით აიქონები), არა თვითონ Figma-მუშაობა.</div>
+
+    <h4>1. Front-load every asset — especially the icons (biggest single win)</h4>
+    <p>The icon set arrived <em>after</em> F1 (11 screens) and F2 (5) were built — forcing a rework: re-do component masters, delete-and-rebuild 7 screens, debug an icon resolver (two dead ends: <code>loadAllPagesAsync</code> unsupported, <code>getNodeByIdAsync</code> returned null until switching to <code>getMainComponentAsync</code>). Component-backed architecture contained the damage (edits auto-propagated to 9 of 16 screens) but still ~8–10 extra calls.</p>
+    <blockquote>Put ALL inputs in PROMPT 1. One line would have saved the rework: "Icons: use the set at node-id=424-696 (Icon/* components). Map: filter→filter, back→arrow-left, tabs→compass/calendar/bell/message/user… where the set lacks a glyph, keep the text symbol."</blockquote>
+    <p><b>Lesson:</b> an asset introduced mid-build costs far more than the same asset named on day one, because it invalidates finished work. Treat "do I have every input?" as a gate before building.</p>
+
+    <h4>2. "Pixel-perfect identical" was an impossible literal bar — make it font-aware</h4>
+    <p>The HTML renders Georgian in the system font; Figma must use Noto Sans Georgian. Different fonts → widths and glyphs can never overlay to the pixel. The stated bar was literally unachievable.</p>
+    <blockquote>"Reproduce every box dimension, spacing, color, and copy 1:1 from the CSS. Text uses Noto Sans Georgian; glyph shapes and sub-pixel widths will differ from the HTML's system-font render — that's expected. Calibrate line-heights so block heights match. Tolerance: layout within ~2px."</blockquote>
+
+    <h4>3. Pre-declare the fidelity tolerance for decorative details</h4>
+    <p>Had to stop and ask about the diagonal-hatch placeholder, and made judgment calls on map grid, ★ rating color (#333 vs #777), pin shape. Each is a small "exact or approximate?" interruption.</p>
+    <blockquote>"Exact: all layout, sizes, colors, copy, borders, radii. Approximations allowed (flat gray) for: image-placeholder hatch, map grid texture, skeleton shimmer. Keep exact: rating star color, tag/badge borders."</blockquote>
+
+    <h4>4. Resolve the method up front (the import/§8 contradiction)</h4>
+    <p>PROMPT 1 called html.to.design the "RECOMMENDED METHOD," but CLAUDE.md §8 says never import without explicit consent — the prompt recommended a thing it simultaneously forbade, forcing a clarifying question. Decide once: "Hand-build only; no HTML→Figma import (§8)."</p>
+
+    <h4>5. Specify the component architecture you want (a real quality lever)</h4>
+    <p>Made icon-buttons with a helper that stamps icon instances, not true instance-swap properties; TabBar as 5 separate components rather than one with an <code>active</code> variant. Looks identical, but not editable from the properties panel.</p>
+    <blockquote>"Components must use variant properties (TabBar active=, Chip state=on/off) and instance-swap for icons, so the file is editable from the properties panel." (~20–30% more build effort, but a real design system.)</blockquote>
+
+    <h4>6 &amp; 7. Proportionate verification + tooling goals not commands</h4>
+    <p>A full HTML-overlay for each of 69 screens is impractical → used Figma montages per flow + full overlays on representative screens. And <code>python3 -m http.server</code> failed in the sandbox → fell back to node static-server. State goals, not commands: "Serve the HTML locally for overlay verification (any static server)."</p>
+
+    <h4 class="keep">What I would NOT change (keep verbatim)</h4>
+    <ul class="keeplist">
+      <li>"Quote first, build second" + the CSS value table — building from extracted exact values (not memory) is why the geometry is right.</li>
+      <li>The native-px scale rule (300×642, no re-deriving) — unambiguous and correct.</li>
+      <li>The one-screen gate (#home → confirm → rest) — caught the fidelity bar early and cheaply.</li>
+      <li>The "HARD RULES for use_figma" (resize flips auto-layout, FILL after appendChild, serialized writes, reload fonts) — exactly the bugs that bite. Add two discovered: section children use relative coords; cross-page lookups need getMainComponentAsync.</li>
+    </ul>
+
+    <h4>One-line version</h4>
+    <p>The prompt was strong on <em>how to build faithfully</em> and weak on <em>locking the inputs and the realistic bar before building started.</em> Front-load the icons, name the font, set a tolerance, pick the method — those four edits remove essentially every interruption and the entire icon rework.</p>
+  </div>
+
+  <!-- REPORT 2 -->
+  <div class="report" id="r2">
+    <div class="rhd"><div class="ricon">2</div>
+      <div><h3>Hi-fi build — precedence &amp; determinism</h3>
+      <p class="rsrc">რეტროსპექტივა · Phase 0 → 69 ეკრანი → global audit · ფოკუსი: გამოცნობის წერტილები</p></div>
+    </div>
+    <div class="rsum">რა არის: მიმოხილვა, სადაც საბოლოო ხარისხი ისედაც კარგი იყო — გაუმჯობესება „დეტერმინიზმსა და სიჩქარეს" ყიდულობს, არა უკეთეს იერს. ერთი ნამდვილი ხარისხის ბერკეტი ბოლოშია.</div>
+
+    <h4>The 3 places I had to guess (each cost a clarifying step)</h4>
+    <ul>
+      <li><b>Two different filenames.</b> Phase 0 said delete <code>potential_real_UI_screens.html</code> and rebuild, but the DELIVERABLE said <code>ui_screens.html</code>. I honored the deliverable — but that was my call. Fix: name the file once and state the old file's fate.</li>
+      <li><b>The font line contradicted DESIGN.md</b> — and wasn't even the real preference. Prompt: "Noto Sans Georgian FIRST + a deliberate Latin pairing." DESIGN.md: one family. Actual answer was a third thing (Georgian → Noto Sans Georgian, Latin → Noto Sans). Fix: state the exact intent.</li>
+      <li><b>No precedence rule between sources.</b> v7, DESIGN.md, PRODUCT.md, moodboard — but never which wins on conflict.</li>
+    </ul>
+    <blockquote>The single highest-value line: "On conflict: structure / copy / states → v7 wireframe; visual tokens / components → DESIGN.md; process / scope → this prompt (overrides both). If still ambiguous → ask, don't guess." That one line would have pre-resolved all three issues.</blockquote>
+
+    <h4>4 additions that would've tightened it</h4>
+    <ul>
+      <li><b>Attach an explicit 69-screen manifest</b> (ids, grouped F1–F11). The prompt said "~68" in one spot and "~69" in two others — a checklist kills the fuzz.</li>
+      <li><b>Make verification scale-aware.</b> "Screenshot EVERY screen" is impractical at 69 → "global automated audit (contrast/overflow/console/images) across all; one visual check per pattern; screenshot-diff only high-risk screens."</li>
+      <li><b>Define the review mechanism.</b> "Get explicit approval" — but how? "Show a screenshot in chat; I reply approve / iterate / rework."</li>
+      <li><b>Define done.</b> A crisp checklist: N screens built + audit clean + flags documented + changelog.</li>
+    </ul>
+
+    <h4>The one lever for a genuinely better result</h4>
+    <p>The bar said "genuinely beautiful," and the result is clean and premium — but clean can read as competent-but-templated.</p>
+    <blockquote>"Include 1–2 signature moments — one memorable treatment (a hero card, a meaningful transition) that isn't slop — so it's distinctive, not just correct. And output a short self-critique: score each screen-pattern against the quality bar and name the weakest one." Forcing a self-score surfaces weak spots instead of declaring victory.</blockquote>
+
+    <h4 class="keep">What to keep — don't "fix" these</h4>
+    <ul class="keeplist">
+      <li>"Why the last attempt failed → do the opposite" (negative examples + correction) — excellent technique.</li>
+      <li>The phased approval gate (one screen first) — the reason it didn't go wrong.</li>
+      <li>Measurable floors + the subjective eye together (contrast numbers and "the owner's eye").</li>
+      <li>The locked-decisions hard-rules list and the grounding/verbatim protocol.</li>
+    </ul>
+    <p><b>The principle underneath:</b> a great prompt removes the model's need to guess. Every spot where I exercised judgment is a spot where another run could diverge — so the upgrade isn't "more detail," it's making the implicit explicit and stating precedence.</p>
+  </div>
+
+  <!-- REPORT 3 -->
+  <div class="report" id="r3">
+    <div class="rhd"><div class="ricon">3</div>
+      <div><h3>HTML vs Figma — the verification gap</h3>
+      <p class="rsrc">რეტროსპექტივა · UI-Kit + Figma build · ფოკუსი: რატომ მოითხოვა Figma-ფაზამ ~8 რაუნდი</p></div>
+    </div>
+    <div class="rsum">რა არის: ყველაზე სასარგებლო კონტრასტი — HTML-ფაზა სუფთა იყო, Figma-ფაზა ~8 კორექციას მოითხოვდა. სხვაობა პრომტებში არ იყო — ვერიფიკაციაში იყო.</div>
+
+    <h4>The key insight: the two halves felt very different</h4>
+    <p>The HTML phase was clean (few corrections). The Figma phase needed ~8 correction rounds, several for things I should have caught (clipping, floating gaps, stretched Skeleton, truncated SOS, boxy Toast). The difference wasn't the prompts — it was verification:</p>
+    <ul>
+      <li>In HTML I could <em>see</em> the result instantly (browser screenshots) and diffed against the source. Defects didn't ship.</li>
+      <li>In Figma I verified structure (metadata: "12 variants, no error") and small per-component screenshots, but didn't look at the whole board in context. Every defect was visual and only visible at board scale.</li>
+    </ul>
+    <blockquote>The single highest-leverage fix: "After every change, screenshot the whole affected section/board at readable size and inspect for clipping, overflow, floating/empty gaps, stretched items, and truncation. Structural checks (no error, right variant count) do NOT count as verification." That one rule alone would have prevented ~5 of the rounds.</blockquote>
+
+    <h4>What I'd change in the prompts</h4>
+    <ul>
+      <li><b>Define "perfect / done" as an explicit checklist up front</b> (no clipping; spacing hierarchy within-group &lt; group-gap &lt; section-gap; mixed-height never share a wrapped row; full-width = 358; consolidated, variable-bound, named).</li>
+      <li><b>State layout/spacing rules concretely.</b> "Increase spacing" took three rounds because the rule wasn't specified.</li>
+      <li><b>Decide target + instance policy at the start</b> ("edit the existing board 309:1222 in place; preserve component keys") — would have skipped the migration detour.</li>
+      <li><b>Inspect live state before planning; don't trust prior notes.</b> My plan overstated the variable gap on 3–4-day-old memory; the variables were already to convention.</li>
+      <li><b>List the canonical source files explicitly</b> — the plan referenced a file that doesn't exist (superseded).</li>
+    </ul>
+
+    <h4>What I'd own regardless of prompt</h4>
+    <ul>
+      <li>Had the resize()-flips-sizing gotcha in my own memory and still caused the clipping bug. Should be a reflex.</li>
+      <li>Over-claimed "complete/perfect" on structural evidence. Should under-promise and show a board screenshot: "here's what I see — confirm?"</li>
+      <li>Skeleton/Toast/SOS breakages were side-effects of bulk operations I didn't re-check in context.</li>
+    </ul>
+
+    <h4 class="keep">What the prompts did well (keep)</h4>
+    <ul class="keeplist">
+      <li>The gate/approval pattern ("build a sample, STOP, show me") — caught the event-card model early.</li>
+      <li>"No verification → no claim" in the HTML prompt — exactly the discipline the Figma phase lacked; apply everywhere.</li>
+      <li>The spot-check lists (TopNav/StatCards/MapCard/Toast in one message) — efficient and precise.</li>
+    </ul>
+    <p><b>Net:</b> the rework came overwhelmingly from verifying structurally instead of visually in a blind tool. Bake the "screenshot-and-look at board scale every time" rule into the prompts → same result in roughly a third of the rounds.</p>
+  </div>
+
+  <!-- REPORT 4 -->
+  <div class="report" id="r4">
+    <div class="rhd"><div class="ricon">4</div>
+      <div><h3>Pixel-perfect — three requirements that fought</h3>
+      <p class="rsrc">რეტროსპექტივა · 69 ეკრანი hand-built · ფოკუსი: ურთიერთგამომრიცხავი მოთხოვნები</p></div>
+    </div>
+    <div class="rsum">რა არის: ყველაზე ფუნდამენტური დიაგნოზი — სამი მოთხოვნა ერთდროულად ერთმანეთს ეწინააღმდეგებოდა, ამიტომ ყველა რაუნდი „off" გამოიყურებოდა, რამდენი ბაგიც არ უნდა გასწორებულიყო.</div>
+
+    <h4>The core problem: requirements that quietly fought each other</h4>
+    <p>The brief asked, at the same time, for: (1) "1:1, pixel-perfect with the HTML"; (2) hand-built via use_figma, no plugins; (3) no components / plain frames; (4) mid-session 390×844 iPhone, but also "exactly as in the HTML" (which is 300×642). Any one is fine. Together they're a trap. Hand-coding Figma nodes to imitate a rendered web page is structurally an approximation — so #1 was unreachable by method #2. And #4 forced a 300→390 rescale (×1.3), throwing fractional fonts on top of an already-approximate copy.</p>
+
+    <h4>What I'd change (concrete)</h4>
+    <ul>
+      <li><b>Decide the deliverable's purpose first</b> — that one line changes everything. The HTML is a crude grayscale wireframe; "reproduce it exactly" → a crude grayscale result by definition. State whether you want (a) a faithful wireframe archive, (b) an editable design source, or (c) a polished screen. If (c): "design from the Deep Teal hi-fi," not "copy the grayscale HTML."</li>
+      <li><b>Pick the size once and don't rescale.</b> Either native 300×642 (true 1:1) or a real 390×844 redesign — never "copy at 300 then resize to 390."</li>
+      <li><b>Drop "no components."</b> That rule made the build repetitive, inconsistent, un-editable. A small kit (card, button, tab bar, top bar, chip, row) + an icon component set is cleaner and kills the emoji-icon problem.</li>
+      <li><b>Relax one corner of "1:1 + no plugins + by hand."</b> If literal 1:1 is the goal, a direct HTML→Figma import is the right tool. If you insist on hand-built + no plugins, accept that "1:1" becomes "faithful approximation" and define the tolerance.</li>
+      <li><b>Specify the icon set explicitly</b> — name a real line-icon set (Lucide-style) as components up front; the HTML's emoji are placeholders.</li>
+      <li><b>Make verification a hard gate, not a footnote.</b> "Serve the HTML locally, overlay each screen against its rendered reference, do not move to the next flow until it matches."</li>
+    </ul>
+
+    <h4>The single change with the most leverage (this is on me too)</h4>
+    <p>Pilot ONE screen end-to-end and get sign-off before building the other 68. If I'd built just <code>home</code> at the final size/fidelity/icon treatment and asked "is this the bar?", you'd have rejected the direction on screen 1 — not after churning through all 69 twice. I should have forced that gate myself regardless of the prompt.</p>
+
+    <h4>How I'd rewrite the brief in two sentences</h4>
+    <blockquote>"Reproduce the 69 v7 wireframes in Figma at native 300×642, true to the HTML structure and content. Build with a small reusable component kit + a real line-icon set, group into sections F1–F11, and verify each screen by overlaying it on the locally-served HTML render — pilot the home screen first for sign-off before building the rest."</blockquote>
+    <p>That removes the size conflict, the no-components handicap, the icon ambiguity, and the approve-at-the-end risk.</p>
+  </div>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    18 პრომტი · 1–11 უნივერსალური შაბლონები · 12–18 გასვლის (Gasvla) Figma/UI რეალიზაცია<br>
+    ნაწილი II: მუშაობის გზა · გასვლის research-პრომტები · 4 რეტროსპექტივა-რეპორტი ანალიზისთვის<br>
+    პრინციპი: AI აჩქარებს — გადაწყვეტილებას შენ იღებ.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.innerText;
+      function done(){
+        btn.textContent = 'დაკოპირდა ✓';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'კოპირება'; btn.classList.remove('done'); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+</script>
+
+</body>
+</html>

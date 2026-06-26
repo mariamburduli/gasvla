@@ -18,7 +18,7 @@ const MIME = {
 http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || '/').split('?')[0]);
-    if (p === '/') p = '/07_UI_Kit/HiFi_Preview_3Screens.html';
+    if (p === '/') p = '/07_UI_Kit/ui_screens.html';
     const safe = normalize(p).replace(/^(\.\.[\/\\])+/, '');
     const full = join(ROOT, safe);
     const body = await readFile(full);

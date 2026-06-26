@@ -1,8 +1,8 @@
 # Design
 
-> hi-fi ვიზუალური სისტემა, აგებული grayscale wireframe-დან + UI Kit ინვენტარიდან (`07_UI_Kit/UI_Kit_Inventory.md`). **დამტკიცებული** ცოცხალი reference: `07_UI_Kit/HiFi_Screens_DeepTeal.html` (10 ეკრანი). brand გადაწყვეტილი: **Deep Teal**. თარიღი: 2026-06-17 · განახლდა: 2026-06-19 (v7).
+> hi-fi ვიზუალური სისტემა, აგებული grayscale wireframe-დან + UI Kit ინვენტარიდან (`07_UI_Kit/UI_Kit.html`). **დამტკიცებული** ცოცხალი reference: `07_UI_Kit/ui_screens.html` (10 ეკრანი). brand გადაწყვეტილი: **Deep Teal**. თარიღი: 2026-06-17 · განახლდა: 2026-06-19 (v7).
 >
-> **⚠️ Wireframe წყარო (canonical):** `08_Final_Working_on_Wireframes_&_Ui/Wireframes_All_Screens.html` (**v7 · ~68 ეკრანი · flow-based F1–F11**). ძველი `05_Wireframes/Wireframes_All_Screens_v2.html` (52-ეკრანი, A/B/C/D state-based) = **frozen historical baseline**. ამ design-სისტემის component-ები v7-ის ეკრანებზე უნდა აისახოს.
+> **⚠️ Wireframe წყარო (canonical):** `05_Wireframes/Wireframes_All_Screens.html` (**v7 · ~68 ეკრანი · flow-based F1–F11**). ძველი `_archive_for_guide/wireframes_v5_history/Final_Wireframes_All_Screens.html` (52-ეკრანი, A/B/C/D state-based) = **frozen historical baseline**. ამ design-სისტემის component-ები v7-ის ეკრანებზე უნდა აისახოს.
 
 ## Theme
 

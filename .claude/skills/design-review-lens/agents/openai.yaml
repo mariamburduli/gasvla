@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Review Lens [design-review-lens]"
+  short_description: "Senior UI/UX design review modeled on a real design lead's critique — runs every lens (components/states, flows, hierarchy/spacing, clarity, a11y/320px, feedback patterns, dead-ends, propose-better) and reports only genuine findings. A clean pass with zero findings is a valid outcome."
+  default_prompt: "Use $design-review-lens to review this design (a screen, user flow, mockup, or Figma link) the way a senior design lead would: orient to the product and flow, sweep every review lens, and report only real, defensible findings with a clear verdict (approved / polish / needs work) — never manufacture problems. Pair it with $audit-design-system for the mechanical design-system checks (unbound tokens, detached or overridden components) so this pass focuses on judgment, and route concrete fixes to $fix-design-system-finding or $apply-design-system."

@@ -1,6 +1,6 @@
 # Sitemap — „გასვლა" (ფინალური ვერსია)
 
-თარიღი: 2026-06-10 · განახლდა: 2026-06-19 (v7 wireframe-თან შესაბამისობა) · ფაზა 4 · წყარო: `01_Brief/` + `02_Personas/` (თეკლა, სანდრო, ნინო) + `08_Final_Working_on_Wireframes_&_Ui/Wireframes_All_Screens.html` (v7, canonical)
+თარიღი: 2026-06-10 · განახლდა: 2026-06-19 (v7 wireframe-თან შესაბამისობა) · ფაზა 4 · წყარო: `01_Brief/` + `02_Personas/` (თეკლა, სანდრო, ნინო) + `05_Wireframes/Wireframes_All_Screens.html` (v7, canonical)
 
 > **მიდგომა:** ჰიბრიდი — მთავარი ნავიგაცია ამოცანებზე აგებული, კონტენტის ტიპი (ლაშქრობა, კონცერტი, სპორტი…) ფილტრად ფიდის შიგნით. **mobile-first.**
 >
@@ -124,6 +124,6 @@
 | ანგარიში | 4. პროფილი & პარამეტრები | **F10** (პროფილი · პარამეტრები · gout) |
 | (cross-cutting T&S) | აქტივობის/ჩატის ქვეშ | **F11** (SOS · Share my plan · დაბლოკვა) |
 
-> ~68 ეკრანი სულ. დეტალური flow-by-flow ჩამონათვალი და dedup-ლოგიკა: `08_Final_Working_on_Wireframes_&_Ui/phase1_review/ia_reorg_plan.md`.
+> ~68 ეკრანი სულ. დეტალური flow-by-flow ჩამონათვალი და dedup-ლოგიკა: `_archive_for_guide/reviews_audits/phase1_review/ia_reorg_plan.md`.
 
 ---

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გასვლა — სესიის პრომტები</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6; --ink:#191E29; --ink-soft:#3C4252; --muted:#6E7585;
+    --line:#DFD9CC; --blue:#2C57C4; --blue-soft:#E7EDFB; --coral:#CE4B33;
+    --green:#2F7D5B; --code-bg:#1B2231;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Noto Sans Georgian',system-ui,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;}
+  header.hero{border-bottom:1px solid var(--line);padding:54px 0 38px;}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 14px;}
+  h1{font-family:'Noto Serif Georgian',serif;font-size:clamp(28px,5.5vw,42px);line-height:1.12;margin:0 0 14px;}
+  .lede{font-size:17.5px;color:var(--ink-soft);max-width:640px;margin:0;}
+  .project{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:22px 0 0;padding:14px 17px;
+    background:var(--blue-soft);border:1px solid #cdddf7;border-radius:13px;font-size:14.5px;color:var(--ink-soft);}
+  .project b{color:var(--blue);font-weight:700;}
+  .project .pname{font-family:'Noto Serif Georgian',serif;font-weight:700;color:var(--ink);font-size:16px;}
+  .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font-size:12.5px;color:var(--muted);}
+  .flowline b{background:var(--blue);color:#fff;border-radius:6px;padding:3px 9px;font-weight:700;font-size:12px;}
+  .flowline span{color:#fff;background:#9AA0AD;border-radius:6px;padding:3px 9px;font-weight:600;font-size:12px;}
+  .flowline i{color:var(--muted);font-style:normal;}
+  .grouphead{font-family:'Noto Serif Georgian',serif;font-size:16px;font-weight:700;color:var(--ink);
+    margin:40px 0 -6px;padding-bottom:9px;border-bottom:2px solid var(--line);}
+  .grouphead em{color:var(--muted);font-weight:600;font-style:normal;font-family:'Noto Sans Georgian',sans-serif;font-size:13px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;margin:22px 0;scroll-margin-top:20px;}
+  .ctitle{display:flex;align-items:center;gap:12px;margin:0 0 4px;}
+  .cnum{font-family:'Noto Serif Georgian',serif;font-weight:700;color:#fff;background:var(--blue);
+    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:16px;}
+  .ctitle h2{font-size:20px;font-weight:700;margin:0;line-height:1.25;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 16px;}
+  .meta span{font-size:13.5px;color:var(--ink-soft);}
+  .meta b{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:700;display:block;}
+  .where{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px;border-radius:6px;padding:2px 9px;}
+  .promptbox{position:relative;background:var(--code-bg);border-radius:12px;padding:18px;margin-top:6px;}
+  .promptbox pre{
+    margin:0;white-space:pre-wrap;word-wrap:break-word;color:#E5E9F2;
+    font-family:'Noto Sans Georgian','JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;
+    max-height:320px;overflow:auto;
+  }
+  .copybtn{position:absolute;top:12px;right:12px;background:#2C57C4;color:#fff;border:none;
+    border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s;}
+  .copybtn:hover{background:#1E429E;}
+  .copybtn.done{background:var(--green);}
+  .hint{font-size:12.5px;color:var(--muted);margin:10px 0 0;}
+  footer{padding:36px 0 64px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:30px;}
+  @media(max-width:560px){.copybtn{position:static;margin-bottom:12px;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">სესიის ნაკრები · დამატება ბიბლიოთეკისთვის</p>
+    <h1>გასვლა — სესიის პრომტები</h1>
+    <p class="lede">ამ სამუშაო სესიაში გამოყენებული და ერთად აწყობილი პრომტები — wireframe-ის მიმოხილვიდან აუდიტამდე. თითო თავისი დანიშნულებით, სად გასაშვებად და კოპირების ღილაკით. ცარიელი [ფრჩხილები] შენი მასალით შეავსე.</p>
+    <div class="project"><b>პროექტი:</b> <span class="pname">გასვლა (Gasvla)</span> — ლოკალური აქტივობების აღმოჩენის აპი · საქაღალდე: <b>my project / 05_Wireframes</b></div>
+    <div class="flowline"><b>Wireframe: მიმოხილვა</b><i>→</i><b>ფიქსი (v2)</b><i>→</i><b>15 ქეისი</b><i>→</i><span>აუდიტი</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h3 class="grouphead">Wireframe — მიმოხილვა, ფიქსი, იტერაცია (აგენტური)</h3>
+  <section class="card" id="g1-1">
+    <div class="ctitle"><span class="cnum">1</span><h2>აგენტური მიმოხილვა — Design Critique + UX Copy</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>ერთ wireframe-ფაილზე ორი დამოუკიდებელი აგენტით პარალელური მიმოხილვის გაშვება (დიზაინ-კრიტიკა + UX copy), ერთი ორკესტრატორის მართვით.</span>
+      <span><b>სად</b><span class="where">Cowork (აგენტები / subagents)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>run agentic orchestration, one orchestrator and two agents.
+
+agent one: /design:design-critique  @05_Wireframes/Wireframes_All_Screens  (this file only)
+agent two: /design:ux-copy  @05_Wireframes/Wireframes_All_Screens
+
+orchestrator should manage both.</pre>
+    </div>
+  </section>
+  <section class="card" id="g1-2">
+    <div class="ctitle"><span class="cnum">2</span><h2>Claude Code — wireframe-ის გასწორება (v2 build)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>მიმოხილვის ყველა ჩასწორების ერთ ახალ, თვითკმარ HTML wireframe-ად (v2) გადაქცევა — აგენტური workflow-ით: spec → build → QA.</span>
+      <span><b>სად</b><span class="where">Claude Code (ultrathink)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>ROLE. You are the orchestrator. Use ultrathink. Run this as a multi-agent workflow: spawn parallel subagents (Task tool) for the spec and QA phases, and do the actual build yourself in a single coherent pass so the result stays consistent. Plan fully before writing any HTML.
+
+INPUTS — read first, in this order:
+1. CLAUDE.md — project single source of truth. Obey its conventions: plain everyday Georgian; keep established terms verbatim (Trust &amp; Safety, Solo, ბეჯი, Share my plan, SOS, MVP); the 95/5 rule; never rename existing files.
+2. 05_Wireframes/Wireframes_All_Screens.html — current wireframes (25 screens + modals, 6 sections, black-and-white, mobile-first). This is your structural/visual base.
+3. 05_Wireframes/Wireframes_All_Screens_Review.md — the authoritative fix list. Every recommendation in Part 0 (synthesis), Part A (design), and Part B (copy) must be applied unless it conflicts with a locked decision in CLAUDE.md.
+
+GOAL. Produce ONE new file — 05_Wireframes/Wireframes_All_Screens_v2.html — that applies all review fixes. Do NOT modify the three input files.
+
+GUARDRAILS (do not break):
+- Keep it a single self-contained HTML with inline &lt;style&gt; — no external libraries, no build step. Reuse the existing CSS tokens and class names.
+- Stay a low-fi wireframe: black-and-white, phone frames, same visual language. Do NOT upgrade to hi-fi, color, or branding. Accessibility fixes that would need color may be left as &lt;!-- comments --&gt; rather than applied as color.
+- All UI text in Georgian, plain and everyday. Keep the established product terms above exactly.
+- Respect the locked product decisions: registration-free discovery (login button always visible, registration only on a social action); hybrid feed + map; Trust &amp; Safety 5 layers; „ვინ მიდის" visible before the join request; group chat open 3 days; personas თეკლა / სანდრო / ნინო; mobile-first. The review never overrides these — if something appears to, keep the locked decision and note it.
+
+WORKFLOW:
+
+Phase 0 — Orchestrator. Read the 3 inputs. Think hard about the complete change set before splitting work.
+
+Phase 1 — Parallel spec (2 subagents):
+- design-spec — from Review Part A + Part 0, produce an exhaustive itemized change list (each: screen · element · exact change). Must cover: the empty top-right .ic slot (one rule everywhere — remove, or give a clear function); SOS unified to one pattern; „დადასტურდა" screen no longer a dead-end (add a secondary „აქტივობის ნახვა"); „უარი" screen — alternative cards become the primary tappable action; Home header 3 rows → 2; „შესვლა" moved out of the tab-bar into an account slot; one modal-header rule (+ add a header to the report/block modal); consistent status-screen titles („ღონისძიების დღე" included); „ახალი წევრი" everywhere (not „ახალი"); accessibility notes (tap targets ≥44px, min legible sizes, aria-label for icon-only controls).
+- copy-spec — from Review Part B, produce a precise find→replace list. Must include: all 11 თქვენ→შენ strings (Part B voice table); „თქვენ დაგამატეს ✓" → „მოთხოვნა დადასტურდა ✓"; the de-duplicated Verify-2 selfie explanation (explanation appears once; „გადაიღეთ"→„გადაიღე"); and the terminology map — ჯგუფური ჩატი (chat title „ჯგუფი (4)" → „ჯგუფური ჩატი (4)"); შეტყობინება (not „მესიჯი"); აღმოჩენაში დაბრუნება (not „სიახლეებში"); დადასტურება (not „დადასტ."); „მხოლოდ ქალებისთვის" in both filter and settings; log-out „ანგარიშიდან გასვლა" (not „გამოსვლა", to avoid colliding with the app name „გასვლა").
+
+Phase 2 — Orchestrator builds. Create Wireframes_All_Screens_v2.html applying BOTH specs in one pass. Keep the 6-section structure and the descriptive captions; update a caption wherever a fix changes its screen. Add a short HTML-comment changelog at the top listing what changed by section.
+
+Phase 3 — Parallel QA (2 subagents):
+- design-QA — confirm every design-spec item is present in the new file; list any miss.
+- copy-QA — grep the new file and confirm ZERO remaining: the listed „თქვენ"/polite-form verbs, „მესიჯი", „სიახლეებში", log-out „გამოსვლა", chat title „ჯგუფი (4)"; and that the selfie explanation appears exactly once. Report anything found.
+
+Phase 4 — Orchestrator. Fix every gap the QA agents report. Re-run the grep checks yourself until clean.
+
+DONE CRITERIA:
+- 05_Wireframes/Wireframes_All_Screens_v2.html exists, opens standalone, looks like the original wireframe set, and passes both QA checks.
+- The three input files are untouched.
+- End with a concise summary: what changed per section, plus any item deliberately skipped and why.</pre>
+    </div>
+  </section>
+  <section class="card" id="g1-3">
+    <div class="ctitle"><span class="cnum">3</span><h2>Claude Code — 15 ქეისის loop → v2-ის განახლება</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>15 პროდუქტ-ქეისის per-case ანალიზის loop-ად გაშვება (3 პერსონა + სცენარები) და მათგან master-პრომტით v2 HTML-ის სრული განახლება. სიის ცარიელი ადგილი ხელით ჩასასმელად.</span>
+      <span><b>სად</b><span class="where">Claude Code (ultrathink)</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>ROLE. შენ ხარ ORCHESTRATOR. გამოიყენე ultrathink. გაუშვი მრავალეტაპიანი, მრავალაგენტიანი loop workflow. ჯერ სრულად დაგეგმე, მერე იმოქმედე. შენი საბოლოო შედეგია სამი რამ: (1) სრულად განახლებული v2 HTML, (2) master პრომტი, რომელმაც ის განაახლა, (3) 15-ვე ქეისზე მოკლე აღწერა — რა გააკეთე და რატომ.
+
+INPUTS — ჯერ წაიკითხე:
+1. CLAUDE.md — პროექტის ერთიანი წყარო: ჩაკეტილი გადაწყვეტილებები, პერსონები (თეკლა/სანდრო/ნინო), ენის წესი (მარტივი ქართული; დამკვიდრებული ტერმინები რჩება: Trust &amp; Safety, Solo, ბეჯი, Share my plan, SOS, MVP).
+2. 05_Wireframes/Wireframes_All_Screens_v2.html — მიმდინარე build; ზუსტად ეს უნდა განახლდეს. (თუ v2 ჯერ არ არსებობს — ჯერ ააწყე v1 + Review-დან, მერე გააგრძელე.)
+3. 05_Wireframes/Wireframes_All_Screens_Review.md — წინა მიმოხილვა (ფონური კონტექსტი).
+4. 15 ქეისის სია — ქვემოთ, placeholder-ში (ხელით ჩასმული). თუ ქეისი სურათებზე მიუთითებს, სურათები თან ერთვის — გამოიყენე.
+
+ETAP 1 — PER-CASE ANALYSIS LOOP (თითო ქეისი ცალკე):
+გაიარე loop-ით 15-ვე ქეისზე. თითო ქეისზე გაუშვი ცალკე case-analyst subagent (პარალელურ ჯგუფებად, მაგ. 3–5 ერთდროულად). თითო case-analyst-მა:
+1. წაიკითხოს CLAUDE.md + v2.html-ის შესაბამისი ნაწილი + ქეისზე მიბმული სურათ(ებ)ი.
+2. თვითონ შექმნას თავისი ანალიზის sub-პრომტები — მინიმუმ თითო თითო პერსპექტივაზე: პერსონა თეკლა (მაძიებელი) · პერსონა სანდრო (Solo) · პერსონა ნინო (ორგანიზატორი) · პროდუქტის ლოგიკა და ჩაკეტილი გადაწყვეტილებები · solo vs ჯგუფური სცენარი · ზღვრული/წარუმატებლობის სცენარები (გაუქმება, no-show, ცარიელი მდგომარეობა, ნოტიფიკაცია).
+3. თითო sub-პრომტზე გაიაროს მსჯელობა, აწონ-დაწონოს 2–3 კონკრეტული ვარიანტი (დადებითი/უარყოფითი); საჭიროებისას გაიმეოროს/დახვეწოს (loop).
+4. პატივი სცეს მომხმარებლის მითითებულ მიდრეკილებას ამ ქეისში; თუ რეკომენდაცია მიდრეკილების საწინააღმდეგოა — ხმამაღლა თქვას, მიზეზებით.
+5. დააბრუნოს სტრუქტურირებული CASE BRIEF: გადაწყვეტილება · დასაბუთება · ზუსტი UI/flow ცვლილებები (ეკრანები, ელემენტები, ქართული ტექსტი) · დამოკიდებულებები სხვა ქეისებზე.
+
+ETAP 2 — ORCHESTRATOR SYNTHESIS:
+- შეკრიბე 15-ვე CASE BRIEF და შეინახე ერთ ფაილად (05_Wireframes/15Cases_Analysis.md) — აუდიტისთვის.
+- მოაგვარე ქეისებს შორის კონფლიქტები/დამოკიდებულებები და ჩამოთვალე ისინი (ეს ქეისები ერთმანეთს ეხება — მაგ. ცალკე პროფილის ფეიჯი vs მოდალი; „ჩემი ღონისძიება" ფეიჯის ბედი; going/interested vs შეფასება vs solo სცენარი; რეგისტრაცია/ვერიფიკაცია/სქესი).
+- დააფიქსირე ერთიანი DECISION SET 15-ვე ქეისზე.
+- მისგან დაწერე MASTER UPDATE PROMPT — ზუსტი, თვითკმარი implementation-სპეცი, რომელიც სრულად განაახლებს v2.html-ს: ყველა ეკრანის დამატება/წაშლა/რედაქტი, ყველა ტექსტური ცვლილება, ქართულად, low-fi wireframe-ის სისტემისა და ჩაკეტილი გადაწყვეტილებების დაცვით. შეინახე ფაილად (05_Wireframes/Master_Update_Prompt_v2.md).
+
+ETAP 3 — APPLY (v2-ის სრული განახლება):
+- ჯერ გააკეთე backup (05_Wireframes/Wireframes_All_Screens_v2_backup.html), მერე შეასრულე master პრომტი და სრულად განაახლე 05_Wireframes/Wireframes_All_Screens_v2.html.
+- დარჩეს ერთი თვითკმარი, შავ-თეთრი, mobile-first wireframe; მარტივი ქართული; დამკვიდრებული ტერმინები; ჩაკეტილი გადაწყვეტილებები ხელუხლებელი.
+
+ETAP 4 — QA:
+- გაუშვი QA subagent(ებ)ი: გადაამოწმე, რომ 15-ვე გადაწყვეტილება აისახა განახლებულ ფაილში და ჩაკეტილი არაფერი დაირღვა. იპოვე ხარვეზები და გაასწორე, სანამ სუფთა იქნება.
+
+OUTPUT (დააბრუნე ეს ყველაფერი):
+- განახლებული v2 HTML — ფაილის გზა.
+- MASTER UPDATE PROMPT — ფაილის გზა.
+- 15Cases_Analysis.md — ფაილის გზა.
+- + 15-ვე ქეისზე მოკლე აღწერა (ცხრილი/სია): თითო ქეისზე 2–4 ხაზი — რა გააკეთე და რატომ. ცალკე მონიშნე: (ა) გადაწყვეტილება, რომელიც მომხმარებლის მიდრეკილების საწინააღმდეგო იყო; (ბ) ქეისი, რომელიც მომხმარებლის საბოლოო გადაწყვეტას საჭიროებს (განსაკ. წაშლები — მაგ. ცალკე პროფილის ფეიჯი, „ჩემი ღონისძიება").
+
+GUARDRAILS:
+- ერთი თვითკმარი HTML (inline CSS), გარე ბიბლიოთეკების გარეშე; არსებული CSS ტოკენები/კლასები გამოიყენე.
+- low-fi wireframe დარჩეს — არა hi-fi/ფერი/ბრენდი. ფერს თუ საჭიროებს accessibility-ფიქსი, დატოვე &lt;!-- კომენტარად --&gt;.
+- ყველა ტექსტი მარტივ ქართულად; დამკვიდრებული ტერმინები უცვლელი.
+- ჩაკეტილი გადაწყვეტილებები (CLAUDE.md): რეგისტრაცია-თავისუფალი აღმოჩენა; ჰიბრიდული ფიდი + რუკა; Trust &amp; Safety; „ვინ მიდის" მოთხოვნამდე; ჯგუფური ჩატი 3 დღე; პერსონები; mobile-first. master პრომტი ვერ დაუპირისპირდება ამათ.
+- სხვა ფაილებს ნუ შეეხები; v2-ის backup აუცილებელია overwrite-მდე.
+
+════════════ 15 ქეისის სია — ჩასვი აქ ════════════
+
+[ აქ ჩასვი ქეისები 1–15. თუ რომელიმე ქეისი სურათებზე მიუთითებს, თან მიაბი ის სურათები. ]
+
+════════════ სიის დასასრული ════════════</pre>
+    </div>
+  </section>
+  <h3 class="grouphead">აუდიტი</h3>
+  <section class="card" id="g2-4">
+    <div class="ctitle"><span class="cnum">4</span><h2>ნილსენის აუდიტი — 2 ეკრანი (lean)</h2></div>
+    <div class="meta">
+      <span><b>რისთვის</b>2 მთავარ ეკრანზე ნილსენის 10 ჰევრისტიკის მკაცრი აუდიტი — თითო აღმოჩენა სიმძიმით 0–4 და რეკომენდაციით; ჯერ კითხვები/დებატი, მერე საბოლოო შედეგი.</span>
+      <span><b>სად</b><span class="where">Claude / Cowork</span></span>
+    </div>
+    <div class="promptbox">
+      <button class="copybtn">კოპირება</button>
+      <pre>Act as a strict UX reviewer. I want to run a usability audit on 2 key screens of this wireframe.
+
+Evaluate the wireframes against Nielsen's 10 usability heuristics. For each finding, specify:
+- Screen and location
+- Problem and evidence
+- Violated heuristic
+- Severity (0–4)
+- A concrete, specific recommendation
+
+Also highlight the strengths — what works well. Do not invent any information that isn't visible on the screen.
+
+At the end, ask me 3 questions whose answers would improve the evaluation.
+
+You choose the 2 main screens we'll audit. Before you begin, ask me clarifying questions first — I want us to discuss and debate them, and only then produce the final result.</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    4 პრომტი ამ სესიიდან · ცარიელი [ფრჩხილები] შეავსე · ჩასვი შენს მთავარ ბიბლიოთეკაში.<br>
+    პრინციპი: AI აჩქარებს — გადაწყვეტილებას შენ იღებ.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.innerText;
+      function done(){ btn.textContent='დაკოპირდა ✓'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent='კოპირება'; btn.classList.remove('done'); },1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text,done); });
+      } else { fallback(text,done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+</script>
+
+</body>
+</html>

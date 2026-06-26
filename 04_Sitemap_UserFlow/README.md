@@ -1,6 +1,6 @@
 # ფაზა 4 — Sitemap + User Flow
 
-**სტატუსი:** ✅ დასრულდა — `Sitemap.md` + `User_Flow_Tekla.md` (+ `.mermaid`). 2026-06-19: **v7 wireframe-თან სინქრონიზებული** (11 flow F1–F11, merged ეკრანები, flat feed, rate-split, notify-me). canonical wireframe: `08_Final_Working_on_Wireframes_&_Ui/Wireframes_All_Screens.html`.
+**სტატუსი:** ✅ დასრულდა — `Sitemap.md` + `User_Flow_Tekla.md` (+ `.mermaid`). 2026-06-19: **v7 wireframe-თან სინქრონიზებული** (11 flow F1–F11, merged ეკრანები, flat feed, rate-split, notify-me). canonical wireframe: `05_Wireframes/Wireframes_All_Screens.html`.
 
 ## რა შედის აქ
 

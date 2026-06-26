@@ -1,8 +1,8 @@
 # ფაზა 5 — Low-Fidelity Wireframes
 
-> ⚠️ **HISTORICAL (2026-06-19).** ეს საქაღალდე = **v5 — 52-ეკრანიანი, state-based** wireframe-ის frozen baseline. ფაზა 5 დასრულდა და ხელახლა აიგო → **v7 (~68 ეკრანი, flow-based F1–F11)**: `08_Final_Working_on_Wireframes_&_Ui/Wireframes_All_Screens.html` (canonical). ქვემოთ ტექსტი = თავდაპირველი phase-entry note.
+> ⚠️ **HISTORICAL (2026-06-19).** ეს საქაღალდე = **v5 — 52-ეკრანიანი, state-based** wireframe-ის frozen baseline. ფაზა 5 დასრულდა და ხელახლა აიგო → **v7 (~68 ეკრანი, flow-based F1–F11)**: `05_Wireframes/Wireframes_All_Screens.html` (canonical). ქვემოთ ტექსტი = თავდაპირველი phase-entry note.
 
-**სტატუსი:** ✅ დასრულდა (v5) → superseded by v7 (`08_Final_…/`)
+**სტატუსი:** ✅ დასრულდა (v5) → superseded by v7 (`05_Wireframes/`)
 
 ## რა შედის აქ
 
